@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
-import { useState } from 'react';
+import { useState, type ReactElement } from 'react';
+import aboriginalFlag from '../../assets/values/aboriginal-flag.svg';
+import prideFlag from '../../assets/values/intersex-inclusive-pride-flag.svg';
 import changelog from '../../CHANGELOG.md?raw';
 import credits from '../../CREDITS.md?raw';
-import { t } from '../i18n';
+import { t, tParts } from '../i18n';
 import { APP_VERSION } from '../db/session';
 import { siteLinks } from '../sim/worldgen/data';
 import { dataTable, quiet } from './styles';
@@ -124,6 +126,60 @@ export function FeedbackLink() {
   );
 }
 
+const STATEMENTS = [
+  { id: 'acknowledgement', flag: aboriginalFlag, links: siteLinks.flags.acknowledgement },
+  { id: 'queer', flag: prideFlag, links: siteLinks.flags.queer },
+] as const;
+
+/**
+ * NDM's Acknowledgement of Country and Queer by design statement, word for word from the design
+ * system's values. They sit side by side (stacked on narrow screens) in body text on a solid panel,
+ * drawn with the game's theme tokens so they follow whichever theme the player picked. Each has its
+ * flag above it (the official artwork, 48px high, never tinted) and the flag's credit line under it.
+ */
+export function Statements() {
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      {STATEMENTS.map(({ id, flag, links }) => (
+        <section
+          key={id}
+          aria-labelledby={`about-${id}`}
+          className="space-y-2 rounded-sm border border-lc-line bg-lc-panel p-3"
+        >
+          <h3 id={`about-${id}`} className="lc-display text-sm text-lc-dim">
+            {t(`about.${id}.title`)}
+          </h3>
+          <figure className="space-y-1">
+            <img src={flag} alt={t(`about.${id}.flag`)} className="h-12 w-auto" />
+            <figcaption className="text-xs text-lc-dim">
+              {tParts<ReactElement>(
+                `about.${id}.credit`,
+                Object.fromEntries(
+                  Object.entries(links).map(([tag, url]) => [
+                    tag,
+                    (text: string) => (
+                      <a
+                        key={tag}
+                        className={link}
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {text}
+                      </a>
+                    ),
+                  ]),
+                ),
+              ).map((part, i) => (typeof part === 'string' ? <span key={i}>{part}</span> : part))}
+            </figcaption>
+          </figure>
+          <p>{t(`about.${id}`)}</p>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 /** The About screen: what the game is, who made it and where to find them, the credits, and the changelog. */
 export function About() {
   const [tab, setTab] = useState<Tab>('about');
@@ -181,6 +237,7 @@ export function About() {
                 ))}
               </ul>
             </section>
+            <Statements />
             <section className="space-y-2">
               <h3 className="lc-display text-sm text-lc-dim">{t('about.source')}</h3>
               <p>

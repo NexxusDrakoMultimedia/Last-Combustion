@@ -1,0 +1,14 @@
+The Australian Aboriginal flag
+
+The Australian Aboriginal flag was designed in 1971 by Harold Thomas, a Luritja man. Its copyright has
+been held by the Commonwealth of Australia since 2022, and the flag may be reproduced and displayed
+without asking permission or paying a fee, as long as it is shown respectfully and not altered.
+
+The file assets/values/aboriginal-flag.svg is the vector by Trisreed on Wikimedia Commons, marked
+"copyrighted free use":
+https://commons.wikimedia.org/wiki/File:Australian_Aboriginal_Flag.svg
+
+This file is NOT covered by the GNU General Public License or any other open licence, and the GPL's
+permission to modify does not extend to it. Last Combustion shows it unchanged, beside Nexxus Drako
+Multimedia's Acknowledgement of Country. If you copy or fork this project, keep the file exactly as it
+is (no recolouring, cropping or redrawing, and nothing placed over it), or remove it.

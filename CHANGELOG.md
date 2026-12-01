@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-01
+
+### Added
+
+- The About screen carries Nexxus Drako Multimedia's Acknowledgement of Country and Queer by design statement, with the Australian Aboriginal flag and the Intersex-Inclusive Progress Pride flag.
+
 ## [0.3.0] - 2026-11-22
 
 Milestone M7, story and fog of war: rivalries and stories, scouting and what you know about others, racing by the day, a new calendar from Tasmania to Healesville, and cookie settings you opt in to.

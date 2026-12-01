@@ -9,5 +9,16 @@
     { "id": "bluesky", "url": "https://bsky.app/profile/nexxusdrako.au" },
     { "id": "discord", "url": "https://discord.gg/ek64RstbSX" },
     { "id": "github", "url": "https://www.github.com/Nexxus-Drako" }
-  ]
+  ],
+  "flags": {
+    "acknowledgement": {
+      "designer": "https://en.wikipedia.org/wiki/Harold_Thomas_(artist)",
+      "source": "https://commons.wikimedia.org/wiki/File:Australian_Aboriginal_Flag.svg"
+    },
+    "queer": {
+      "designer": "https://en.wikipedia.org/wiki/Valentino_Vecchietti",
+      "source": "https://commons.wikimedia.org/wiki/File:Intersex-inclusive_pride_flag.svg",
+      "licence": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  }
 }
