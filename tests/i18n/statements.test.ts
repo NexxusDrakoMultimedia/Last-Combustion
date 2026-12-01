@@ -69,6 +69,20 @@ describe('the statements on the About screen', () => {
       { tag: 'level', text: 'EXECUTE (AI:X)' },
     ]);
     expect(new URL(siteLinks.ai.framework).href).toBe('https://0rwx.com/');
+    // The badge's credit line links every tag it has, and reads as the design system gives it.
+    const credit = tParts('about.ai.credit', {
+      framework: (text) => ({ tag: 'framework', text }),
+      maker: (text) => ({ tag: 'maker', text }),
+      licence: (text) => ({ tag: 'licence', text }),
+    });
+    const creditTags = credit.filter((p) => typeof p !== 'string').map((p) => p.tag);
+    expect(creditTags.sort()).toEqual(Object.keys(siteLinks.ai).sort());
+    for (const url of Object.values(siteLinks.ai)) expect(new URL(url).protocol).toBe('https:');
+    expect(
+      tParts('about.ai.credit', { framework: (s) => s, maker: (s) => s, licence: (s) => s }).join(
+        '',
+      ),
+    ).toBe('0RWX badge by Namtao Productions, CC0.');
     const text = tParts('about.ai', { framework: (s) => s, level: (s) => s }).join('');
     expect(text).toContain('framework at level EXECUTE (AI:X), which 0RWX calls AI made.');
     expect(text).toContain('Claude, by Anthropic');

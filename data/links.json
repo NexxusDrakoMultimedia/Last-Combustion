@@ -22,6 +22,8 @@
     }
   },
   "ai": {
-    "framework": "https://0rwx.com/"
+    "framework": "https://0rwx.com/",
+    "maker": "https://www.namtao.com/",
+    "licence": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 }

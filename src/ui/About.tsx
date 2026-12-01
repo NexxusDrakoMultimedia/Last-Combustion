@@ -194,9 +194,19 @@ export function Statements() {
         <h3 id="about-ai" className="lc-display text-sm text-lc-dim">
           {t('about.ai.title')}
         </h3>
-        <a href={siteLinks.ai.framework} target="_blank" rel="noopener noreferrer">
+        <figure className="space-y-1">
           <img src={aiBadge} alt={t('about.ai.badge')} className="h-12 w-auto" />
-        </a>
+          <figcaption className="text-xs text-lc-dim">
+            {asChildren(
+              tParts<ReactElement>(
+                'about.ai.credit',
+                Object.fromEntries(
+                  Object.entries(siteLinks.ai).map(([tag, url]) => [tag, tagLink(tag, url)]),
+                ),
+              ),
+            )}
+          </figcaption>
+        </figure>
         <p>
           {asChildren(
             tParts<ReactElement>('about.ai', {

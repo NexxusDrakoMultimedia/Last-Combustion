@@ -48,6 +48,10 @@ test('starts a career, runs a round, saves and reloads in the browser', async ({
   await expect(page.getByRole('heading', { name: messages['about.ai.title'] })).toBeVisible();
   await expect(page.getByRole('img', { name: messages['about.ai.badge'] })).toBeVisible();
   await expect(page.getByText(messages['about.ai.choice'])).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Namtao Productions' })).toHaveAttribute(
+    'href',
+    'https://www.namtao.com/',
+  );
   // Credits and the changelog are tabs of the same screen.
   await page.getByRole('tab', { name: messages['about.tab.credits'] }).click();
   await expect(page.getByRole('link', { name: 'lipis/flag-icons' })).toBeVisible();

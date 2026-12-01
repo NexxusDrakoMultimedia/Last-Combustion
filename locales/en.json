@@ -208,6 +208,7 @@
   "about.queer": "Nexxus Drako Multimedia is queer-run and queer-made. Trans, nonbinary, intersex, asexual, aromantic, bi, pan, lesbian, gay and every other queer voice is welcome here, and actively backed. Not tolerated, backed. Transphobia, intersexphobia, homophobia, biphobia, acephobia and any other bigotry get you removed, no warnings and no debate. Trans rights are human rights.",
   "about.ai.title": "AI usage disclosure",
   "about.ai.badge": "0RWX AI:X, AI made",
+  "about.ai.credit": "<framework>0RWX</framework> badge by <maker>Namtao Productions</maker>, <licence>CC0</licence>.",
   "about.ai": "This project follows the <framework>0RWX</framework> framework at level <level>EXECUTE (AI:X)</level>, which 0RWX calls AI made. The code, the tests and the documentation were written by Claude, by Anthropic, working to my direction. I decide what the game is, play the builds and choose what ships.",
   "about.ai.choice": "I'm not anti-AI, and I'm not pro-AI either. I'm pro choice: you get to decide what you're comfortable with, and this disclosure is here to help you do that. If generative AI really isn't your thing, that's fair, and this project probably isn't for you. And if you're bringing far-right politics along, this isn't the place for you either.",
   "about.source": "Source and licence",
