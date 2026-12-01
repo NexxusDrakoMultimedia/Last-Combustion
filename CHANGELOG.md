@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ### Fixed
 
-- The About screen now carries Nexxus Drako Multimedia's AI usage disclosure (0RWX level EXECUTE, AI:X) beside its other statements, and the two flags have a thin edge so their dark stripes show on the dark panel.
+- The About screen now carries Nexxus Drako Multimedia's AI usage disclosure (0RWX level EXECUTE, AI:X) as a third column beside its other statements, and the two flags have a thin edge so their dark stripes show on the dark panel.
 
 ## [0.3.1] - 2026-12-01
 

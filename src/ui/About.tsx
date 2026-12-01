@@ -147,17 +147,17 @@ function asChildren(parts: Array<string | ReactElement>) {
 }
 
 /**
- * NDM's Acknowledgement of Country and Queer by design statement, word for word from the design
- * system's values. They sit side by side (stacked on narrow screens) in body text on a solid panel,
+ * NDM's Acknowledgement of Country, Queer by design statement and AI usage disclosure, word for
+ * word from the design system's values. They sit side by side in that order (stacked on narrow screens) in body text on a solid panel,
  * drawn with the game's theme tokens so they follow whichever theme the player picked. Each has its
  * flag above it (the official artwork, 48px high, never tinted, with a 1px line edge drawn as an
  * outline so the artwork keeps its size and its dark stripes still show on a dark panel) and the
- * flag's credit line under it. The AI usage disclosure goes with them, across the full width, as
- * the design system asks of every NDM project.
+ * flag's credit line under it. The AI usage disclosure is the third column, its 0RWX badge (the
+ * white artwork made for dark grounds) 48px high above it like the flags.
  */
 export function Statements() {
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-3 md:grid-cols-3">
       {STATEMENTS.map(({ id, flag, links }) => (
         <section
           key={id}
@@ -189,7 +189,7 @@ export function Statements() {
       ))}
       <section
         aria-labelledby="about-ai"
-        className="space-y-2 rounded-sm border border-lc-line bg-lc-panel p-3 sm:col-span-2"
+        className="space-y-2 rounded-sm border border-lc-line bg-lc-panel p-3"
       >
         <h3 id="about-ai" className="lc-display text-sm text-lc-dim">
           {t('about.ai.title')}

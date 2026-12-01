@@ -107,7 +107,7 @@ Last Combustion is a work of fiction. The manufacturers, cars, sponsors, supplie
 ## How AI was used
 
 <p>
-  <a href="https://0rwx.com/"><img src="assets/0rwx/AI-X.png" alt="0RWX level X: AI made" width="100" align="left" /></a>
+  <a href="https://0rwx.com/"><img src="assets/0rwx/AI-X.png" alt="0RWX AI:X, AI made" width="100" align="left" /></a>
 </p>
 
 This project follows the [0RWX](https://0rwx.com/) framework at level **EXECUTE (AI:X)**, which 0RWX calls AI made. The code, the tests and the documentation were written by Claude, by Anthropic, working to my direction, and I decide what the game is, play the builds and choose what ships. I haven't read the code: the tests, the checks that run on every change and playing the game are how the work is judged. Commits written this way carry a `Co-Authored-By: Claude` trailer. The game's text, names and art are held to the same licences and rules as everything else here (see [Credits](CREDITS.md) and [Trademarks](TRADEMARKS.md)).

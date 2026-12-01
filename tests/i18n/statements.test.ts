@@ -59,7 +59,7 @@ describe('the statements on the About screen', () => {
   });
 
   it('keep the AI usage disclosure to the design system’s long form', () => {
-    expect(t('about.ai.title')).toBe('AI usage');
+    expect(t('about.ai.title')).toBe('AI usage disclosure');
     const parts = tParts('about.ai', {
       framework: (text) => ({ tag: 'framework', text }),
       level: (text) => ({ tag: 'level', text }),
