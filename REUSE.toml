@@ -56,6 +56,23 @@ precedence = "override"
 SPDX-FileCopyrightText = "Namtao Productions"
 SPDX-License-Identifier = "CC0-1.0"
 
+# The Intersex-Inclusive Progress Pride flag (designed by Valentino Vecchietti; vector by Nikki on Wikimedia
+# Commons), released under CC0 (public domain).
+[[annotations]]
+path = "assets/values/intersex-inclusive-pride-flag.svg"
+precedence = "override"
+SPDX-FileCopyrightText = "Valentino Vecchietti (design); Nikki (vector)"
+SPDX-License-Identifier = "CC0-1.0"
+
+# The Australian Aboriginal flag (designed by Harold Thomas; vector by Trisreed on Wikimedia Commons). It is
+# not under an open licence: it is free to reproduce unaltered, and it is the one exception to the rule that
+# assets are GPL-compatible (see LICENSES/LicenseRef-Australian-Aboriginal-Flag.txt and CREDITS.md).
+[[annotations]]
+path = "assets/values/aboriginal-flag.svg"
+precedence = "override"
+SPDX-FileCopyrightText = "Harold Thomas (design); Commonwealth of Australia"
+SPDX-License-Identifier = "LicenseRef-Australian-Aboriginal-Flag"
+
 # Screenshots are pictures of the game itself, so they stay under the GPL with the rest of the project, as does
 # the web manifest.
 [[annotations]]

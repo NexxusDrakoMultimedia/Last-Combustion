@@ -39,6 +39,27 @@ export function t(key: MessageKey, values?: MessageValues): string {
   return String(format.format(values));
 }
 
+/**
+ * Looks up a message with tags in it (`<designer>Harold Thomas</designer>`) and returns its parts,
+ * with each tag's text handed to the matching function, so a screen can turn it into a link
+ * without the sentence being split across keys. Refuses (throws) on a tag it has no function for.
+ */
+export function tParts<T>(
+  key: MessageKey,
+  tags: Record<string, (text: string) => T>,
+): Array<string | T> {
+  const text = catalogues[locale]?.[key] ?? catalogues['en']?.[key];
+  if (text === undefined) throw new Error(`Missing text for key "${key}"`);
+  const values = Object.fromEntries(
+    Object.entries(tags).map(([tag, render]) => [
+      tag,
+      (chunks: Array<string | T>) => render(chunks.join('')),
+    ]),
+  );
+  const out = new IntlMessageFormat(text, formatLocale()).format<T>(values);
+  return Array.isArray(out) ? out : [out as string | T];
+}
+
 /** Whether a message exists for a key that is only known at run time. */
 export function hasText(key: string): key is MessageKey {
   return (catalogues[locale] ?? catalogues['en'])?.[key] !== undefined;

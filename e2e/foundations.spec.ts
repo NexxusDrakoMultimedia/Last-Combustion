@@ -31,6 +31,19 @@ test('starts a career, runs a round, saves and reloads in the browser', async ({
     'href',
     'https://nexxusdrako.au/',
   );
+  // It carries NDM's Acknowledgement of Country and Queer by design statement.
+  await expect(
+    page.getByRole('heading', { name: messages['about.acknowledgement.title'] }),
+  ).toBeVisible();
+  await expect(page.getByText(messages['about.queer'])).toBeVisible();
+  await expect(
+    page.getByRole('img', { name: messages['about.acknowledgement.flag'] }),
+  ).toBeVisible();
+  await expect(page.getByRole('img', { name: messages['about.queer.flag'] })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Valentino Vecchietti' })).toHaveAttribute(
+    'href',
+    'https://en.wikipedia.org/wiki/Valentino_Vecchietti',
+  );
   // Credits and the changelog are tabs of the same screen.
   await page.getByRole('tab', { name: messages['about.tab.credits'] }).click();
   await expect(page.getByRole('link', { name: 'lipis/flag-icons' })).toBeVisible();

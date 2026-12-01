@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: Nexxus Drako Multimedia
+import { describe, expect, it } from 'vitest';
+import { t, tParts } from '../../src/i18n';
+import { siteLinks } from '../../src/sim/worldgen/data';
+
+describe('the statements on the About screen', () => {
+  it('keep the Acknowledgement of Country to the design system’s long form', () => {
+    expect(t('about.acknowledgement.title')).toBe('Acknowledgement of Country');
+    const text = t('about.acknowledgement');
+    for (const phrase of [
+      'stolen lands of the Jagera and Turrbal peoples',
+      'what is now called Brisbane',
+      'Sovereignty was never ceded.',
+      'always was, and always will be, Aboriginal land',
+      'Jagera and Turrbal Elders past and present',
+      'Aboriginal and Torres Strait Islander peoples',
+      'Australian South Sea Islander peoples',
+      'land back, treaty and truth-telling',
+    ]) {
+      expect(text).toContain(phrase);
+    }
+    expect(text).not.toMatch(/welcome to country/i);
+  });
+
+  it('credit each flag with a link for every tag in its credit line', () => {
+    for (const id of ['acknowledgement', 'queer'] as const) {
+      const links = siteLinks.flags[id];
+      const parts = tParts(`about.${id}.credit`, {
+        designer: (text) => ({ tag: 'designer', text }),
+        source: (text) => ({ tag: 'source', text }),
+        licence: (text) => ({ tag: 'licence', text }),
+      });
+      const tags = parts.filter((p) => typeof p !== 'string').map((p) => p.tag);
+      expect(tags.sort()).toEqual(Object.keys(links).sort());
+      for (const url of Object.values(links)) expect(new URL(url).protocol).toBe('https:');
+    }
+    const text = (id: 'acknowledgement' | 'queer') =>
+      tParts(`about.${id}.credit`, {
+        designer: (s) => s,
+        source: (s) => s,
+        licence: (s) => s,
+      }).join('');
+    expect(text('acknowledgement')).toBe(
+      'Australian Aboriginal flag designed by Harold Thomas. Vector by Trisreed via Wikimedia Commons, copyrighted free use.',
+    );
+    expect(text('queer')).toBe(
+      'Intersex-Inclusive Progress Pride flag designed by Valentino Vecchietti. Vector by Nikki via Wikimedia Commons, CC0.',
+    );
+  });
+
+  it('keep the Queer by design statement whole', () => {
+    expect(t('about.queer.title')).toBe('Queer by design');
+    const text = t('about.queer');
+    expect(text).toContain('queer-run and queer-made');
+    expect(text).toContain('actively backed. Not tolerated, backed.');
+    expect(text).toContain('no warnings and no debate');
+    expect(text).toMatch(/Trans rights are human rights\.$/);
+  });
+});
