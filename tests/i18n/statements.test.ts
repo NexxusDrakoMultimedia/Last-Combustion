@@ -57,4 +57,24 @@ describe('the statements on the About screen', () => {
     expect(text).toContain('no warnings and no debate');
     expect(text).toMatch(/Trans rights are human rights\.$/);
   });
+
+  it('keep the AI usage disclosure to the design system’s long form', () => {
+    expect(t('about.ai.title')).toBe('AI usage');
+    const parts = tParts('about.ai', {
+      framework: (text) => ({ tag: 'framework', text }),
+      level: (text) => ({ tag: 'level', text }),
+    });
+    expect(parts.filter((p) => typeof p !== 'string')).toEqual([
+      { tag: 'framework', text: '0RWX' },
+      { tag: 'level', text: 'EXECUTE (AI:X)' },
+    ]);
+    expect(new URL(siteLinks.ai.framework).href).toBe('https://0rwx.com/');
+    const text = tParts('about.ai', { framework: (s) => s, level: (s) => s }).join('');
+    expect(text).toContain('framework at level EXECUTE (AI:X), which 0RWX calls AI made.');
+    expect(text).toContain('Claude, by Anthropic');
+    // The pro user choice paragraph is kept whole, its last two lines included.
+    expect(t('about.ai.choice')).toBe(
+      "I'm not anti-AI, and I'm not pro-AI either. I'm pro choice: you get to decide what you're comfortable with, and this disclosure is here to help you do that. If generative AI really isn't your thing, that's fair, and this project probably isn't for you. And if you're bringing far-right politics along, this isn't the place for you either.",
+    );
+  });
 });

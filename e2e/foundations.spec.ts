@@ -44,6 +44,10 @@ test('starts a career, runs a round, saves and reloads in the browser', async ({
     'href',
     'https://en.wikipedia.org/wiki/Valentino_Vecchietti',
   );
+  // And the AI usage disclosure, with its 0RWX badge and the pro user choice paragraph.
+  await expect(page.getByRole('heading', { name: messages['about.ai.title'] })).toBeVisible();
+  await expect(page.getByRole('img', { name: messages['about.ai.badge'] })).toBeVisible();
+  await expect(page.getByText(messages['about.ai.choice'])).toBeVisible();
   // Credits and the changelog are tabs of the same screen.
   await page.getByRole('tab', { name: messages['about.tab.credits'] }).click();
   await expect(page.getByRole('link', { name: 'lipis/flag-icons' })).toBeVisible();

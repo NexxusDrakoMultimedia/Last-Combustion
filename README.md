@@ -107,10 +107,12 @@ Last Combustion is a work of fiction. The manufacturers, cars, sponsors, supplie
 ## How AI was used
 
 <p>
-  <a href="https://0rwx.com/"><img src="assets/0rwx/AI-X.png" alt="0rwx level X: AI made" width="100" align="left" /></a>
+  <a href="https://0rwx.com/"><img src="assets/0rwx/AI-X.png" alt="0RWX level X: AI made" width="100" align="left" /></a>
 </p>
 
-Last Combustion is declared **AI:X** on the [0rwx](https://0rwx.com/) scale, the Execute level: **AI made, the owner curates.** The code, the tests and the documentation were written by Claude (Anthropic) working to the owner's direction, and the owner decides what the game is, plays the builds and chooses what ships. The owner has not read the code: the tests, the checks that run on every change and playing the game are how the work is judged. Commits written this way carry a `Co-Authored-By: Claude` trailer. The game's text, names and art are held to the same licences and rules as everything else here (see [Credits](CREDITS.md) and [Trademarks](TRADEMARKS.md)).
+This project follows the [0RWX](https://0rwx.com/) framework at level **EXECUTE (AI:X)**, which 0RWX calls AI made. The code, the tests and the documentation were written by Claude, by Anthropic, working to my direction, and I decide what the game is, play the builds and choose what ships. I haven't read the code: the tests, the checks that run on every change and playing the game are how the work is judged. Commits written this way carry a `Co-Authored-By: Claude` trailer. The game's text, names and art are held to the same licences and rules as everything else here (see [Credits](CREDITS.md) and [Trademarks](TRADEMARKS.md)).
+
+I'm not anti-AI, and I'm not pro-AI either. I'm pro choice: you get to decide what you're comfortable with, and this disclosure is here to help you do that. If generative AI really isn't your thing, that's fair, and this project probably isn't for you. And if you're bringing far-right politics along, this isn't the place for you either.
 
 <br clear="left" />
 
