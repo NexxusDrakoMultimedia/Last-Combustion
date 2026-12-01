@@ -8,9 +8,9 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [0.3.1] - 2026-12-01
 
-### Added
+### Fixed
 
-- The About screen carries Nexxus Drako Multimedia's Acknowledgement of Country and Queer by design statement, with the Australian Aboriginal flag and the Intersex-Inclusive Progress Pride flag.
+- The About screen now carries Nexxus Drako Multimedia's Acknowledgement of Country and Queer by design statement, with the Australian Aboriginal flag and the Intersex-Inclusive Progress Pride flag, which were missing from 0.3.0.
 
 ## [0.3.0] - 2026-11-22
 
