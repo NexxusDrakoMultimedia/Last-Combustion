@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: Nexxus Drako Multimedia
+User-agent: *
+Allow: /
+
+Sitemap: https://lc.nexxusdrako.au/sitemap.xml

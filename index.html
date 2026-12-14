@@ -35,9 +35,54 @@
       content="Racing team simulation game based in a post-petrol world, where the last petrolheads ply their craft."
     />
     <meta name="twitter:image" content="https://lc.nexxusdrako.au/og-card.png" />
+    <link rel="canonical" href="https://lc.nexxusdrako.au/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://nexxusdrako.au/#organization",
+            "name": "Nexxus Drako Multimedia",
+            "url": "https://nexxusdrako.au/",
+            "logo": "https://nexxusdrako.au/assets/brand/ndm-horizontal-gold.webp",
+            "email": "nexxus@nexxusdrako.au"
+          },
+          {
+            "@type": "VideoGame",
+            "@id": "https://lc.nexxusdrako.au/#game",
+            "name": "The Last Combustion of the Petrol Engine",
+            "alternateName": "Last Combustion",
+            "url": "https://lc.nexxusdrako.au/",
+            "sameAs": "https://github.com/NexxusDrakoMultimedia/Last-Combustion",
+            "image": "https://lc.nexxusdrako.au/og-card.png",
+            "description": "A racing team simulation game set in a post-petrol world, where you run a garage.",
+            "gamePlatform": "Web browser",
+            "inLanguage": "en-AU",
+            "author": { "@type": "Person", "name": "Pyra Drake" },
+            "publisher": { "@id": "https://nexxusdrako.au/#organization" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown until the game loads, and without JavaScript. React replaces it. -->
+      <main>
+        <h1>The Last Combustion of the Petrol Engine</h1>
+        <p>Last Combustion is a racing team simulation game set in a post-petrol world.</p>
+        <p>The last petrolheads ply their craft on closed Australian public roads in 2031.</p>
+        <p>You run a garage: upgrade the cars, sign the drivers and keep the money coming.</p>
+        <p>It's a management game first, as much a garage simulation as a racing one.</p>
+        <p>It runs in your browser, needs JavaScript and is still a work in progress.</p>
+        <ul>
+          <li><a href="https://nexxusdrako.au/games/">More games and mods by Nexxus Drako</a></li>
+          <li><a href="https://github.com/NexxusDrakoMultimedia/Last-Combustion">On GitHub</a></li>
+          <li><a href="https://nexxusdrako.au/">Nexxus Drako Multimedia</a></li>
+        </ul>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
