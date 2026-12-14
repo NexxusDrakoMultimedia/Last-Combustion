@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+### Added
+
+- The page now shows a heading, a short description of the game and links back to Nexxus Drako Multimedia while the game loads (and to visitors and search crawlers without JavaScript). It also carries a canonical address, structured data for the game and Nexxus Drako Multimedia, and its own `robots.txt` and `sitemap.xml`.
+
 ### Fixed
 
 - The About screen now carries Nexxus Drako Multimedia's AI usage disclosure (0RWX level EXECUTE, AI:X) as a third column beside its other statements, and the two flags have a thin edge so their dark stripes show on the dark panel.
