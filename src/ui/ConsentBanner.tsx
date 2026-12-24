@@ -20,8 +20,10 @@ const OPTIONAL: readonly Optional[] = ['google', 'gameAnalytics', 'monitoring'];
  * The cookie settings of the web build (GameAnalytics, the Google tag, Better Stack and error
  * reports). It appears only when the build has a telemetry key. Telemetry is opt-in: nothing optional
  * loads until the visitor accepts it. The first visit shows the list with only the required item
- * ticked and two answers, **Accept All** and **Reject Non-Essential**. Reopening it later lets the
- * visitor tick each tool and shows **Accept** and **Cancel** in the same places.
+ * ticked, every optional tool free to tick, and three answers: **Accept All** and **Reject
+ * Non-Essential**, which look alike and ignore the ticks, and **Save My Choices**, which keeps exactly
+ * what is ticked. A tick does nothing until a button is pressed. Reopening it later shows the saved
+ * ticks with **Accept** (keeps the ticks) and **Cancel** (changes nothing).
  */
 export function ConsentBanner() {
   const configured = telemetryConfigured();
@@ -67,6 +69,7 @@ export function ConsentBanner() {
 
   const button =
     'rounded px-4 py-2 text-sm font-semibold uppercase tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400';
+  const solid = `${button} bg-red-600 text-white hover:bg-red-500`;
 
   if (!open) {
     return (
@@ -94,7 +97,7 @@ export function ConsentBanner() {
         type="checkbox"
         className="mt-1 h-4 w-4 accent-red-600"
         checked={ticked}
-        disabled={optional === undefined || first}
+        disabled={optional === undefined}
         onChange={(e) => optional && setDraft({ ...draft, [optional]: e.target.checked })}
       />
       <span className="lc-display text-sm">
@@ -126,22 +129,36 @@ export function ConsentBanner() {
           row(t(`consent.${key}.title`), t(`consent.${key}.body`), draft[key], key, key),
         )}
         <p className="text-xs text-zinc-400">{t('consent.note')}</p>
-        <div className="flex flex-wrap gap-2 pt-1">
-          <button
-            type="button"
-            className={`${button} bg-red-600 text-white hover:bg-red-500`}
-            onClick={() => choose(first ? ACCEPT_ALL : draft)}
-          >
-            {first ? t('consent.acceptAll') : t('consent.accept')}
-          </button>
-          <button
-            type="button"
-            className={`${button} border border-zinc-600 bg-transparent font-normal text-zinc-400 hover:text-zinc-200`}
-            onClick={() => (first ? choose(REJECT_OPTIONAL) : cancel())}
-          >
-            {first ? t('consent.rejectOptional') : t('consent.cancel')}
-          </button>
-        </div>
+        {first ? (
+          <div className="grid gap-2 pt-1 sm:grid-cols-3">
+            <button type="button" className={solid} onClick={() => choose(ACCEPT_ALL)}>
+              {t('consent.acceptAll')}
+            </button>
+            <button
+              type="button"
+              className={`${button} border border-zinc-400 text-zinc-100 hover:bg-zinc-800`}
+              onClick={() => choose(draft)}
+            >
+              {t('consent.saveChoices')}
+            </button>
+            <button type="button" className={solid} onClick={() => choose(REJECT_OPTIONAL)}>
+              {t('consent.rejectOptional')}
+            </button>
+          </div>
+        ) : (
+          <div className="flex flex-wrap gap-2 pt-1">
+            <button type="button" className={solid} onClick={() => choose(draft)}>
+              {t('consent.accept')}
+            </button>
+            <button
+              type="button"
+              className={`${button} border border-zinc-600 bg-transparent font-normal text-zinc-400 hover:text-zinc-200`}
+              onClick={cancel}
+            >
+              {t('consent.cancel')}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

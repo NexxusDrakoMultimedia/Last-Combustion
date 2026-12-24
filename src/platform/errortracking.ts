@@ -4,8 +4,8 @@
 /**
  * Error tracking on Better Stack, through the Sentry SDK for React, used only on the hosted web build.
  * The DSN is given at build time as `VITE_SENTRY_DSN`; without it nothing here does anything. Like the
- * other telemetry tools, the SDK is only fetched (as a chunk of its own) and started unless the
- * visitor has opted out. It reports uncaught errors and unhandled promise rejections and nothing
+ * other telemetry tools, the SDK is only fetched (as a chunk of its own) and started once the
+ * visitor has opted in. It reports uncaught errors and unhandled promise rejections and nothing
  * else: no performance traces, no breadcrumbs (so no record of what was clicked or logged), no request
  * details, and no user.
  */
