@@ -19,13 +19,16 @@ import { ConsentBanner } from '../../src/ui/ConsentBanner';
 
 // The two SDKs are the outside world: what matters is whether the popup starts them.
 const sdk = vi.hoisted(() => ({ gameAnalytics: vi.fn(), sentry: vi.fn() }));
+// The same shape as the browser bundle, which has no top-level `GameAnalytics`.
 vi.mock('gameanalytics', () => ({
-  GameAnalytics: {
-    configureBuild: () => undefined,
-    configureAvailableResourceCurrencies: () => undefined,
-    configureAvailableResourceItemTypes: () => undefined,
-    initialize: sdk.gameAnalytics,
-    setEnabledEventSubmission: () => undefined,
+  gameanalytics: {
+    GameAnalytics: {
+      configureBuild: () => undefined,
+      configureAvailableResourceCurrencies: () => undefined,
+      configureAvailableResourceItemTypes: () => undefined,
+      initialize: sdk.gameAnalytics,
+    },
+    state: { GAState: { setEnabledEventSubmission: () => undefined } },
   },
 }));
 vi.mock('@sentry/react', () => ({ init: sdk.sentry, close: () => Promise.resolve(true) }));

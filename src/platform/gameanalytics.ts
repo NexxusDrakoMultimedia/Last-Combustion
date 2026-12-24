@@ -99,40 +99,65 @@ export function createGameAnalyticsSink(sdk: GameAnalyticsSdk): TelemetrySink {
   };
 }
 
-/** Fetches the SDK. It is a separate chunk, so it is not loaded until the visitor has opted in. */
+/**
+ * Fetches the SDK. It is a separate chunk, so it is not loaded until the visitor has opted in. The
+ * class is read from the `gameanalytics` namespace because the browser bundle exports nothing else
+ * that holds it (the package's types also promise a top-level `GameAnalytics`, which is not there).
+ */
 async function importSdk(): Promise<GameAnalyticsSdk> {
-  const module = (await import('gameanalytics')) as unknown as { GameAnalytics: GameAnalyticsSdk };
-  return module.GameAnalytics;
+  const { gameanalytics } = await import('gameanalytics');
+  // The SDK's own call waits in its queue, which is held until its first request is answered and then
+  // sends the session start first. Setting the state directly stops it at once.
+  return Object.assign(Object.create(gameanalytics.GameAnalytics) as GameAnalyticsSdk, {
+    setEnabledEventSubmission: (flag: boolean) =>
+      gameanalytics.state.GAState.setEnabledEventSubmission(flag),
+  });
 }
 
 let loaded: Promise<GameAnalyticsSdk> | undefined;
 let sink: TelemetrySink | undefined;
+/** Whether the visitor allows it now: they can change their mind while the SDK is being fetched. */
+let allowed = false;
+let initialised = false;
 
 /**
  * Starts GameAnalytics and returns a sink for it. Events sent before the SDK has loaded wait for
- * it, in order. Safe to call more than once.
+ * it, in order. Nothing is initialised or sent if it is stopped before then. Safe to call more
+ * than once.
  */
 export function startGameAnalytics(
   keys: GameAnalyticsKeys,
   build: string,
   load: () => Promise<GameAnalyticsSdk> = importSdk,
 ): TelemetrySink {
-  if (sink) {
-    void loaded?.then((sdk) => sdk.setEnabledEventSubmission(true));
-    return sink;
-  }
-  loaded = load().then((sdk) => {
+  allowed = true;
+  const begin = (sdk: GameAnalyticsSdk): GameAnalyticsSdk => {
+    if (!allowed) return sdk;
+    if (initialised) {
+      sdk.setEnabledEventSubmission(true);
+      return sdk;
+    }
     sdk.configureBuild(build);
     sdk.configureAvailableResourceCurrencies([RESOURCE_CURRENCY]);
     sdk.configureAvailableResourceItemTypes(RESOURCE_ITEM_TYPES);
     sdk.initialize(keys.gameKey, keys.secretKey);
+    initialised = true;
     return sdk;
-  });
+  };
+  if (sink) {
+    void loaded?.then(begin).catch(() => undefined);
+    return sink;
+  }
+  loaded = load().then(begin);
   // If the SDK cannot be fetched (offline, or blocked), telemetry simply does not happen.
   loaded.catch(() => undefined);
   sink = {
     send(event) {
-      void loaded?.then((sdk) => createGameAnalyticsSink(sdk).send(event)).catch(() => undefined);
+      void loaded
+        ?.then((sdk) => {
+          if (allowed) createGameAnalyticsSink(sdk).send(event);
+        })
+        .catch(() => undefined);
     },
   };
   return sink;
@@ -140,11 +165,18 @@ export function startGameAnalytics(
 
 /** Stops GameAnalytics from sending anything more. */
 export function stopGameAnalytics(): void {
-  void loaded?.then((sdk) => sdk.setEnabledEventSubmission(false)).catch(() => undefined);
+  allowed = false;
+  void loaded
+    ?.then((sdk) => {
+      if (initialised && !allowed) sdk.setEnabledEventSubmission(false);
+    })
+    .catch(() => undefined);
 }
 
 /** Forgets the started SDK (for tests). */
 export function resetGameAnalytics(): void {
   loaded = undefined;
   sink = undefined;
+  allowed = false;
+  initialised = false;
 }
