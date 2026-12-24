@@ -16,6 +16,7 @@
   "consent.monitoring.body": "Loads Better Stack's script to see how the site is running, and sends it error reports (the error and where it happened).",
   "consent.note": "None of these ever gets names, your garage or your saved data. Only fixed categories, counts and amounts are sent.",
   "consent.acceptAll": "Accept All",
+  "consent.saveChoices": "Save My Choices",
   "consent.rejectOptional": "Reject Non-Essential",
   "consent.accept": "Accept",
   "consent.cancel": "Cancel",

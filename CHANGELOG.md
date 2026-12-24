@@ -10,8 +10,13 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 - The page now shows a heading, a short description of the game and links back to Nexxus Drako Multimedia while the game loads (and to visitors and search crawlers without JavaScript). It also carries a canonical address, structured data for the game and Nexxus Drako Multimedia, and its own `robots.txt` and `sitemap.xml`.
 
+### Changed
+
+- **Choose your cookies on the first visit.** The Cookie settings popup now lets you tick Google Analytics, GameAnalytics and Better Stack one by one the first time you see it, and Save My Choices keeps exactly what you ticked. Accept All and Reject Non-Essential are now equally prominent. If you have already chosen, your choice stands and you are not asked again.
+
 ### Fixed
 
+- The Google Analytics cookies now last up to 13 months, as the Cookie settings popup says (they lasted two years), and stay on the game's own address, with Google's advertising features off. Turning Google Analytics off now removes the cookies completely, including those set by earlier versions, which used to be left behind.
 - The page's structured data now describes Nexxus Drako Multimedia in full (logo, description, founder and profiles), matching nexxusdrako.au, so search tools no longer report it as incomplete.
 - The About screen now carries Nexxus Drako Multimedia's AI usage disclosure (0RWX level EXECUTE, AI:X) as a third column beside its other statements, and the two flags have a thin edge so their dark stripes show on the dark panel.
 
