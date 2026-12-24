@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 - The page's structured data now describes Nexxus Drako Multimedia in full (logo, description, founder and profiles), matching nexxusdrako.au, so search tools no longer report it as incomplete.
 - The About screen now carries Nexxus Drako Multimedia's AI usage disclosure (0RWX level EXECUTE, AI:X) as a third column beside its other statements, and the two flags have a thin edge so their dark stripes show on the dark panel.
+- GameAnalytics now starts when you accept it in the Cookie settings popup. Before, it never ran, even if you had accepted it, so if you did, it starts the next time you open the game. Turning it off stops it at once, and the popup now lists everything it sends and keeps.
 
 ## [0.3.1] - 2026-12-01
 
