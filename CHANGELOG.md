@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [0.3.2] - 2027-01-01
+
+**Saves from 0.3.0 and 0.3.1 load and carry on, with the car models renamed. Once saved in 0.3.2 they cannot be opened in an earlier version.**
+
 ### Added
 
 - The page now shows a heading, a short description of the game and links back to Nexxus Drako Multimedia while the game loads (and to visitors and search crawlers without JavaScript). It also carries a canonical address, structured data for the game and Nexxus Drako Multimedia, and its own `robots.txt` and `sitemap.xml`.
