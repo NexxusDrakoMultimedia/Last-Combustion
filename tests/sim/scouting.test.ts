@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { createRng } from '../../src/sim/rng';
 import { scoutingBalance } from '../../src/sim/worldgen/data';
 import { describe, expect, it } from 'vitest';
