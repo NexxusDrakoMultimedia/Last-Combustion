@@ -461,6 +461,37 @@ Not built yet, planned for M8 (slice 1 of [the M8 plan](M8_PLAN.md), beside the 
   - **Hard.** The ghost faithfully recreates the original driver's qualifying run.
   - **Built so far (M7).** The prelims are simulated in one batch, so the ghost is a pick made before a round's prelims and settled after them, not a car on a live view. From the second season the Entries panel offers, for each of the garage's entries, no ghost, the Easy ghost, or a Hard ghost from last season's top five drivers by points who set a time on the same course (the six cars of the design are five drivers and Pyra Drake's #313 demo run, which is not in the game yet, so the first season has no ghost at all). With the Easy ghost picked, the screen also shows a lap to aim for (`expectedLapMs`: what that driver and car should manage on the course in still, mistake-free conditions, less the two seconds the ghost runs ahead), a guide only. The live ghost stays a picture, and the ghost never changes a lap. A Hard ghost's time is that driver's prelim time on the course last season; a run that is faster beats it, and an equal or slower one, or one that ended without a time, does not. The Easy ghost's time is the entry's own run less 2 seconds (`ghost` in `data/balance.json`), so it is always ahead and is neither beaten nor lost to; its hints and assistance wait for the live view of slice 3. The picks are for the next round whose prelims have not been run, and the list under them shows how the last round's ghosts went. A ghost changes nothing else: not pace, fans, reputation or rivalries.
 
+## History from 2026 and the wider world (planned)
+
+Not built yet, planned for M8 (slice 6 of [the M8 plan](M8_PLAN.md)). **Where this section and a built rule elsewhere in this document disagree, this section is the new design and the other rule stands until it is built.**
+
+### The series runs from 2026
+
+- **Five seasons of history.** The series' first season is 2026, the year the game was launched. A career still starts in 2031, which is now the sixth season. The seasons of 2026 to 2030 are simulated from the career seed when the career is created, so every career has its own champions, records and rivalries.
+- **What the history leaves behind.** Season results and champions in the Almanac, course records, driver and garage reputation, fans, gold and silver borders, rivalries, cars with race kilometres and a results history, and last season's ranking.
+- **Rules that change for 2031.** Numbers 1 to 40 follow the 2030 ranking and the Round 1 order is seeded by it. Ghosts are offered from the first season of a career. Rookie of the Year is given in 2031. Chassis can start with race kilometres. A driver can start with a gold border.
+- **Fans.** The 200,000 start and the fast growth of the first five seasons move to 2026 to 2030, so the series is established by 2031 (the fan and balance targets are retuned when this is built).
+- **Results only.** The history simulates entries, results and who moved where, not daily life or money, so creating a career stays quick.
+
+### Pyra Drake and Drake Motorsports
+
+- **Racing years.** Pyra Drake raced the #313 Homura Shinku R-7 from 2026 to 2030, as one of the best drivers in history, and retired at the end of 2030 to manage her garage. Her results are part of every career's history. #313 is retired with her.
+- **Her garage in a standard career.** Drake Motorsports is in the 2031 field as one of the 96 garages, managed by her. The field stays at 96 garages and 313 entries.
+- **Dragon-blooded drivers.** Drake Motorsports heavily favours signing dragon-blooded drivers: at the start of a career and whenever it fills a seat, a dragon-blooded driver who is free counts many times more than anyone else (a weight in `data/balance.json`, proposed 10). As elsewhere, the game does not explain them.
+- **The Founder's career** is unchanged in how it starts. The player takes her place in 2031, with the history above behind her.
+
+### The Junior Series
+
+The Junior Series still launches in 2036. Nothing of it exists in the 2026 to 2030 history.
+
+### Nations and growth
+
+- **Where the series is known.** It starts well marketed in Australia and the Asia-Pacific, with word of mouth in Europe and North America. Proposed shares of drivers and foreign garages: 60% Australia, 28% the rest of the Asia-Pacific (Singapore included), 12% everywhere else.
+- **Makers and sponsors from more nations.** Car makers, part makers and sponsors come from more Asia-Pacific nations (among them New Zealand, China, Taiwan, Thailand, Malaysia, Indonesia, India and Singapore) as well as Europe and North America. Sponsors stay mostly Australian.
+- **Sponsor names are drawn from the seed**, from word lists per country, like car makers and models.
+- **The world grows into the series.** In 2026 most companies are Australian or from the Asia-Pacific. More sponsors, car makers and part makers enter as the series spreads, and some leave. The shares by year are in `data/`. A company that leaves can return, as now.
+- **Saves from before** keep their names, nations and history: the new history is for new careers.
+
 ## Attention flags
 
 Every car's driving data is streamed by telemetry to the central computer at Last Combustion headquarters. The AI there flags drivers it judges to have superior skill, and alerts both the broadcast and every garage's comms room.
