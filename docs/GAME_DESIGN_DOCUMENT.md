@@ -437,7 +437,7 @@ Every upgrade changes some mix of power, weight, handling, cost and road legalit
 
 ### Randomised parts and cars (planned)
 
-Not built yet, and no milestone is set for it. Every career should have its own parts and its own cars, without any of them being simply the best. Everything here is drawn from named streams of the career seed, so the same seed always gives the same figures, and the ranges live in `data/`.
+Not built yet, planned for M8 (slice 1 of [the M8 plan](M8_PLAN.md), beside the random car names). Every career should have its own parts and its own cars, without any of them being simply the best. Everything here is drawn from named streams of the career seed, so the same seed always gives the same figures, and the ranges live in `data/`.
 
 - **Parts trade one stat for another.** The data gives each category and grade its base figures. At the start of a career every maker's part draws its own power, weight, grip, handling, traction, legality cost and price around them. A part that gains more in one figure gives some back in another: each category and grade has a budget, every gain spends from it, and every drawback or higher price pays into it. No part is better in every figure than another of its category and grade for the same price or less. A premium maker has a larger budget and charges for it.
 - **Makers have a leaning.** A maker favours something (power, low weight, handling, road legality or price) across all its parts, so a maker is worth knowing.
