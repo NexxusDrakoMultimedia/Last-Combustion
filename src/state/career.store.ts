@@ -158,10 +158,12 @@ import type { FacilityKind } from '../sim/facilities';
 import {
   dismissExecutive,
   executiveCandidateViews,
+  executiveMarketViews,
   executiveCapacity,
   garageExecutives,
   recentDepartures,
   offerExecutiveContract,
+  openExecutiveMarketNegotiation,
   openExecutiveNegotiation,
   type Executive,
   type ExecutiveDeparture,
@@ -385,7 +387,12 @@ interface CareerState {
   /** The executives the garage employs, the slots its prestige allows, and who is on offer for each empty role. */
   executives: Executive[];
   executiveCapacity: { slots: number; used: number };
-  executiveOffers: { role: ExecutiveRole; offers: ExecutiveOfferView[] }[];
+  executiveOffers: {
+    role: ExecutiveRole;
+    offers: ExecutiveOfferView[];
+    /** People from the job market on offer for the role. */
+    market: (ExecutiveOfferView & { id: number })[];
+  }[];
   executiveNegotiation: ActiveExecutiveNegotiation | undefined;
   /** The executives lost to retirement or a rival this year. */
   executiveDepartures: ExecutiveDeparture[];
@@ -452,6 +459,7 @@ interface CareerState {
   moveDriverHome(driverId: number, place: string): Promise<void>;
   raceCar(carId: number): Promise<void>;
   negotiateExecutive(role: ExecutiveRole, offer: number): Promise<void>;
+  negotiateMarketExecutive(role: ExecutiveRole, executiveId: number): Promise<void>;
   offerExecutive(salary: number, years: number): Promise<void>;
   endExecutiveNegotiation(): void;
   negotiateSupply(supplierId: number): Promise<void>;
@@ -636,6 +644,7 @@ export const useCareerStore = create<CareerState>()((set, get) => {
             ).map((role) => ({
               role,
               offers: executiveCandidateViews(db, playerGarageId(db)!, role),
+              market: executiveMarketViews(db, playerGarageId(db)!, role),
             })),
       years: seasonYears(db),
       supply: playerGarageId(db) === null ? undefined : supplyView(db, playerGarageId(db)!),
@@ -1060,6 +1069,29 @@ export const useCareerStore = create<CareerState>()((set, get) => {
         });
         return undefined;
       }, 'ExecutiveNegotiate'),
+
+    negotiateMarketExecutive: (role, executiveId) =>
+      run(async () => {
+        if (!openDb) return undefined;
+        const garageId = playerGarageId(openDb);
+        const chosen = get()
+          .executiveOffers.find((o) => o.role === role)
+          ?.market.find((m) => m.id === executiveId);
+        if (garageId === null || !chosen) return undefined;
+        const n = openExecutiveMarketNegotiation(openDb, garageId, role, executiveId);
+        trackDesign(undefined, 'Executive', 'MarketTalks', role);
+        set({
+          executiveNegotiation: {
+            id: n.id,
+            role,
+            name: chosen.name,
+            skill: chosen.skill,
+            fair: negotiationHint(openDb, n.id),
+            patience: n.patience,
+          },
+        });
+        return undefined;
+      }),
 
     offerExecutive: (salary, years) =>
       run(async () => {
