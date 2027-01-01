@@ -470,7 +470,16 @@ Not built yet, planned for M8 (slice 6 of [the M8 plan](M8_PLAN.md)). **Where th
 - **Five seasons of history.** The series' first season is 2026, the year the game was launched. A career still starts in 2031, which is now the sixth season. The seasons of 2026 to 2030 are simulated from the career seed when the career is created, so every career has its own champions, records and rivalries.
 - **What the history leaves behind.** Season results and champions in the Almanac, course records, driver and garage reputation, fans, gold and silver borders, rivalries, cars with race kilometres and a results history, and last season's ranking.
 - **Rules that change for 2031.** Numbers 1 to 40 follow the 2030 ranking and the Round 1 order is seeded by it. Ghosts are offered from the first season of a career. Rookie of the Year is given in 2031. Chassis can start with race kilometres. A driver can start with a gold border.
-- **Fans.** The 200,000 start and the fast growth of the first five seasons move to 2026 to 2030, so the series is established by 2031 (the fan and balance targets are retuned when this is built).
+- **Fans.** The series has 200,000 fans in 2026 and about 3.1 million by 2031, so it grows about 73% a year through the history (the buzz, attention flags and festival bonuses are part of that figure, not added on top). From 2031 the growth after the first five seasons applies (8% a year plus the bonuses), and the Junior launch still adds its 10% in 2036. The fans of drivers, garages, cars and flags, and anything priced from fans, are retuned when this is built.
+
+  | Season | Series fans |
+  | --- | --- |
+  | 2026 | 200,000 |
+  | 2027 | 350,000 |
+  | 2028 | 600,000 |
+  | 2029 | 1,000,000 |
+  | 2030 | 1,800,000 |
+  | 2031 | 3,100,000 |
 - **Results only.** The history simulates entries, results and who moved where, not daily life or money, so creating a career stays quick.
 
 ### Pyra Drake and Drake Motorsports
