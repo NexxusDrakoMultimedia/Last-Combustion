@@ -38,7 +38,7 @@ export function legalityOf(db: Database, carId: number): number {
 function carRow(db: Database, carId: number) {
   const car = all(
     db,
-    `SELECT c.id, c.plate, c.plate_state, c.garage_id, c.kerb_kg_current, c.tyre_width_mm, m.base_kerb_kg, m.max_tyre_mm, m.base_ps, m.tier, m.layout,
+    `SELECT c.id, c.plate, c.plate_state, c.garage_id, c.kerb_kg_current, c.tyre_width_mm, COALESCE(c.stock_kerb_kg, m.base_kerb_kg) AS base_kerb_kg, m.max_tyre_mm, COALESCE(c.stock_ps, m.base_ps) AS base_ps, m.tier, m.layout,
             g.kind
        FROM car c
        JOIN car_model m ON m.id = c.car_model_id

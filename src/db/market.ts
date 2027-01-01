@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
 import { carTruthOf, exactCar, knowledgeContext, readCar, type CarReading } from './knowledge';
+import { stockFigures } from './carfigures';
 import { equalizerMm } from '../sim/equalizer';
 import type { Layout } from '../sim/worldgen/types';
 import type { Database } from 'sql.js';
@@ -117,7 +118,7 @@ export function buyNewCar(
   if (!garage) throw new Error(`There is no garage ${garageId}.`);
   const model = all(
     db,
-    `SELECT m.id, m.name, m.tier, m.manufacturer_id, m.base_kerb_kg, m.max_tyre_mm, m.layout, m.price_new, m.introduced_year, m.retired_year,
+    `SELECT m.id, m.stable_id, m.name, m.tier, m.manufacturer_id, m.base_kerb_kg, m.max_tyre_mm, m.base_ps, m.layout, m.price_new, m.introduced_year, m.retired_year,
             f.home_country
        FROM car_model m JOIN manufacturer f ON f.id = m.manufacturer_id WHERE m.id = ?`,
     [modelId],
@@ -139,9 +140,19 @@ export function buyNewCar(
     const next = Number(all(db, 'SELECT COALESCE(MAX(id), 0) + 1 AS n FROM car')[0]!.n);
     const prefix = String(model.name).split(' ')[0]!.slice(0, 3).toUpperCase();
     const chassisNo = `LC-${prefix}-${String(next).padStart(5, '0')}`;
+    const spec = stockFigures(
+      db,
+      {
+        stableId: model.stable_id as string,
+        tier: model.tier as string,
+        ps: model.base_ps as number,
+        kerbKg: model.base_kerb_kg as number,
+      },
+      year,
+    );
     db.run(
-      `INSERT INTO car (id, car_model_id, chassis_no, flag, fans, garage_id, model_year, road_km, race_km, wear, kerb_kg_current, tyre_width_mm)
-       VALUES (?, ?, ?, ?, 0, ?, ?, 0, 0, 0, ?, ?)`,
+      `INSERT INTO car (id, car_model_id, chassis_no, flag, fans, garage_id, model_year, road_km, race_km, wear, kerb_kg_current, tyre_width_mm, stock_ps, stock_kerb_kg)
+       VALUES (?, ?, ?, ?, 0, ?, ?, 0, 0, 0, ?, ?, ?, ?)`,
       [
         next,
         modelId,
@@ -149,8 +160,10 @@ export function buyNewCar(
         model.home_country as string,
         garageId,
         year,
-        model.base_kerb_kg as number,
-        equalizerMm(model.base_kerb_kg as number, model.layout as Layout),
+        spec.kerbKg,
+        equalizerMm(spec.kerbKg, model.layout as Layout),
+        spec.drawn ? spec.ps : null,
+        spec.drawn ? spec.kerbKg : null,
       ],
     );
     const plate = registerCar(db, next);
@@ -405,7 +418,7 @@ export function createUsedCar(
   const year = Number(date.slice(0, 4));
   const models = all(
     db,
-    `SELECT m.id, m.name, m.tier, m.base_kerb_kg, m.max_tyre_mm, m.layout, m.price_new, f.home_country
+    `SELECT m.id, m.stable_id, m.name, m.tier, m.base_kerb_kg, m.max_tyre_mm, m.base_ps, m.layout, m.price_new, f.home_country
        FROM car_model m JOIN manufacturer f ON f.id = m.manufacturer_id
       WHERE m.tier <> 'unique' ORDER BY m.id`,
   );
@@ -435,9 +448,19 @@ export function createUsedCar(
   const id = Number(all(db, 'SELECT COALESCE(MAX(id), 0) + 1 AS n FROM car')[0]!.n);
   const prefix = String(model.name).split(' ')[0]!.slice(0, 3).toUpperCase();
   const chassisNo = `LC-${prefix}-${String(id).padStart(5, '0')}`;
+  const spec = stockFigures(
+    db,
+    {
+      stableId: model.stable_id as string,
+      tier: model.tier as string,
+      ps: model.base_ps as number,
+      kerbKg: model.base_kerb_kg as number,
+    },
+    year - age,
+  );
   db.run(
-    `INSERT INTO car (id, car_model_id, chassis_no, flag, fans, garage_id, model_year, road_km, race_km, wear, kerb_kg_current, tyre_width_mm)
-     VALUES (?, ?, ?, ?, 0, ?, ?, ?, 0, ?, ?, ?)`,
+    `INSERT INTO car (id, car_model_id, chassis_no, flag, fans, garage_id, model_year, road_km, race_km, wear, kerb_kg_current, tyre_width_mm, stock_ps, stock_kerb_kg)
+     VALUES (?, ?, ?, ?, 0, ?, ?, ?, 0, ?, ?, ?, ?, ?)`,
     [
       id,
       model.id as number,
@@ -447,8 +470,10 @@ export function createUsedCar(
       year - age,
       roadKm,
       wear,
-      model.base_kerb_kg as number,
-      equalizerMm(model.base_kerb_kg as number, model.layout as Layout),
+      spec.kerbKg,
+      equalizerMm(spec.kerbKg, model.layout as Layout),
+      spec.drawn ? spec.ps : null,
+      spec.drawn ? spec.kerbKg : null,
     ],
   );
   registerCar(db, id);

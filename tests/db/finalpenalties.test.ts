@@ -47,7 +47,11 @@ describe('penalties in a final, written to the results', () => {
     const before = resultOf(plain.db, plain.entry);
 
     const wide = atTheFinal('final-db-penalty-c');
-    // Fit race parts until the car is just over the road-legality limit.
+    // Fit race parts until the car is just over the road-legality limit. They add nothing else here,
+    // so only the penalty, not a faster car, can move the result.
+    wide.db.run(
+      'UPDATE part SET ps_pct = 0, delta_kg = 0, delta_grip = 0, delta_handling = 0, delta_traction = 0, tyre_mm = 0',
+    );
     let short = 0;
     for (const p of parts.filter((x) => x.grade === 'race')) {
       fitPart(wide.db, wide.garage, wide.car, p.id);
