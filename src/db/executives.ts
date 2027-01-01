@@ -140,13 +140,13 @@ export function executiveCandidates(
   );
   const rng = createRng(career.masterSeed).stream(`exec:${garageId}:${role}:${hired}`);
   // The count falls when someone moves on to another garage, which brings an old draw back, so
-  // anyone who is already a person in the role is left out rather than offered twice.
+  // anyone who is already a person in the role is passed over and someone else drawn.
   const known = new Set(
     all(db, "SELECT name FROM executive WHERE role = ? AND status <> 'candidate'", [role]).map(
       (r) => r.name as string,
     ),
   );
-  return executiveOffers(rng, role).filter((o) => !known.has(o.name));
+  return executiveOffers(rng, role, known);
 }
 
 /** An executive on offer as the player sees them: the skill and the asking salary are readings, never the truth. */
