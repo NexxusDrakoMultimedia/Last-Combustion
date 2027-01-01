@@ -47,8 +47,8 @@ describe('the next beat of a storyline', () => {
     expect(nextBeat(feud, 3, open)).toBeNull();
   });
 
-  it('never skips a beat, and only ends while waiting for a meeting', () => {
-    fc.assert(
+  it('never skips a beat, and only ends while waiting for a meeting', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 4 }),
         fc.boolean(),

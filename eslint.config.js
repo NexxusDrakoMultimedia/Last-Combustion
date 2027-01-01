@@ -19,6 +19,17 @@ export default tseslint.config(
     },
   },
   {
+    // fc.assert returns a promise even for a synchronous property: left unawaited, its test
+    // passes and the failure surfaces as an unhandled rejection. The rule needs type information.
+    files: ['tests/**/*.{ts,tsx}'],
+    languageOptions: {
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+    },
+    rules: {
+      '@typescript-eslint/no-floating-promises': 'error',
+    },
+  },
+  {
     // All player-facing text lives in /locales/en.json (see "Localisation" in the GDD).
     files: ['src/ui/**/*.tsx', 'src/App.tsx'],
     rules: {

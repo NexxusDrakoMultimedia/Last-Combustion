@@ -71,6 +71,7 @@ Before you commit, run at least `pnpm lint && pnpm typecheck && pnpm test`. CI r
 
 - Add tests with every change. Simulation code gets unit tests and, where a rule holds for any seed, a fast-check property test.
 - Tests must be deterministic: use fixed seeds.
+- Always `await fc.assert(...)`, even for a synchronous property (ESLint rejects a floating promise in `tests/`).
 - Balance targets (driver pace correlates more with results than car quality) are checked in `tests/sim/prelim.test.ts`; keep them green when you change formulas.
 - The browser test needs a built app and Chromium (`PLAYWRIGHT_CHROMIUM_PATH` can point at an installed browser).
 

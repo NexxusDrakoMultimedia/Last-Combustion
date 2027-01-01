@@ -9,8 +9,8 @@ describe('planning the world changes', () => {
     expect([...planWorldChanges('abc')]).toEqual([...planWorldChanges('abc')]);
   });
 
-  it('keeps every year in the window and Wales after Scotland and Northern Ireland', () => {
-    fc.assert(
+  it('keeps every year in the window and Wales after Scotland and Northern Ireland', async () => {
+    await fc.assert(
       fc.property(fc.string(), (seed) => {
         const plan = planWorldChanges(seed);
         for (const year of plan.values()) {

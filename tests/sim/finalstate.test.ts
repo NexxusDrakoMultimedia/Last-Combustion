@@ -79,8 +79,8 @@ const outcome = (race: FinalRace) =>
   );
 
 describe('a final saved part-way', () => {
-  it('plays on exactly as the race that was never saved, from any sector', () => {
-    fc.assert(
+  it('plays on exactly as the race that was never saved, from any sector', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom(...SEEDS),
         fc.double({ min: 0, max: 1, noNaN: true }),

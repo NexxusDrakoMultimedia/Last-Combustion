@@ -29,8 +29,8 @@ describe('inline text', () => {
     expect(parseInline('[mail](mailto:a@b.org)')[0]).toMatchObject({ kind: 'link' });
   });
 
-  it('keeps every character of ordinary text, whatever it contains', () => {
-    fc.assert(
+  it('keeps every character of ordinary text, whatever it contains', async () => {
+    await fc.assert(
       fc.property(fc.string(), (s) => {
         const text = parseInline(s)
           .map((p) => p.text)

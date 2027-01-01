@@ -54,8 +54,8 @@ describe('attention flags', () => {
     expect(attentionFlags(runs)[0]).toMatchObject({ entryId: 11, sector: 1 });
   });
 
-  it('flag a run whose z is at least the threshold, whatever the field looks like', () => {
-    fc.assert(
+  it('flag a run whose z is at least the threshold, whatever the field looks like', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.integer({ min: -3000, max: 3000 }), { minLength: 5, maxLength: 80 }),
         (gains) => {

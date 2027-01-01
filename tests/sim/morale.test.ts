@@ -24,8 +24,8 @@ describe('morale', () => {
     expect(moraleTarget({ ...base, cover: 0.5 })).toBeLessThan(t0);
   });
 
-  it('always stays within 0 to 100, and a step moves towards the target without passing it', () => {
-    fc.assert(
+  it('always stays within 0 to 100, and a step moves towards the target without passing it', async () => {
+    await fc.assert(
       fc.property(
         fc.double({ min: 0, max: 5, noNaN: true }),
         fc.double({ min: -1, max: 2, noNaN: true }),

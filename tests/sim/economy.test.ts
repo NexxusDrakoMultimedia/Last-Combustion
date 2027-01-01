@@ -24,8 +24,8 @@ describe('used prices', () => {
     expect(usedShareOfNew(-3)).toBeCloseTo(0.7);
   });
 
-  it('never rise with age', () => {
-    fc.assert(
+  it('never rise with age', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 40 }), (age) => {
         expect(usedShareOfNew(age + 1)).toBeLessThanOrEqual(usedShareOfNew(age));
       }),
@@ -62,8 +62,8 @@ describe('car value', () => {
     expect(carValue({ ...base, wins: 10 })).toBe(91_000);
   });
 
-  it('is never negative, and a better record is never worth less', () => {
-    fc.assert(
+  it('is never negative, and a better record is never worth less', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 100 }),
         fc.integer({ min: 0, max: 30 }),
@@ -137,10 +137,10 @@ describe('round costs', () => {
 });
 
 describe('dealer prices', () => {
-  it('pays 80% of value and asks 110%, so a dealer always makes a margin', () => {
+  it('pays 80% of value and asks 110%, so a dealer always makes a margin', async () => {
     expect(dealerBuybackPrice(100_000)).toBe(80_000);
     expect(listingPrice(100_000)).toBe(110_000);
-    fc.assert(
+    await fc.assert(
       fc.property(fc.integer({ min: 1000, max: 5_000_000 }), (value) => {
         expect(listingPrice(value)).toBeGreaterThan(dealerBuybackPrice(value));
       }),

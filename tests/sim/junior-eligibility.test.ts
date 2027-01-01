@@ -61,8 +61,8 @@ describe('who may race in the Junior Series', () => {
     expect(out.reasons).toEqual(['too_old', 'reached_final', 'scored_points', 'promoted']);
   });
 
-  it('only ever gets less eligible as a driver gets older', () => {
-    fc.assert(
+  it('only ever gets less eligible as a driver gets older', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 2036, max: 2060 }), (year) => {
         const a = juniorEligibility(base, year).eligible;
         const b = juniorEligibility(base, year + 1).eligible;

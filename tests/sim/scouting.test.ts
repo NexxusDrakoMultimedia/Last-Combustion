@@ -134,8 +134,8 @@ describe('knowledgeOf', () => {
     expect(potentialKnowledge(4)).toBe(0);
   });
 
-  it('never falls when scouts, evidence or a flag are added', () => {
-    fc.assert(
+  it('never falls when scouts, evidence or a flag are added', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.integer({ min: 0, max: 100 }), { maxLength: 5 }),
         fc.integer({ min: 0, max: 12 }),
@@ -168,8 +168,8 @@ describe('readValue', () => {
     expect(readValue(60, 95, 0.5)).toEqual({ kind: 'exact', value: 60 });
   });
 
-  it('always holds the truth, in whole numbers inside 0 to 100', () => {
-    fc.assert(
+  it('always holds the truth, in whole numbers inside 0 to 100', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 100 }),
         fc.integer({ min: 15, max: 94 }),
@@ -187,8 +187,8 @@ describe('readValue', () => {
     );
   });
 
-  it('only tightens as knowledge rises', () => {
-    fc.assert(
+  it('only tightens as knowledge rises', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 100 }),
         fc.integer({ min: 15, max: 93 }),
@@ -228,8 +228,8 @@ describe('placement', () => {
 });
 
 describe('readScaled', () => {
-  it('lays the same range over another scale, rounded outward so it holds the truth', () => {
-    fc.assert(
+  it('lays the same range over another scale, rounded outward so it holds the truth', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 400, max: 2500 }),
         fc.integer({ min: 15, max: 94 }),
@@ -246,8 +246,8 @@ describe('readScaled', () => {
     );
   });
 
-  it('only tightens as knowledge rises, and is a word or exact at the ends', () => {
-    fc.assert(
+  it('only tightens as knowledge rises, and is a word or exact at the ends', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 120, max: 460 }),
         fc.integer({ min: 15, max: 93 }),
@@ -267,8 +267,8 @@ describe('readScaled', () => {
 });
 
 describe('readAmount', () => {
-  it('always holds the truth, rounded outward, and only tightens as knowledge rises', () => {
-    fc.assert(
+  it('always holds the truth, rounded outward, and only tightens as knowledge rises', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 5_000_000 }),
         fc.integer({ min: 15, max: 93 }),
@@ -311,9 +311,9 @@ describe('the range a word covers', () => {
 });
 
 describe('scout age and retirement', () => {
-  it('offers scouts aged inside the range, whatever the seed', () => {
+  it('offers scouts aged inside the range, whatever the seed', async () => {
     const [lo, hi] = scoutingBalance.staff.age as [number, number];
-    fc.assert(
+    await fc.assert(
       fc.property(fc.string(), (seed) => {
         for (const o of scoutOffers(createRng(seed).stream('scouts:test'))) {
           expect(o.age).toBeGreaterThanOrEqual(lo);
@@ -351,8 +351,8 @@ describe('rising results and the Head’s tips', () => {
     expect(formRise([], 1)).toBeNull();
   });
 
-  it('is positive exactly when the recent places are better, whatever the places', () => {
-    fc.assert(
+  it('is positive exactly when the recent places are better, whatever the places', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.integer({ min: 1, max: 30 }), { minLength: 4, maxLength: 20 }),
         fc.integer({ min: 1, max: 2 }),
@@ -370,12 +370,12 @@ describe('rising results and the Head’s tips', () => {
     );
   });
 
-  it('hears of none without a Head, at least one with any, and more with a better one, up to the cap', () => {
+  it('hears of none without a Head, at least one with any, and more with a better one, up to the cap', async () => {
     expect(tipCount(0, 3, 0.25)).toBe(0);
     expect(tipCount(0.01, 3, 0.25)).toBe(1);
     expect(tipCount(0.25, 3, 0.25)).toBe(3);
     expect(tipCount(0.5, 3, 0.25)).toBe(3);
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.double({ min: 0.001, max: 0.25, noNaN: true }),
         fc.double({ min: 0.001, max: 0.25, noNaN: true }),

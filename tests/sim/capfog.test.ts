@@ -52,9 +52,9 @@ describe('reading a share or an amount', () => {
     expect(readShare(0.98, 0.1, 0.1).high).toBe(1);
   });
 
-  it('always holds the truth, and narrows as the half-width falls (property)', () => {
+  it('always holds the truth, and narrows as the half-width falls (property)', async () => {
     const halves = [0.1, 0.05, 0.01, 0.001, 0];
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.double({ min: 0, max: 1, noNaN: true }),
         fc.double({ min: 0, max: 0.999999, noNaN: true }),

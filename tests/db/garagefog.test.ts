@@ -161,8 +161,8 @@ describe('what a garage’s people are paid', () => {
     return { id: Number(row[0]), truth: Number(row[1]) };
   };
 
-  it('says no more about another garage’s people than their skill does', () => {
-    fc.assert(
+  it('says no more about another garage’s people than their skill does', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 10_000 }), (n) => {
         const { db, rival } = fresh(`fog-pay-${n}`);
         garageProfile(db, rival); // gives a computer garage its business

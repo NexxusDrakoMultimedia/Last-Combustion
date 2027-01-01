@@ -60,8 +60,8 @@ describe('social occasions', () => {
     }
   });
 
-  it('gives a warm conversation 3 to 6 points and never trouble', () => {
-    fc.assert(
+  it('gives a warm conversation 3 to 6 points and never trouble', async () => {
+    await fc.assert(
       fc.property(fc.string(), (seed) => {
         const o = converseOutcome(createRng(seed).stream('c'), 'warm');
         expect(o.delta).toBeGreaterThanOrEqual(3);

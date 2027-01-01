@@ -33,8 +33,8 @@ describe('the ghosts on offer', () => {
     expect(ghostCandidates([])).toEqual([]);
   });
 
-  it('never number more than five, never repeat a driver and keep only drivers with a time', () => {
-    fc.assert(
+  it('never number more than five, never repeat a driver and keep only drivers with a time', async () => {
+    await fc.assert(
       fc.property(
         fc.array(
           fc.record({
@@ -73,8 +73,8 @@ describe('settling a ghost', () => {
     expect(settleGhost(null, 600_000)).toEqual({ beaten: false, deltaMs: null });
   });
 
-  it('is beaten exactly when the run is faster', () => {
-    fc.assert(
+  it('is beaten exactly when the run is faster', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 300_000, max: 900_000 }),
         fc.integer({ min: 300_000, max: 900_000 }),

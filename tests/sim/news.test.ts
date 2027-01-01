@@ -55,8 +55,8 @@ describe('the highlights of a round', () => {
     expect(pickHighlights([])).toEqual([]);
   });
 
-  it('never keeps more than the cap, only highlights, dearest first', () => {
-    fc.assert(
+  it('never keeps more than the cap, only highlights, dearest first', async () => {
+    await fc.assert(
       fc.property(
         fc.array(
           fc.record({

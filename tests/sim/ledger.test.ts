@@ -55,8 +55,8 @@ describe('a year’s summary', () => {
     expect(s.groups.find((g) => g.group === 'racing_income')!.income).toBe(20_000);
   });
 
-  it('always has a net cash movement equal to income less spending over every known category', () => {
-    fc.assert(
+  it('always has a net cash movement equal to income less spending over every known category', async () => {
+    await fc.assert(
       fc.property(
         fc.array(
           fc.record({

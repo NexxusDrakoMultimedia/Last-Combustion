@@ -40,8 +40,8 @@ describe('driver development', () => {
     expect(old.racecraft).toBeGreaterThan(old.pace);
   });
 
-  it('is deterministic and keeps every stat in range and pace under potential', () => {
-    fc.assert(
+  it('is deterministic and keeps every stat in range and pace under potential', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 18, max: 55 }),
         fc.integer({ min: 20, max: 90 }),
@@ -140,8 +140,8 @@ describe('training', () => {
     expect(trained).toBeLessThanOrEqual(potential + trainingLevel(3).overshoot);
   });
 
-  it('never breaks the range or determinism, whatever the curve and level', () => {
-    fc.assert(
+  it('never breaks the range or determinism, whatever the curve and level', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 18, max: 55 }),
         fc.integer({ min: 20, max: 90 }),

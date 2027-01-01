@@ -81,8 +81,8 @@ describe('resolving a lot with proxy bidding', () => {
     expect(resolveLot([], 70_000).winner).toBeUndefined();
   });
 
-  it('always sells for between the reserve and the winner’s maximum', () => {
-    fc.assert(
+  it('always sells for between the reserve and the winner’s maximum', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.integer({ min: 1000, max: 500_000 }), { minLength: 1, maxLength: 8 }),
         fc.integer({ min: 1000, max: 400_000 }),

@@ -28,8 +28,8 @@ describe('fan gains', () => {
     expect(driverFanGain(200_000, { ...quiet, attention: 0 })).toBe(0);
   });
 
-  it('scale with the series audience and never go negative', () => {
-    fc.assert(
+  it('scale with the series audience and never go negative', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1000, max: 5_000_000 }),
         fc.option(fc.integer({ min: 1, max: 20 }), { nil: null }),
@@ -100,8 +100,8 @@ describe('season buzz', () => {
     expect(seasonBuzz(dull, 0.1)).toBeCloseTo(0.05, 5);
   });
 
-  it('is bounded and never goes down as the season gets more exciting', () => {
-    fc.assert(
+  it('is bounded and never goes down as the season gets more exciting', async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           titleGapShare: fc.option(fc.double({ min: 0, max: 1, noNaN: true }), { nil: null }),

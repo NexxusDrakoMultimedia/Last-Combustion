@@ -34,8 +34,8 @@ describe('non-racing deaths', () => {
     expect(seen.size).toBe(seasonBalance.deaths.causes.length);
   });
 
-  it('are the same for the same stream', () => {
-    fc.assert(
+  it('are the same for the same stream', async () => {
+    await fc.assert(
       fc.property(fc.string({ minLength: 1 }), (name) => {
         expect(rollDeath(createRng('s').stream(name))).toEqual(
           rollDeath(createRng('s').stream(name)),

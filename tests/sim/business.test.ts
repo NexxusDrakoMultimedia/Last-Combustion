@@ -20,8 +20,8 @@ describe('computer garage businesses', () => {
     expect(some).not.toContain('chief_executive');
   });
 
-  it('builds facilities until the prestige is used up, always after what they need', () => {
-    fc.assert(
+  it('builds facilities until the prestige is used up, always after what they need', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 100 }), fc.string(), (prestige, seed) => {
         const rng = createRng(seed).stream('f');
         const held: FacilityLevels = {};
@@ -45,8 +45,8 @@ describe('computer garage businesses', () => {
     expect(yearlyUpkeep([], { workshop_bays: 2 }).facilities).toBe(2 * 600 * 6);
   });
 
-  it('never pays a dividend that takes the garage below its minimum cash', () => {
-    fc.assert(
+  it('never pays a dividend that takes the garage below its minimum cash', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: -5_000_000, max: 5_000_000 }),
         fc.integer({ min: -1_000_000, max: 5_000_000 }),

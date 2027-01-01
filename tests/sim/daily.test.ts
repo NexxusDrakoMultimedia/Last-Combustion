@@ -75,8 +75,8 @@ describe('delivery driving and the road', () => {
 });
 
 describe('the road around a place', () => {
-  it('is the same every time for a place, and always a real road type', () => {
-    fc.assert(
+  it('is the same every time for a place, and always a real road type', async () => {
+    await fc.assert(
       fc.property(fc.string({ minLength: 1 }), (id) => {
         const type = roadTypeOfPlace({ id });
         expect(ROAD_TYPES).toContain(type);

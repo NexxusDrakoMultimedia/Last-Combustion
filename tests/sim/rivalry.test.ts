@@ -20,9 +20,9 @@ describe('rivalry levels', () => {
     expect(levelFor(90, 5)).toBe('legendary');
   });
 
-  it('never gets lower as heat rises', () => {
+  it('never gets lower as heat rises', async () => {
     const order = ['none', 'spark', 'rivalry', 'feud', 'legendary'];
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 100 }),
         fc.integer({ min: 0, max: 100 }),
@@ -43,8 +43,8 @@ describe('heat and fans', () => {
     expect(decayHeat(50)).toBe(45);
   });
 
-  it('keeps decayed heat between zero and the start', () => {
-    fc.assert(
+  it('keeps decayed heat between zero and the start', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 100 }), (h) => {
         const d = decayHeat(h);
         expect(d).toBeGreaterThanOrEqual(0);
