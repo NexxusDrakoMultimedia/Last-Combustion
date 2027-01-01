@@ -97,10 +97,19 @@ describe('cars made during a career', () => {
     const db = world();
     const garageId = player(db);
     const carId = newCar(db, garageId);
-    db.run('UPDATE car SET stock_kerb_kg = 1111, kerb_kg_current = 1111 WHERE id = ?', [carId]);
+    // A model year heavier than its model, which allows a wider tyre than the model's.
+    const model = `(SELECT car_model_id FROM car WHERE id = ${carId})`;
+    const heavy = Number(scalar(db, `SELECT base_kerb_kg + 60 FROM car_model WHERE id = ${model}`));
+    const layout = scalar(db, `SELECT layout FROM car_model WHERE id = ${model}`) as Layout;
+    const tyre = equalizerMm(heavy, layout);
+    db.run(
+      'UPDATE car SET stock_kerb_kg = ?, kerb_kg_current = ?, tyre_width_mm = ? WHERE id = ?',
+      [heavy, heavy, tyre, carId],
+    );
     fitPart(db, garageId, carId, 'forced-induction-sport');
     removePart(db, garageId, carId, 'forced_induction');
-    expect(scalar(db, `SELECT kerb_kg_current FROM car WHERE id = ${carId}`)).toBe(1111);
+    expect(scalar(db, `SELECT kerb_kg_current FROM car WHERE id = ${carId}`)).toBe(heavy);
+    expect(scalar(db, `SELECT tyre_width_mm FROM car WHERE id = ${carId}`)).toBe(tyre);
   });
 
   it('race with their own power', () => {

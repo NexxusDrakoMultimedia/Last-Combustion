@@ -41,6 +41,26 @@ describe('drawing a career’s cars', () => {
     );
   });
 
+  it('keeps price tiers in the order the data has them, for any seed', async () => {
+    await fc.assert(
+      fc.property(fc.integer(), (seed) => {
+        const drawn = drawCarModels(seed);
+        const prices = (models: readonly { tier: string; priceNew: number }[], tier: string) =>
+          models.filter((m) => m.tier === tier).map((m) => m.priceNew);
+        // Premium and elite already overlap in the data, so they are not compared.
+        for (const [low, high] of [
+          ['starter', 'mid'],
+          ['mid', 'premium'],
+          ['elite', 'hyper'],
+        ] as const) {
+          if (Math.max(...prices(carModels, low)) < Math.min(...prices(carModels, high)))
+            expect(Math.max(...prices(drawn, low))).toBeLessThan(Math.min(...prices(drawn, high)));
+        }
+      }),
+      { numRuns: 50 },
+    );
+  });
+
   it('keeps a model year within the spread, with one answer for one model and year', async () => {
     await fc.assert(
       fc.property(fc.integer(), fc.integer({ min: 1990, max: 2080 }), (seed, year) => {
