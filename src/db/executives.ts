@@ -22,7 +22,7 @@ import {
   termsForValue,
   walkAwayValue,
 } from '../sim/negotiation';
-import { onMarket } from '../sim/jobs';
+import { drawFromMarket, onMarket } from '../sim/jobs';
 import { createRng } from '../sim/rng';
 import { executiveData } from '../sim/worldgen/data';
 import { garageBonuses } from './bonuses';
@@ -170,6 +170,53 @@ export function executiveCandidateViews(
       skill: read.reading,
       knowledge: read.knowledge,
       salary: askFromSkill(read.reading, o.salary, fairSalaryFor),
+    };
+  });
+}
+
+/**
+ * The executives from the job market on offer to a garage for a role: up to three, drawn for the
+ * year, as the player reads them. Anyone who walked away from this garage this year is left out.
+ */
+export function executiveMarketViews(
+  db: Database,
+  garageId: number,
+  role: ExecutiveRole,
+): (ExecutiveOfferView & { id: number })[] {
+  const career = readCareer(db);
+  if (!career) throw new Error('There is no career in this database.');
+  const year = yearOf(db);
+  const walked = new Set(
+    all(
+      db,
+      `SELECT party_b_id FROM negotiation
+        WHERE kind = 'executive_contract' AND status = 'walked' AND window = ? AND party_a_id = ?`,
+      [String(year), garageId],
+    ).map((r) => r.party_b_id as number),
+  );
+  const pool = marketExecutives(db, role).filter((p) => !walked.has(p.id));
+  const drawn = drawFromMarket(
+    career.masterSeed,
+    `exec-market:${garageId}:${role}:${year}`,
+    pool,
+    (p) => relationshipScore(db, { type: 'garage', id: garageId }, { type: 'executive', id: p.id }),
+    executiveData.offersPerRole,
+  );
+  const ctx = knowledgeContext(db, garageId);
+  return drawn.map((p) => {
+    const row = all(db, 'SELECT birth_year, garage_id, hired_on FROM executive WHERE id = ?', [
+      p.id,
+    ])[0]!;
+    const worked = row.garage_id === garageId && row.hired_on !== null;
+    const read = readCandidateSkill(ctx, `executive:${role}:${p.name}`, p.skill, worked);
+    return {
+      id: p.id,
+      role,
+      name: p.name,
+      age: year - (row.birth_year as number),
+      skill: read.reading,
+      knowledge: read.knowledge,
+      salary: askFromSkill(read.reading, fairSalaryFor(p.skill), fairSalaryFor),
     };
   });
 }
