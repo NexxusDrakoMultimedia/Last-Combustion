@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/specs/2027-01-01-m8-random-parts-design.md`
 
+**Decided by the owner (2027-01-01):** built in one session with the rates below as written, then one fresh review. On hold until the owner says to start.
+
 ## Global constraints
 
 - Randomness only from named streams of the career seed (`createRng(seed).stream(name)`). No `Math.random()` or clock in `src/sim`.
