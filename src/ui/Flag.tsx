@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
-import { flagClass, flagLabel } from './flag';
+import { flagClass, flagLabel } from './flagArt';
 import { useCareerStore } from '../state/career.store';
 
 /** A flag's artwork, from the bundled `flag-icons` set, with the nation's name as its label. */
