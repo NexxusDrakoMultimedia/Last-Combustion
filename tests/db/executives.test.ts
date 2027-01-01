@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
 import { beforeAll, describe, expect, it } from 'vitest';
 import { closeAuction, ensureAuction, openLots, placeBid } from '../../src/db/auction';
+import { ensureCurrentBusinesses } from '../../src/db/business';
 import { createCareer } from '../../src/db/career';
 import { garageBonuses } from '../../src/db/bonuses';
 import { garageScoutLift } from '../../src/db/scouts';
@@ -155,6 +156,21 @@ describe('appointing an executive', () => {
     const a = executiveCandidates(db, garageId, 'sporting_director');
     expect(executiveCandidates(db, garageId, 'sporting_director')).toEqual(a);
     expect(executiveCandidates(db, garageId, 'finance_director')).not.toEqual(a);
+  });
+
+  // Each seed draws a newcomer with the name of someone a computer garage already employs.
+  it.each([
+    ['1798793047514', 'chief_executive'],
+    ['1798793150461', 'contracts_director'],
+  ] as const)('still offers three when a name is taken (seed %s)', (seed, role) => {
+    const { db, garageId } = fresh(seed);
+    ensureCurrentBusinesses(db);
+    const offers = executiveCandidates(db, garageId, role);
+    expect(offers).toHaveLength(3);
+    const taken = db.exec(
+      `SELECT name FROM executive WHERE role = '${role}' AND status <> 'candidate'`,
+    )[0]!.values;
+    for (const o of offers) expect(taken).not.toContainEqual([o.name]);
   });
 });
 

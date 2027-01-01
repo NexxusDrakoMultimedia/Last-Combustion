@@ -48,6 +48,22 @@ describe('executive slots and pay', () => {
     }
   });
 
+  it('draw on past a taken name, keeping the others as they were', async () => {
+    await fc.assert(
+      fc.property(fc.string(), fc.integer({ min: 0, max: 2 }), (seed, i) => {
+        const draw = (taken?: Set<string>) =>
+          executiveOffers(createRng(seed).stream('x'), 'finance_director', taken);
+        const plain = draw();
+        const name = plain[i]!.name;
+        const offers = draw(new Set([name]));
+        expect(offers).toHaveLength(3);
+        expect(offers.map((o) => o.name)).not.toContain(name);
+        const kept = plain.filter((o) => o.name !== name);
+        expect(offers.slice(0, kept.length)).toEqual(kept);
+      }),
+    );
+  });
+
   it('builds every role now that the Operations Director has utilities to cut', () => {
     expect(EXECUTIVE_ROLES).toContain('operations_director');
     expect(BUILT_ROLES).toContain('operations_director');

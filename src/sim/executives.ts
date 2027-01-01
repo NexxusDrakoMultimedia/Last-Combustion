@@ -41,19 +41,25 @@ export function executiveSlots(prestige: number): number {
   );
 }
 
-/** The executives on offer for one role, drawn from a stream. */
-export function executiveOffers(rng: RandomStream, role: ExecutiveRole): ExecutiveOffer[] {
+/**
+ * The executives on offer for one role, drawn from a stream. A draw with a taken name is passed over
+ * and the stream carries on, so there are always as many offers as asked for and the rest of the
+ * draws are what they would have been.
+ */
+export function executiveOffers(
+  rng: RandomStream,
+  role: ExecutiveRole,
+  taken: ReadonlySet<string> = new Set(),
+): ExecutiveOffer[] {
   const [lo, hi] = executiveData.skill as [number, number];
-  return Array.from({ length: executiveData.offersPerRole }, () => {
+  const offers: ExecutiveOffer[] = [];
+  while (offers.length < executiveData.offersPerRole) {
     const skill = rng.int(lo, hi);
-    return {
-      role,
-      name: personName(rng, 'AU', rng.chance(0.5) ? 'male' : 'female'),
-      skill,
-      salary: fairSalaryFor(skill),
-      age: rng.int(38, 58),
-    };
-  });
+    const name = personName(rng, 'AU', rng.chance(0.5) ? 'male' : 'female');
+    const age = rng.int(38, 58);
+    if (!taken.has(name)) offers.push({ role, name, skill, salary: fairSalaryFor(skill), age });
+  }
+  return offers;
 }
 
 /** What a garage's executives add up to. Every field is 0 when there are none. */
