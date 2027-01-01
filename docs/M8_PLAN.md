@@ -20,6 +20,7 @@ M8 holds work that was spread thinly across the milestones before it. The car in
 | 3   | The 2036 expansion                  | The Super Series rebrand, the 20-car final, the Junior Series, mandatory promotion and the 2036 Garage Championship prizes ($15,000,000 Super, $10,000,000 Junior)                                                                                                                                  | It changes the size of the field and the final, so it comes after the engines are steppable (M7)                               |
 | 4   | Mods, achievements and cloud saves  | The mod loader and mod browser (data-only mods, SVG sanitised), achievements, and cloud-save export and sync                                                                                                                                                                                        | Mods read the same data files the earlier slices have settled, so they come after them                                         |
 | 5   | The darker side                     | Cheating first (caught at scrutineering and by the attention-flag AI), then gamesmanship and sabotage, by the player and the computer garages, feeding the penalty scale's Sportsmanship type ("Penalties and the darker side" in the Game Design Document). Cheating first is the owner's decision | It builds on the penalty scale built in M7 and on mods and achievements being in place, and waits for the owner's confirmation |
+| 6   | History and the wider world         | The series from 2026 with five simulated seasons, Pyra Drake racing until 2030, more nations, random sponsor names and a field that grows worldwide. Built before slice 3                                                                                                                           | It changes the season calendar's history and the world a career starts with, so it comes before the 2036 expansion             |
 
 **Carried over from M7 by the owner's answers.** Garage rivalries (with the same heat rules as driver rivalries), the Rookie on the rise and Underdog garage storylines with headlines for each beat, and the transfer, title and retirement press stories are built in M8. They are planned in detail when M8 starts.
 
@@ -55,6 +56,17 @@ The first version of deaths (0.2.0) rolls a flat chance each year for working dr
 **Decided by the owner.** Only what heirs need of the family tree is built here (the rest stays in M9 with the dynasty mode). An owner can retire from 60. An owner's death pauses the calendar so the player can name a successor.
 
 **Risks.** Making investors and family into people touches the cap table and every screen that lists holders; a death roll that is too high empties the paddock over decades, so the tables are tuned against a hundred-season run; and the heir rules must never leave a garage without an owner.
+
+## Slice 6 in detail: history and the wider world
+
+Added by the owner. The design is "History from 2026 and the wider world" in the Game Design Document. It is built after slice 2 and before slice 3, in this order, one pull request each:
+
+1. **Nations.** The new nationality shares, and car makers, part makers and sponsors from more nations, with name lists.
+2. **Random sponsor names**, as for car makers and models.
+3. **Growth.** Companies enter the series by year, from tables in `data/`.
+4. **History.** Results-only seasons from 2026 to 2030 at career creation, Pyra Drake and Drake Motorsports, and the rules that change for 2031.
+
+**Risks.** Five seasons must be simulated without making a new career slow; the balance and fan targets move; and several built rules assume 2031 is the first season.
 
 ## Portugal's islands
 
