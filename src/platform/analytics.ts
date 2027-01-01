@@ -6,12 +6,14 @@ import type { TelemetryEvent, TelemetrySink } from './telemetry';
 /**
  * Optional web analytics (the Google tag, the secondary telemetry tool), used only on the hosted
  * web build. The measurement ID is given at build time as `VITE_GTAG_ID`; without it nothing here
- * does anything. The Google script is loaded unless the visitor has opted out.
+ * does anything. The Google script is loaded only once the visitor has opted in.
  */
 
 const CONSENT_KEY = 'lc.analytics-consent';
 const SCRIPT_ID = 'lc-google-tag';
 const MEASUREMENT_ID = /^G-[A-Z0-9]{4,}$/;
+/** 13 months in seconds, the lifetime the cookie settings promise (Google's default is two years). */
+const COOKIE_SECONDS = 34_128_000;
 
 export type Consent = 'granted' | 'denied';
 
@@ -128,7 +130,24 @@ export function saveChoice(
   }
 }
 
-/** Loads the Google tag. Safe to call more than once. */
+/** The hostname the page is on, or undefined when the window does not say (a test's bare one). */
+function hostnameOf(win: TagWindow): string | undefined {
+  const hostname = (win.location as { hostname?: unknown } | undefined)?.hostname;
+  return typeof hostname === 'string' && hostname !== '' ? hostname : undefined;
+}
+
+/** A hostname and each of its parent domains, down to two labels (a cookie cannot be on a bare `au`). */
+function cookieDomains(hostname: string): string[] {
+  const labels = hostname.split('.');
+  const parents = labels.slice(1, -1).map((_, i) => labels.slice(i + 1).join('.'));
+  return [hostname, ...parents];
+}
+
+/**
+ * Loads the Google tag, with its cookies kept on this hostname (by default they go on the parent
+ * domain, where the rest of the site would share them) and its advertising features off. Safe to
+ * call more than once.
+ */
 export function loadGoogleTag(
   id: string,
   doc: ScriptHost = document as unknown as ScriptHost,
@@ -144,7 +163,13 @@ export function loadGoogleTag(
   };
   const gtag = win.gtag as (...args: unknown[]) => void;
   gtag('js', new Date());
-  gtag('config', id);
+  const hostname = hostnameOf(win);
+  gtag('config', id, {
+    cookie_expires: COOKIE_SECONDS,
+    ...(hostname === undefined ? {} : { cookie_domain: hostname }),
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+  });
   const script = doc.createElement('script');
   script.id = SCRIPT_ID;
   script.async = true;
@@ -152,17 +177,26 @@ export function loadGoogleTag(
   doc.head.appendChild(script as never);
 }
 
-/** Stops the tag from sending anything and removes the cookies it set. */
+/**
+ * Stops the tag from sending anything and removes the cookies it set. A cookie goes only when it is
+ * expired on the domain it was set on, which the page cannot read, so each is expired with no domain,
+ * on the hostname and on every parent domain (where versions up to 0.3.1 put them).
+ */
 export function stopGoogleTag(
   id: string,
   doc: ScriptHost = document as unknown as ScriptHost,
   win: TagWindow = window as unknown as TagWindow,
 ): void {
   win[`ga-disable-${id}`] = true;
+  const hostname = hostnameOf(win);
+  const domains = hostname === undefined ? [] : cookieDomains(hostname);
+  const places = ['', ...domains.map((domain) => `; domain=${domain}`)];
   for (const part of doc.cookie.split(';')) {
     const name = part.split('=')[0]?.trim();
     if (name && (name === '_ga' || name.startsWith('_ga_') || name === '_gid')) {
-      doc.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+      for (const place of places) {
+        doc.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${place}`;
+      }
     }
   }
 }

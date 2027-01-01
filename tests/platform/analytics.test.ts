@@ -139,4 +139,44 @@ describe('loading and stopping the tag', () => {
     expect(writes).toHaveLength(2);
     expect(writes.every((w) => w.startsWith('_ga'))).toBe(true);
   });
+
+  it('keeps the cookies on this hostname for 13 months, with the advertising features off', () => {
+    const { doc, win } = fakePage();
+    win.location = { hostname: 'lc.nexxusdrako.test' };
+    loadGoogleTag('G-TEST1234AB', doc, win);
+    const calls = (win.dataLayer as ArrayLike<unknown>[]).map((args) => Array.from(args));
+    expect(calls.find((c) => c[0] === 'config')).toEqual([
+      'config',
+      'G-TEST1234AB',
+      {
+        cookie_expires: 34_128_000,
+        cookie_domain: 'lc.nexxusdrako.test',
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      },
+    ]);
+  });
+
+  it('expires each Google cookie with no domain, on the hostname and on each parent domain', () => {
+    const { doc, win } = fakePage();
+    win.location = { hostname: 'lc.nexxusdrako.test' };
+    const writes: string[] = [];
+    Object.defineProperty(doc, 'cookie', {
+      get: () => '_ga=1; _ga_ABC=2; _gid=3; session=keep; _gallery=keep; my_ga=keep',
+      set: (v: string) => void writes.push(v),
+    });
+    stopGoogleTag('G-TEST1234AB', doc, win);
+    const expired = writes.map((w) => {
+      expect(w).toContain('expires=Thu, 01 Jan 1970 00:00:00 GMT');
+      expect(w).toContain('path=/');
+      return [w.split('=')[0], /domain=([^;]+)/.exec(w)?.[1]];
+    });
+    expect(expired).toEqual(
+      ['_ga', '_ga_ABC', '_gid'].flatMap((name) => [
+        [name, undefined],
+        [name, 'lc.nexxusdrako.test'],
+        [name, 'nexxusdrako.test'],
+      ]),
+    );
+  });
 });

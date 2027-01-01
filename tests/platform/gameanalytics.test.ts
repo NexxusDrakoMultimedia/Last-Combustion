@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   createGameAnalyticsSink,
   gameAnalyticsKeys,
@@ -10,6 +10,11 @@ import {
   type GameAnalyticsSdk,
 } from '../../src/platform/gameanalytics';
 import { RESOURCE_ITEM_TYPES } from '../../src/platform/telemetry';
+
+// Node resolves the package to its Node build, which exports different names from the browser bundle
+// that Vite ships. The tests that fetch the SDK themselves must see the real browser bundle.
+const BROWSER_BUNDLE = '../../node_modules/gameanalytics/dist/GameAnalytics.esm.js';
+vi.mock('gameanalytics', () => import(BROWSER_BUNDLE));
 
 // Made-up keys in the right shapes: the real ones are build secrets and are never written down here.
 const KEY = 'a'.repeat(32);
@@ -36,7 +41,10 @@ function fakeSdk(): GameAnalyticsSdk & { calls: unknown[][] } {
   };
 }
 
-afterEach(() => resetGameAnalytics());
+afterEach(() => {
+  resetGameAnalytics();
+  vi.restoreAllMocks();
+});
 
 describe('the GameAnalytics keys', () => {
   it('are used only when both look like a game key and a secret key', () => {
@@ -101,6 +109,29 @@ describe('the GameAnalytics sink', () => {
 });
 
 describe('starting GameAnalytics', () => {
+  it('finds the SDK in the browser bundle and initialises it', async () => {
+    const { gameanalytics } = await import('gameanalytics');
+    const Sdk = gameanalytics.GameAnalytics;
+    // Only the calls are recorded, so nothing is sent.
+    const calls = (
+      [
+        'configureBuild',
+        'configureAvailableResourceCurrencies',
+        'configureAvailableResourceItemTypes',
+        'initialize',
+        'addDesignEvent',
+      ] as const
+    ).map((name) => vi.spyOn(Sdk, name).mockImplementation(() => undefined));
+    startGameAnalytics({ gameKey: KEY, secretKey: SECRET }, 'web 1.2.3').send({
+      kind: 'design',
+      id: 'Panel:Open:Money',
+    });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(calls.map((c) => c.mock.calls.length)).toEqual([1, 1, 1, 1, 1]);
+    expect(Sdk.initialize).toHaveBeenCalledWith(KEY, SECRET);
+    expect(Sdk.addDesignEvent).toHaveBeenCalledWith('Panel:Open:Money');
+  });
+
   it('configures the build and the allowed money values, then initialises with the keys', async () => {
     const sdk = fakeSdk();
     startGameAnalytics({ gameKey: KEY, secretKey: SECRET }, 'web 1.2.3', async () => sdk);
@@ -157,6 +188,43 @@ describe('starting GameAnalytics', () => {
     await new Promise((r) => setTimeout(r, 0));
     expect(sdk.calls.at(-1)).toEqual(['setEnabledEventSubmission', true]);
     expect(sdk.calls.filter((c) => c[0] === 'initialize')).toHaveLength(1);
+  });
+
+  it('does not initialise, or send what was waiting, when it is stopped before the SDK arrives', async () => {
+    const sdk = fakeSdk();
+    let release: (s: GameAnalyticsSdk) => void = () => undefined;
+    const load = () => new Promise<GameAnalyticsSdk>((resolve) => (release = resolve));
+    startGameAnalytics({ gameKey: KEY, secretKey: SECRET }, 'web', load).send({
+      kind: 'design',
+      id: 'First',
+    });
+    stopGameAnalytics();
+    release(sdk);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(sdk.calls).toEqual([]);
+    // Accepting again later starts it properly.
+    startGameAnalytics({ gameKey: KEY, secretKey: SECRET }, 'web', load);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(sdk.calls.filter((c) => c[0] === 'initialize')).toHaveLength(1);
+  });
+
+  it('stops the real SDK at once, even while its first request is unanswered', async () => {
+    const { gameanalytics } = await import('gameanalytics');
+    const { GAState } = gameanalytics.state;
+    vi.spyOn(gameanalytics.GameAnalytics, 'initialize').mockImplementation(() => undefined);
+    // While that request is unanswered the SDK holds its queue, and every public call waits in it.
+    gameanalytics.threading.GAThreading.held = true;
+    try {
+      startGameAnalytics({ gameKey: KEY, secretKey: SECRET }, 'web');
+      await new Promise((r) => setTimeout(r, 0));
+      expect(GAState.isEventSubmissionEnabled()).toBe(true);
+      stopGameAnalytics();
+      await new Promise((r) => setTimeout(r, 0));
+      expect(GAState.isEventSubmissionEnabled()).toBe(false);
+    } finally {
+      gameanalytics.threading.GAThreading.held = false;
+      GAState.setEnabledEventSubmission(true);
+    }
   });
 
   it('never throws into the game when the SDK cannot be fetched', async () => {
