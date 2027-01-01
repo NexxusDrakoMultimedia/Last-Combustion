@@ -1,6 +1,6 @@
 # M8 slice 1 design: the car industry and the job market
 
-Date: 2027-01-01. Status: waiting for the owner's approval. This expands "Slice 1 in detail" in the [M8 plan](../../M8_PLAN.md).
+Date: 2027-01-01. Status: approved by the owner on 2027-01-01, including the defaults under "The owner's to check". This expands "Slice 1 in detail" in the [M8 plan](../../M8_PLAN.md).
 
 ## Intent
 
