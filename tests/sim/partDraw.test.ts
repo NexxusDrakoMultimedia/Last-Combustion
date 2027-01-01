@@ -55,6 +55,31 @@ describe('drawing a career’s parts', () => {
     );
   });
 
+  it('lets no cheaper lower-grade part match a higher grade, for any seed', async () => {
+    const rank = { street: 0, sport: 1, race: 2 } as const;
+    const more = ['psPct', 'deltaGrip', 'deltaHandling', 'deltaTraction', 'tyreMm'] as const;
+    const less = ['deltaKg', 'legalityCost'] as const;
+    await fc.assert(
+      fc.property(fc.integer(), (seed) => {
+        const drawn = drawParts(seed);
+        const matched = drawn.flatMap((a) =>
+          drawn
+            .filter(
+              (b) =>
+                a.category === b.category &&
+                rank[a.grade] < rank[b.grade] &&
+                a.price <= b.price &&
+                more.every((k) => a[k] >= b[k]) &&
+                less.every((k) => a[k] <= b[k]),
+            )
+            .map((b) => `${a.id} matches ${b.id}`),
+        );
+        expect(matched).toEqual([]);
+      }),
+      { numRuns: 100 },
+    );
+  });
+
   it('keeps zeros at zero and stays within the spread and leaning', async () => {
     await fc.assert(
       fc.property(fc.integer(), (seed) => {
