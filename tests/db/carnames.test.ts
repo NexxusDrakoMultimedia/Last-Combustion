@@ -31,6 +31,7 @@ function oldSave(): Database {
     UPDATE car_model SET
       name = (SELECT f.name FROM manufacturer f WHERE f.id = car_model.manufacturer_id) || ' Old ' || id,
       stable_id = (SELECT f.stable_id FROM manufacturer f WHERE f.id = car_model.manufacturer_id) || '-old-' || id;
+    DROP TABLE part_offer;
     PRAGMA user_version = 66;
   `);
   return db;

@@ -167,6 +167,34 @@ describe('the three makers on offer', () => {
     expect(listed(db, garageId, carId, 'engine')).toContain(other.id);
   });
 
+  it("keeps the year's three when the garage's prestige changes, until the next year", () => {
+    const { db, garageId, carId } = fresh();
+    const before = CATEGORIES.map((c) => [...partMakerOffers(db, garageId, c)]);
+    db.run('UPDATE garage SET prestige = 100 WHERE id = ?', [garageId]);
+    expect(CATEGORIES.map((c) => [...partMakerOffers(db, garageId, c)])).toEqual(before);
+    db.run("UPDATE career SET game_date = '2032-01-01'");
+    expect(CATEGORIES.map((c) => [...partMakerOffers(db, garageId, c)])).not.toEqual(before);
+    expect(listed(db, garageId, carId, 'engine')).toHaveLength(3);
+  });
+
+  it('marks a maker on a break as unavailable to the cars that do not run its part', () => {
+    const { db, garageId, carId } = fresh();
+    const second = Number(
+      scalar(db, `SELECT car_id FROM entry WHERE car_id <> ${carId} ORDER BY id LIMIT 1`),
+    );
+    db.run('UPDATE car SET garage_id = ? WHERE id = ?', [garageId, second]);
+    fitPart(db, garageId, carId, 'engine-street');
+    db.run(
+      "INSERT INTO company_break (kind, company_id, from_year, to_year) VALUES ('part_maker', ?, 2031, 2031)",
+      [makerId(db, 'outback-racing')],
+    );
+    const sport = (car: number) =>
+      upgradeView(db, garageId, car).offers.find((o) => o.part.id === 'engine-sport')!;
+    expect(sport(carId).available).toBe(true);
+    expect(sport(second).available).toBe(false);
+    expect(() => fitPart(db, garageId, second, 'engine-sport')).toThrow(/out of the series/);
+  });
+
   it('refuses new business with a maker on a break but keeps what is fitted', () => {
     const { db, garageId, carId } = fresh();
     const maker = partSuppliers.find((s) => s.id === 'outback-racing')!;

@@ -92,12 +92,12 @@ export function fitPart(db: Database, garageId: number, carId: number, partId: s
   const garage = all(db, 'SELECT cash FROM garage WHERE id = ?', [garageId])[0]!;
   ensurePartMakers(db);
   const supplier = all(db, 'SELECT supplier_id FROM part WHERE stable_id = ?', [wanted.id])[0];
-  // A maker on a break takes no new business; a car that already runs its part can still change grade.
   if (
     supplier &&
-    onBreak(db, 'part_maker', supplier.supplier_id as number, Number(date.slice(0, 4))) &&
-    !fittedParts(db, carId).some(
-      (p) => p.category === wanted.category && p.supplierId === wanted.supplierId,
+    !sellsTo(
+      onBreak(db, 'part_maker', supplier.supplier_id as number, Number(date.slice(0, 4))),
+      fittedParts(db, carId),
+      wanted,
     )
   )
     throw new Error('This part maker is out of the series for now.');
@@ -184,6 +184,8 @@ export interface PartOffer {
   /** What this garage pays for the part on this car, after any supplier deal. */
   price: number;
   fitted: boolean;
+  /** False when the maker is on a break and this car does not run its part, so it cannot be bought. */
+  available: boolean;
   /** The fitted part's wear (0 new, 100 worn out), or null when it is not fitted. */
   wear: number | null;
 }
@@ -203,6 +205,14 @@ export interface UpgradeView {
   serviceCost: number;
 }
 
+/** A maker on a break takes no new business, but a car already running its part can change grade. */
+function sellsTo(away: boolean, fitted: PartData[], wanted: PartData): boolean {
+  return (
+    !away ||
+    fitted.some((p) => p.category === wanted.category && p.supplierId === wanted.supplierId)
+  );
+}
+
 /** The parts of the makers on offer to a garage, each category listed by maker tier then name. */
 function offeredParts(db: Database, garageId: number, rows: Map<string, number>): PartData[] {
   const makers = new Map(partSuppliers.map((s) => [s.id, s]));
@@ -220,7 +230,14 @@ function offeredParts(db: Database, garageId: number, rows: Map<string, number>)
 export function upgradeView(db: Database, garageId: number, carId: number): UpgradeView {
   const car = carRow(db, carId);
   if (car.garage_id !== garageId) throw new Error('The garage does not own this car.');
-  const fitted = new Set(fittedParts(db, carId).map((p) => p.id));
+  const onCar = fittedParts(db, carId);
+  const fitted = new Set(onCar.map((p) => p.id));
+  const year = Number(readCareer(db)!.gameDate.slice(0, 4));
+  const away = new Map<number, boolean>();
+  const isAway = (id: number) => {
+    if (!away.has(id)) away.set(id, onBreak(db, 'part_maker', id, year));
+    return away.get(id)!;
+  };
   const wears = new Map(
     all(
       db,
@@ -261,6 +278,7 @@ export function upgradeView(db: Database, garageId: number, carId: number): Upgr
         supplier: supplierId === undefined ? '' : (suppliers.get(supplierId) ?? ''),
         price: supplierId === undefined ? base : partPriceFor(db, garageId, supplierId, base),
         fitted: fitted.has(p.id),
+        available: supplierId === undefined || sellsTo(isAway(supplierId), onCar, p),
         wear: wears.get(p.id) ?? null,
       };
     }),

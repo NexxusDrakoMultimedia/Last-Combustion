@@ -226,6 +226,38 @@ export function supplierOffers(
 /** The fewest makers, open to any garage, that a category is left with when makers take breaks. */
 const MIN_OPEN_MAKERS = 3;
 
+/** Draws the year's makers for a garage and category and records them. */
+function drawPartOffer(
+  db: Database,
+  masterSeed: string,
+  garageId: number,
+  category: PartCategory,
+  year: number,
+): void {
+  const prestige = Number(
+    all(db, 'SELECT prestige FROM garage WHERE id = ?', [garageId])[0]!.prestige,
+  );
+  const pool = partMakerRows(db).filter(
+    (m) =>
+      m.categories.includes(category) &&
+      m.minPrestige <= prestige &&
+      !onBreak(db, 'part_maker', m.id, year),
+  );
+  const drawn = drawOffers(
+    createRng(masterSeed).stream(`offers:part:${garageId}:${category}:${year}`),
+    pool,
+    prestige,
+    (m) => relationshipScore(db, { type: 'garage', id: garageId }, { type: 'supplier', id: m.id }),
+  );
+  for (const maker of drawn)
+    db.run('INSERT INTO part_offer (garage_id, category, year, supplier_id) VALUES (?, ?, ?, ?)', [
+      garageId,
+      category,
+      year,
+      maker.id,
+    ]);
+}
+
 /** The part makers of a save with their data, in id order. */
 function partMakerRows(db: Database) {
   const data = new Map(partSuppliers.map((s) => [s.id, s]));
@@ -238,7 +270,8 @@ function partMakerRows(db: Database) {
 /**
  * The makers (row ids) a garage is offered in a part category this year: three drawn from those in the
  * series that its prestige reaches, weighted as sponsors are, plus any it has a deal with or has a
- * part of that category fitted from.
+ * part of that category fitted from. The draw is kept the first time it is asked for, so it stays the
+ * same all year.
  */
 export function partMakerOffers(
   db: Database,
@@ -248,21 +281,14 @@ export function partMakerOffers(
   const career = readCareer(db);
   if (!career) return new Set();
   const year = Number(career.gameDate.slice(0, 4));
-  const prestige = Number(
-    all(db, 'SELECT prestige FROM garage WHERE id = ?', [garageId])[0]!.prestige,
-  );
-  const pool = partMakerRows(db).filter(
-    (m) =>
-      m.categories.includes(category) &&
-      m.minPrestige <= prestige &&
-      !onBreak(db, 'part_maker', m.id, year),
-  );
-  const drawn = drawOffers(
-    createRng(career.masterSeed).stream(`offers:part:${garageId}:${category}:${year}`),
-    pool,
-    prestige,
-    (m) => relationshipScore(db, { type: 'garage', id: garageId }, { type: 'supplier', id: m.id }),
-  );
+  const stored = () =>
+    all(
+      db,
+      'SELECT supplier_id AS id FROM part_offer WHERE garage_id = ? AND category = ? AND year = ? ORDER BY supplier_id',
+      [garageId, category, year],
+    ).map((r) => r.id as number);
+  if (stored().length === 0) drawPartOffer(db, career.masterSeed, garageId, category, year);
+  const drawn = stored().filter((id) => !onBreak(db, 'part_maker', id, year));
   const kept = all(
     db,
     `SELECT supplier_id AS id FROM supplier_deal
@@ -271,5 +297,5 @@ export function partMakerOffers(
        JOIN car c ON c.id = cp.car_id WHERE c.garage_id = ? AND cp.category = ?`,
     [garageId, year, year, garageId, category],
   );
-  return new Set([...drawn.map((m) => m.id), ...kept.map((r) => r.id as number)]);
+  return new Set([...drawn, ...kept.map((r) => r.id as number)]);
 }

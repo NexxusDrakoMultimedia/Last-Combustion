@@ -5,7 +5,8 @@ import type { Migration } from '../migrate';
 
 /**
  * Schema version 68: part makers and manufacturers can take breaks too. SQLite cannot change a CHECK,
- * so the table is rebuilt with its rows.
+ * so the table is rebuilt with its rows. `part_offer` keeps the makers drawn for a garage, so the
+ * year's offer does not move when its prestige or relationships do.
  */
 export const migration0068: Migration = {
   version: 68,
@@ -21,5 +22,12 @@ export const migration0068: Migration = {
     INSERT INTO company_break_new SELECT kind, company_id, from_year, to_year FROM company_break;
     DROP TABLE company_break;
     ALTER TABLE company_break_new RENAME TO company_break;
+    CREATE TABLE part_offer (
+      garage_id   INTEGER NOT NULL REFERENCES garage(id),
+      category    TEXT NOT NULL,
+      year        INTEGER NOT NULL,
+      supplier_id INTEGER NOT NULL REFERENCES part_supplier(id),
+      PRIMARY KEY (garage_id, category, year, supplier_id)
+    );
   `,
 };

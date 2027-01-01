@@ -121,6 +121,12 @@ export function UpgradesPanel() {
                         legality: o.part.legalityCost,
                       })}
                     </span>
+                    {!o.available && (
+                      <>
+                        <br />
+                        <span className="text-xs text-lc-bad">{t('upgrades.away')}</span>
+                      </>
+                    )}
                     {o.wear !== null && (
                       <>
                         <br />
@@ -147,7 +153,7 @@ export function UpgradesPanel() {
                       <button
                         type="button"
                         className={button}
-                        disabled={busy || o.price > cash}
+                        disabled={busy || !o.available || o.price > cash}
                         onClick={() => void fitPart(view.carId, o.part.id)}
                       >
                         {t('upgrades.fit')}
