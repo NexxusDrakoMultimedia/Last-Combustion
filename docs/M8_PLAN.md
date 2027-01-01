@@ -25,6 +25,8 @@ M8 holds work that was spread thinly across the milestones before it. The car in
 
 Slices 1 and 2 are planned below. Slices 3 and 4 are planned in detail when M8 starts, from the Game Design Document's sections on the 2036 expansion and on mods.
 
+**Added by the owner.** Portugal's two island regions, Madeira and the Azores, can become nations (see "Portugal's islands" below). It is its own pull request, built alongside slice 3 because 2036 forces every split at once.
+
 ## Slice 1 in detail: the car industry and the job market
 
 Three things were left out of 0.2.0 and moved here by the owner. They share one idea: the companies and people around the garage are drawn from the seed and move in and out of the series, never for good.
@@ -52,3 +54,24 @@ The first version of deaths (0.2.0) rolls a flat chance each year for working dr
 **Decided by the owner.** Only what heirs need of the family tree is built here (the rest stays in M9 with the dynasty mode). An owner can retire from 60. An owner's death pauses the calendar so the player can name a successor.
 
 **Risks.** Making investors and family into people touches the cap table and every screen that lists holders; a death roll that is too high empties the paddock over decades, so the tables are tuned against a hundred-season run; and the heir rules must never leave a garage without an owner.
+
+## Portugal's islands
+
+Drivers, cars and garages from Madeira and the Azores race under the Portugal flag (`PT`) until their region becomes a nation. It works like the Spanish regions ("Spanish regions can become independent" in the design document): the same window (2034 to 2070, never in the first three seasons), the same two layers of chance, hidden heritage from the first season and the same headlines and commentary.
+
+| Region  | Flag    | Long and short name                | Named stream                 | Chance, if Portugal breaks up |
+| ------- | ------- | ---------------------------------- | ---------------------------- | ----------------------------- |
+| Madeira | `pt-30` | "Republic of Madeira", "Madeira"   | `world:independence:madeira` | 40%                           |
+| Azores  | `pt-20` | "Republic of the Azores", "Azores" | `world:independence:azores`  | 40%                           |
+
+The first roll, from `world:independence:portugal`, gives a 25% chance that Portugal breaks up at all, so each region leaves in about 10% of careers. The chances and names are proposals, tunable in `data/flags.json`. The 2036 expansion forces both splits, as it does the others.
+
+What it takes:
+
+1. **Data.** In `data/flags.json`: the two names, a `portugal` gate, the two events and a `PT` region block in `portion` mode. Madeira has about 250,000 people and the Azores about 240,000 (to be checked against the census when built).
+2. **Portugal's population.** `PT` must be added to `populations`. A `portion` region takes its share of the parent's fans by dividing by that number, and without it the division is by one, which would give each island an enormous fan base.
+3. **Places.** `data/places.json` has Funchal for Madeira and nothing for the Azores. Add Azores towns with the region "Azores", through the data tools in `tools/data`.
+4. **Saves.** A career from an earlier version has no heritage recorded for these regions, so a new migration fills it in from each person's hometown and each garage's headquarters.
+5. **Documents and tests.** The design document (world changes, excluded flags, fans and 2036), the changelog, and tests that the same seed gives the same splits, that only people from the region move, and that fan counts stay in proportion.
+
+The other new flags in `flag-icons` (Ascension Island, Tristan da Cunha, Saint Helena, Bonaire, Sint Eustatius, Diego Garcia and Kurdistan) are left out, by the owner's decision.
