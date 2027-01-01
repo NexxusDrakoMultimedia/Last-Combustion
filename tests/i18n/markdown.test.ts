@@ -63,6 +63,11 @@ describe('documents', () => {
     expect(text('kept <!-- never closed\nnext line')).not.toContain('<!--');
   });
 
+  it('reads Windows line endings the same as Unix ones', () => {
+    const source = '# Title\n\nSome words\n\n- one\n\n| A |\n| --- |\n| 1 |\n';
+    expect(parseMarkdown(source.replaceAll('\n', '\r\n'))).toEqual(parseMarkdown(source));
+  });
+
   it('reads the real credits and changelog files', () => {
     const credits = parseMarkdown(readFileSync('CREDITS.md', 'utf8'));
     expect(credits[0]).toMatchObject({ kind: 'heading', level: 1 });

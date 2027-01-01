@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { flagClass, flagLabel } from '../../src/ui/flag';
+import { flagClass, flagLabel } from '../../src/ui/flagArt';
 import { flagNames } from '../../src/sim/worldgen/data';
 
 const css = readFileSync('node_modules/flag-icons/css/flag-icons.min.css', 'utf8');
