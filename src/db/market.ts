@@ -10,6 +10,7 @@ import { wearFromKm } from '../sim/wear';
 import { balance, economyBalance } from '../sim/worldgen/data';
 import type { Tier } from '../sim/worldgen/types';
 import { readCareer } from './career';
+import { onBreak } from './companies';
 import { activeDiscount } from './deals';
 import { all } from './entries';
 import { registerCar } from './plates';
@@ -39,6 +40,11 @@ export function isOnSale(
   );
 }
 
+/** Whether a model row is on sale and its maker is in the series. */
+const dealerSells = (db: Database, model: Record<string, unknown>, year: number): boolean =>
+  isOnSale(model as never, year) &&
+  !onBreak(db, 'manufacturer', model.manufacturer_id as number, year);
+
 /** The models a dealer can sell new now, cheapest first. */
 export function modelsOnSale(
   db: Database,
@@ -46,9 +52,9 @@ export function modelsOnSale(
   const year = yearOf(db);
   return all(
     db,
-    'SELECT id, name, tier, price_new, introduced_year, retired_year FROM car_model ORDER BY price_new, id',
+    'SELECT id, manufacturer_id, name, tier, price_new, introduced_year, retired_year FROM car_model ORDER BY price_new, id',
   )
-    .filter((m) => isOnSale(m as never, year))
+    .filter((m) => dealerSells(db, m, year))
     .map((m) => ({
       id: m.id as number,
       name: m.name as string,
@@ -76,7 +82,7 @@ export function dealerOffers(db: Database, garageId: number): DealerOffer[] {
     `SELECT m.id, m.name, m.tier, m.price_new, m.manufacturer_id, m.introduced_year, m.retired_year, f.name AS maker
        FROM car_model m JOIN manufacturer f ON f.id = m.manufacturer_id ORDER BY m.price_new, m.id`,
   )
-    .filter((m) => isOnSale(m as never, year))
+    .filter((m) => dealerSells(db, m, year))
     .map((m) => ({
       modelId: m.id as number,
       name: m.name as string,
@@ -119,6 +125,8 @@ export function buyNewCar(
   if (!model) throw new Error(`There is no car model ${modelId}.`);
   if (!isOnSale(model as never, year))
     throw new Error(`${model.name as string} is not on sale new.`);
+  if (onBreak(db, 'manufacturer', model.manufacturer_id as number, year))
+    throw new Error('This car maker is out of the series for now.');
   // An explicit discount (even 0) wins; otherwise the garage's deal with the manufacturer applies.
   const price = newCarPrice(
     model.price_new as number,

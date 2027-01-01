@@ -11,7 +11,7 @@ import { readCareer } from './career';
 import { all } from './entries';
 import { relationshipScore } from './negotiation';
 
-export type CompanyKind = 'sponsor' | 'utility' | 'part_maker';
+export type CompanyKind = 'sponsor' | 'utility' | 'part_maker' | 'manufacturer';
 
 /** Writes any sponsor the data has and the save lacks, with the ids the data order gives a new world. */
 export function ensureSponsors(db: Database): void {
@@ -84,7 +84,7 @@ export function ensurePartMakers(db: Database): void {
   });
 }
 
-/** Whether a sponsor, a utility supplier or a part maker is out of the series in a year. */
+/** Whether a sponsor, a utility supplier, a part maker or a car maker is out of the series in a year. */
 export function onBreak(db: Database, kind: CompanyKind, id: number, year: number): boolean {
   return (
     all(
@@ -97,10 +97,10 @@ export function onBreak(db: Database, kind: CompanyKind, id: number, year: numbe
 
 /**
  * Sends companies away for a while, like garages and drivers coming and going: each sponsor, utility
- * supplier and part maker that is not out already and has no deal in force with the player withdraws
- * with the chance in the balance data, for one to three years, then returns. Nobody leaves for good,
- * and a part maker stays when fewer than three makers open to any garage would be left in one of its
- * categories. Each draw comes from
+ * supplier, part maker and car maker that is not out already and has no deal in force with the player
+ * withdraws with the chance in the balance data, for one to three years, then returns. Nobody leaves
+ * for good, a part maker stays when fewer than three makers open to any garage would be left in one of
+ * its categories, and a car maker stays when no other would have a starter car on sale. Each draw comes from
  * a stream named for the company and the year. Returns how many withdrew.
  */
 export function rollBreaks(db: Database, year: number): number {
@@ -126,6 +126,12 @@ export function rollBreaks(db: Database, year: number): number {
     [year, year],
   ))
     dealt.add(`part_maker:${r.supplier_id as number}`);
+  for (const r of all(
+    db,
+    'SELECT manufacturer_id FROM manufacturer_deal WHERE start_year <= ? AND end_year >= ?',
+    [year, year],
+  ))
+    dealt.add(`manufacturer:${r.manufacturer_id as number}`);
   const consider = (kind: CompanyKind, id: number) => {
     if (dealt.has(`${kind}:${id}`) || onBreak(db, kind, id, year)) return;
     const years = rollBreak(rng.stream(`company:${kind}:${id}:${year}`));
@@ -155,6 +161,17 @@ export function rollBreaks(db: Database, year: number): number {
         ).length >= MIN_OPEN_MAKERS,
     );
     if (spare) consider('part_maker', m.id);
+  }
+  /** The makers with a starter car on sale this year. */
+  const starters = all(
+    db,
+    "SELECT DISTINCT manufacturer_id AS id FROM car_model WHERE tier = 'starter' AND introduced_year <= ? AND (retired_year IS NULL OR retired_year > ?)",
+    [year, year],
+  ).map((r) => r.id as number);
+  for (const m of all(db, 'SELECT id FROM manufacturer ORDER BY id')) {
+    const id = m.id as number;
+    if (starters.some((other) => other !== id && !onBreak(db, 'manufacturer', other, year)))
+      consider('manufacturer', id);
   }
   return out;
 }

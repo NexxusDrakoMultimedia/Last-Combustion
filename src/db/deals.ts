@@ -70,6 +70,15 @@ export const dealPrice = (
   price: number,
 ): number => discounted(price, activeDiscount(db, kind, garageId, partyId));
 
+/** A company on a break makes no new deals, including in talks opened before it left. */
+function refuseIfAway(db: Database, kind: DealKind, partyId: number, year: number): void {
+  const company = kind === 'supplier' ? 'part_maker' : 'manufacturer';
+  if (onBreak(db, company, partyId, year))
+    throw new Error(
+      `This ${kind === 'supplier' ? 'part maker' : 'car maker'} is out of the series for now.`,
+    );
+}
+
 /**
  * Starts a negotiation with a supplier (for a discount on its parts) or a manufacturer (for a
  * discount on new cars). The party's hidden walk-away discount is the most it will give.
@@ -89,8 +98,7 @@ export function openDealNegotiation(
   ])[0];
   if (!party) throw new Error(`Unknown ${kind} "${partyStableId}".`);
   const partyId = party.id as number;
-  if (kind === 'supplier' && onBreak(db, 'part_maker', partyId, year))
-    throw new Error('This part maker is out of the series for now.');
+  refuseIfAway(db, kind, partyId, year);
   if (activeDiscount(db, kind, garageId, partyId, year) > 0) {
     throw new Error(`The garage already has a ${kind} deal with this party this season.`);
   }
@@ -169,6 +177,7 @@ export function offerDeal(db: Database, negotiationId: number, terms: DealTerms)
   }
   const garageId = n.party_a_id as number;
   const partyId = n.party_b_id as number;
+  refuseIfAway(db, kind, partyId, year);
   const response = respond(
     terms.discount,
     n.walk_away as number,
