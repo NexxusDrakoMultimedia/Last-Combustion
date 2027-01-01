@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ### Fixed
 
+- **Car models have new names.** Many names in earlier versions were real, or close to real. Every affected model now has a fictional one, and your saves are renamed to match when you open them, including the ledger lines for cars you bought. Numbers, plates and records are unchanged. A save opened in this version can no longer be opened in an earlier one.
 - The Google Analytics cookies now last up to 13 months, as the Cookie settings popup says (they lasted two years), and stay on the game's own address, with Google's advertising features off. Turning Google Analytics off now removes the cookies completely, including those set by earlier versions, which used to be left behind.
 - The page's structured data now describes Nexxus Drako Multimedia in full (logo, description, founder and profiles), matching nexxusdrako.au, so search tools no longer report it as incomplete.
 - The About screen now carries Nexxus Drako Multimedia's AI usage disclosure (0RWX level EXECUTE, AI:X) as a third column beside its other statements, and the two flags have a thin edge so their dark stripes show on the dark panel.
