@@ -1,6 +1,6 @@
 # M8 design: randomised parts and cars
 
-Date: 2027-01-01. Status: waiting for the owner's approval. It expands "Randomised parts and cars" in the [Game Design Document](../../GAME_DESIGN_DOCUMENT.md), the last part of slice 1 of the [M8 plan](../../M8_PLAN.md).
+Date: 2027-01-01. Status: approved by the owner on 2027-01-01. It expands "Randomised parts and cars" in the [Game Design Document](../../GAME_DESIGN_DOCUMENT.md), the last part of slice 1 of the [M8 plan](../../M8_PLAN.md).
 
 ## Intent
 

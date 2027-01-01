@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
 import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { beats, drawParts, partValue } from '../../src/sim/partDraw';
+import { beats, drawParts, makerLeanings, partValue } from '../../src/sim/partDraw';
 import { parts } from '../../src/sim/upgrades';
 
 const FIGURES = [
@@ -22,6 +22,23 @@ describe('drawing a career’s parts', () => {
 
   it('gives different careers different parts', () => {
     expect(drawParts('a')).not.toEqual(drawParts('b'));
+  });
+
+  it('gives each maker a leaning that changes something it makes, for any seed', async () => {
+    const figure = {
+      power: 'psPct',
+      weight: 'deltaKg',
+      handling: 'deltaHandling',
+      legality: 'legalityCost',
+      price: 'price',
+    } as const;
+    await fc.assert(
+      fc.property(fc.integer(), (seed) => {
+        for (const [maker, lean] of makerLeanings(seed))
+          expect(parts.some((p) => p.supplierId === maker && p[figure[lean]] !== 0)).toBe(true);
+      }),
+      { numRuns: 50 },
+    );
   });
 
   it('values every data part above zero', () => {

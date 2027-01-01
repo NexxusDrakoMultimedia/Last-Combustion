@@ -8,6 +8,13 @@ const { spread, leaning, rates } = upgradeBalance.draw;
 
 const LEANINGS = ['power', 'weight', 'handling', 'legality', 'price'] as const;
 type Leaning = (typeof LEANINGS)[number];
+const LEANS_ON = {
+  power: 'psPct',
+  weight: 'deltaKg',
+  handling: 'deltaHandling',
+  legality: 'legalityCost',
+  price: 'price',
+} as const;
 
 /** Figures where more is better, and where less is better. */
 const MORE = ['psPct', 'deltaGrip', 'deltaHandling', 'deltaTraction', 'tyreMm'] as const;
@@ -59,21 +66,28 @@ function draw(seed: string | number, base: PartData, favours: Leaning): PartData
   return p;
 }
 
+/** Each maker's leaning for a career, picked among the figures it actually makes parts with. */
+export function makerLeanings(
+  seed: string | number,
+  base: readonly PartData[] = parts,
+): Map<string, Leaning> {
+  const rng = createRng(seed);
+  return new Map(
+    [...new Set(base.map((p) => p.supplierId))].map((maker) => {
+      const own = base.filter((p) => p.supplierId === maker);
+      const open = LEANINGS.filter((l) => own.some((p) => p[LEANS_ON[l]] !== 0));
+      return [maker, rng.stream(`parts:leaning:${maker}`).pick(open)];
+    }),
+  );
+}
+
 /**
  * A career's parts: the data's, each figure varied from the seed, each maker leaning one way, and
  * the price following what was drawn. No part is left beating another of its category and grade.
  */
 export function drawParts(seed: string | number, base: readonly PartData[] = parts): PartData[] {
-  const rng = createRng(seed);
-  const favours = new Map<string, Leaning>();
-  const drawn = base.map((p) => {
-    let lean = favours.get(p.supplierId);
-    if (!lean) {
-      lean = rng.stream(`parts:leaning:${p.supplierId}`).pick(LEANINGS);
-      favours.set(p.supplierId, lean);
-    }
-    return draw(seed, p, lean);
-  });
+  const favours = makerLeanings(seed, base);
+  const drawn = base.map((p) => draw(seed, p, favours.get(p.supplierId)!));
   // Prices only rise, and beating needs a strictly better figure, so this settles.
   let changed = true;
   while (changed) {
