@@ -7,6 +7,7 @@ import {
   executiveCandidates,
   executiveMarketViews,
   offerExecutiveContract,
+  openExecutiveMarketNegotiation,
   openExecutiveNegotiation,
 } from '../../src/db/executives';
 import { foundPlayerGarage, type OwnerSetup } from '../../src/db/player';
@@ -116,5 +117,72 @@ describe('executives on the job market', () => {
     onTheMarket(db, 'Old Hand', { garageId });
     const [view] = executiveMarketViews(db, garageId, 'finance_director');
     expect(view!.skill).toEqual({ kind: 'exact', value: 60 });
+  });
+});
+
+describe('talks with an executive from the job market', () => {
+  const row = (db: Database, id: number) =>
+    db.exec(`SELECT garage_id, status, left_on, left_reason FROM executive WHERE id = ${id}`)[0]!
+      .values[0];
+  const count = (db: Database) => scalar(db, 'SELECT COUNT(*) FROM executive');
+  const open = (db: Database, garageId: number, id: number) =>
+    openExecutiveMarketNegotiation(db, garageId, 'finance_director', id);
+  const walk = (db: Database, negotiationId: number) => {
+    let outcome = offerExecutiveContract(db, negotiationId, { salary: 0, years: 1 });
+    while (outcome.kind === 'countered')
+      outcome = offerExecutiveContract(db, negotiationId, { salary: 0, years: 1 });
+    return outcome.kind;
+  };
+
+  it('hires them on the same id', () => {
+    const { db, garageId } = fresh();
+    const id = onTheMarket(db, 'Ada');
+    const before = count(db);
+    const talks = open(db, garageId, id);
+    expect(talks.executiveId).toBe(id);
+    const outcome = offerExecutiveContract(db, talks.id, { salary: 10_000_000, years: 2 });
+    expect(outcome.kind).toBe('accepted');
+    expect(row(db, id)).toEqual([garageId, 'employed', null, null]);
+    expect(count(db)).toBe(before);
+  });
+
+  it('leaves them as they were when they walk', () => {
+    const { db, garageId } = fresh();
+    const id = onTheMarket(db, 'Ada');
+    const before = row(db, id);
+    expect(walk(db, open(db, garageId, id).id)).toBe('walked');
+    expect(row(db, id)).toEqual(before);
+    expect(() => open(db, garageId, id)).toThrow(/walked away/);
+  });
+
+  it('leaves them as they were when talks are abandoned', () => {
+    const { db, garageId } = fresh();
+    const id = onTheMarket(db, 'Ada');
+    const before = row(db, id);
+    open(db, garageId, id);
+    openExecutiveNegotiation(db, garageId, 'finance_director', 0);
+    expect(row(db, id)).toEqual(before);
+  });
+
+  it('refuses an offer after someone else hires them', () => {
+    const { db, garageId } = fresh();
+    const id = onTheMarket(db, 'Ada');
+    const talks = open(db, garageId, id);
+    db.run("UPDATE executive SET status = 'employed', left_on = NULL WHERE id = ?", [id]);
+    expect(() => offerExecutiveContract(db, talks.id, { salary: 10_000_000, years: 2 })).toThrow(
+      /no longer on the job market/,
+    );
+  });
+
+  it('refuses someone not on offer', () => {
+    const { db, garageId } = fresh();
+    expect(() => open(db, garageId, 999999)).toThrow(/no such executive on offer/);
+  });
+
+  it('refuses when there is no free slot', () => {
+    const { db, garageId } = fresh();
+    const id = onTheMarket(db, 'Ada');
+    db.run('UPDATE garage SET prestige = 1 WHERE id = ?', [garageId]);
+    expect(() => open(db, garageId, id)).toThrow(/needs prestige/);
   });
 });
