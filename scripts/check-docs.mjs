@@ -19,6 +19,7 @@ const PLANNED = new Set([
   'docs/modding',
   'data/traits.json',
   'src/workers',
+  'tests/db/execmarket.test.ts',
 ]);
 
 const PATH_ROOTS = [
