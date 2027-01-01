@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 ### Fixed
 
 - The Registry no longer gives away the skill of another garage's executives, mechanics and scouts through their pay. Their salary or wage is now a range that narrows with what you know, as their skill does. Your own people stay exact.
+- The Registry no longer gives away another garage's driver through their salary. Unless your own garage paid it, or you know the driver's rating exactly, a contract now shows what the driver is worth as a range that narrows with what you know.
 
 ## [0.3.2] - 2027-01-01
 

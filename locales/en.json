@@ -365,6 +365,7 @@
   "registry.plate": "Plate",
   "registry.contracts": "Contracts",
   "registry.contractLine": "{start} to {end}, {salary} a year",
+  "registry.contractEstimate": "{start} to {end}, pay not known, worth about {salary} a year",
   "registry.carTitle": "{year} {make} {model}",
   "registry.chassis": "Chassis",
   "registry.tier": "Class",
