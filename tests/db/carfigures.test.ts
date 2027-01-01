@@ -3,7 +3,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { createCareer } from '../../src/db/career';
 import { loadEntries } from '../../src/db/entries';
-import { buyNewCar, createUsedCar } from '../../src/db/market';
+import { buyNewCar, createUsedCar, dealerOffers } from '../../src/db/market';
 import { foundPlayerGarage } from '../../src/db/player';
 import { fitPart, removePart } from '../../src/db/upgrades';
 import { migrate } from '../../src/db/migrate';
@@ -82,6 +82,18 @@ describe('cars made during a career', () => {
       const { held, drawn } = figures(db, carId);
       expect(held).toEqual([drawn.ps, drawn.kerbKg]);
       expect(scalar(db, `SELECT kerb_kg_current FROM car WHERE id = ${carId}`)).toBe(drawn.kerbKg);
+    }
+  });
+
+  it('show at the dealer exactly what the car bought will have', () => {
+    const db = world();
+    const garageId = player(db);
+    const offers = dealerOffers(db, garageId);
+    expect(offers.length).toBeGreaterThan(0);
+    for (const offer of offers.slice(0, 5)) {
+      buyNewCar(db, garageId, offer.modelId);
+      const carId = Number(scalar(db, 'SELECT MAX(id) FROM car'));
+      expect([offer.ps, offer.kerbKg]).toEqual(figures(db, carId).held);
     }
   });
 

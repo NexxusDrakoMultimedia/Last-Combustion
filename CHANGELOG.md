@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - Every new career has its own car makers and model names, and car makers can leave the series for a while.
 - Every new career has its own part figures: a gain is paid for by a drawback or a higher price.
 - Car makers lean toward power, low weight or a lower price, and model years differ a little.
+- The dealer shows each new car's power and weight.
 
 ### Fixed
 
