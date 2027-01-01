@@ -82,7 +82,7 @@ describe('part makers in a save', () => {
       "INSERT INTO company_break (kind, company_id, from_year, to_year) VALUES ('sponsor', 3, 2031, 2032)",
     );
     migrate(db);
-    expect(getSchemaVersion(db)).toBe(68);
+    expect(getSchemaVersion(db)).toBe(69);
     expect(rows(db, 'SELECT * FROM company_break')).toEqual([['sponsor', 3, 2031, 2032]]);
     db.run(
       "INSERT INTO company_break (kind, company_id, from_year, to_year) VALUES ('part_maker', 1, 2031, 2031)",

@@ -32,6 +32,9 @@ function oldSave(): Database {
       name = (SELECT f.name FROM manufacturer f WHERE f.id = car_model.manufacturer_id) || ' Old ' || id,
       stable_id = (SELECT f.stable_id FROM manufacturer f WHERE f.id = car_model.manufacturer_id) || '-old-' || id;
     DROP TABLE part_offer;
+    ALTER TABLE car DROP COLUMN stock_ps;
+    ALTER TABLE car DROP COLUMN stock_kerb_kg;
+    ALTER TABLE career DROP COLUMN spec_draw;
     PRAGMA user_version = 66;
   `);
   return db;

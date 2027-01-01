@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
+import { drawCarModels, factorySpec } from '../carDraw';
 import easterJson from '../../../data/easter_drivers.json';
 import { equalizerMm } from '../equalizer';
 import {
@@ -16,7 +17,6 @@ import { buildCalendar } from './calendar';
 import {
   HOST_COUNTRY,
   balance,
-  carModels,
   manufacturers,
   nameLists,
   places,
@@ -446,10 +446,11 @@ export function generateWorld(seed: string | number): World {
   };
   const entries: Entry[] = [];
   const driverCar = new Map<number, Car>();
+  const models = drawCarModels(seed);
   for (const d of drivers) {
     const garage = garages[garageOf[d.id - 1] as number] as Garage;
     const type = typeOfDriver.get(d.id) as CarType;
-    const pool = carModels.filter(
+    const pool = models.filter(
       (m) => makerById.get(m.manufacturerId)?.type === type && m.id !== FOUNDER_CAR,
     );
     const model = cRng.weighted(
@@ -466,6 +467,7 @@ export function generateWorld(seed: string | number): World {
           cRng.int(50, 500)) /
           10,
       ) * 10;
+    const spec = factorySpec(seed, model, SEASON_YEAR - age);
     const car: Car = {
       id: cars.length + 1,
       modelId: model.id,
@@ -474,12 +476,13 @@ export function generateWorld(seed: string | number): World {
       flag: (makerById.get(model.manufacturerId) as { homeCountry: string }).homeCountry,
       fans: 0,
       garageId: garage.id,
+      ps: spec.ps,
       modelYear: SEASON_YEAR - age,
       roadKm,
       raceKm: 0,
       wear: wearFromKm(roadKm, 0, model.tier),
-      kerbKg: model.kerbKg,
-      tyreWidthMm: equalizerMm(model.kerbKg, model.layout),
+      kerbKg: spec.kerbKg,
+      tyreWidthMm: equalizerMm(spec.kerbKg, model.layout),
     };
     cars.push(car);
     driverCar.set(d.id, car);
@@ -643,6 +646,7 @@ export function generateWorld(seed: string | number): World {
     contracts,
     flagFans,
     lineups,
+    carModels: models,
     loadouts: generateLoadouts(
       drivers,
       (id) => (garages[garageOf[id - 1] as number] as Garage).prestige,

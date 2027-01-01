@@ -128,6 +128,8 @@ export interface Car {
   flag: string;
   fans: number;
   garageId: number;
+  /** Factory power of this chassis, which differs a little by model year. */
+  ps: number;
   /** The model year of this actual chassis. */
   modelYear: number;
   /** Everyday and travel kilometres. */
@@ -198,6 +200,8 @@ export interface World {
   garages: Garage[];
   drivers: Driver[];
   cars: Car[];
+  /** The models as this career drew them. */
+  carModels: CarModelData[];
   entries: Entry[];
   contracts: Contract[];
   flagFans: FlagFans[];

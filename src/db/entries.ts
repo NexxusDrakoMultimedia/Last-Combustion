@@ -100,7 +100,7 @@ export function loadEntries(db: Database, seasonId: number): LoadedEntry[] {
             d.pace, d.consistency, d.racecraft, d.tyre_management, d.composure, d.wet_skill, d.potential,
             d.home_road_type, d.fans, d.fame, d.reputation, d.gold_border_year, d.nickname,
             c.kerb_kg_current, c.tyre_width_mm, c.wear, c.wear_offset, c.restorations, c.road_km, c.race_km,
-            m.base_ps, m.layout, m.tier
+            COALESCE(c.stock_ps, m.base_ps) AS base_ps, m.layout, m.tier
        FROM entry e
        JOIN driver d ON d.id = e.driver_id
        JOIN car c ON c.id = e.car_id
