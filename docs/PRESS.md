@@ -16,27 +16,29 @@ It is a management game first: as much a garage simulation as a racing one. The 
 
 ## Facts
 
-|           |                                                                                                                     |
-| --------- | ------------------------------------------------------------------------------------------------------------------- |
-| Name      | The Last Combustion of the Petrol Engine (short: Last Combustion)                                                   |
-| Maker     | Nexxus Drako Multimedia                                                                                             |
-| Genre     | Racing management and garage simulation, single player                                                              |
-| Platform  | Web browser (desktop builds are planned)                                                                            |
-| Version   | 0.2.0, depth: facilities, ownership, the ledger, people and a calendar                                              |
-| Price     | Free                                                                                                                |
-| Licence   | Software: GPL 3 or later (see [LICENSE](../LICENSE)). Brand art: CC BY-SA 4.0 (see [Credits](../CREDITS.md))        |
-| Play it   | [lc.nexxusdrako.au](https://lc.nexxusdrako.au)                                                                      |
-| Source    | [github.com/NexxusDrakoMultimedia/Last-Combustion](https://github.com/NexxusDrakoMultimedia/Last-Combustion)        |
-| Languages | English                                                                                                             |
-| Privacy   | No accounts and no server of its own. Anonymous usage data is collected on the web build unless the player opts out |
+|           |                                                                                                                      |
+| --------- | -------------------------------------------------------------------------------------------------------------------- |
+| Name      | The Last Combustion of the Petrol Engine (short: Last Combustion)                                                    |
+| Maker     | Nexxus Drako Multimedia                                                                                              |
+| Genre     | Racing management and garage simulation, single player                                                               |
+| Platform  | Web browser (desktop builds are planned)                                                                             |
+| Version   | 0.3.2 (0.3.0 brought story and fog of war)                                                                           |
+| Price     | Free                                                                                                                 |
+| Licence   | Software: GPL 3 or later (see [LICENSE](../LICENSE)). Brand art: CC BY-SA 4.0 (see [Credits](../CREDITS.md))         |
+| Play it   | [lc.nexxusdrako.au](https://lc.nexxusdrako.au)                                                                       |
+| Source    | [github.com/NexxusDrakoMultimedia/Last-Combustion](https://github.com/NexxusDrakoMultimedia/Last-Combustion)         |
+| Languages | English                                                                                                              |
+| Privacy   | No accounts and no server of its own. Usage data is collected on the web build only for the tools the player accepts |
 
-## What is in 0.2.0
+## What is in 0.3
 
 - A world of 96 garages and 313 drivers racing six rounds a season on closed Australian roads, simulated sector by sector, for as many seasons as you like, played on a calendar with a date (Continue, +1 day, +1 week, Next event).
 - Buy cars new, used or at auction, fit upgrade parts, and restore a worn chassis.
 - Sign and train drivers, hire mechanics and executives, build facilities, and negotiate with sponsors, makers and suppliers in five tiers, with outages and a spot market.
 - Every garage has an owner, a cap table, a valuation, dividends and a board, and the computer garages run as businesses of their own.
 - A ledger by year with every transaction, daily life between rounds, and a people layer: morale, contacts, social occasions and the press.
+- Fog of war: what you have not scouted about rivals reads as a word or a range.
+- A story layer: rivalries, event cards, media headlines and crash highlights, and a live map on race day.
 - A Registry with a profile for every driver, car, garage, company, prelim and race, and an Almanac of champions, awards and record leaderboards.
 - Australian licence plates in each state's own format, and a flag beside every driver and garage.
 

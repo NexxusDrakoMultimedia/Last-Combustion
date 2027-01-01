@@ -1,8 +1,8 @@
 [
   {
-    "id": "cavallo-quaranta",
+    "id": "cavallo-saetta",
     "manufacturerId": "cavallo",
-    "name": "Cavallo Quaranta",
+    "name": "Cavallo Saetta",
     "tier": "elite",
     "kerbKg": 1100,
     "maxTyreMm": 260,
@@ -15,9 +15,9 @@
     "priceNew": 520900
   },
   {
-    "id": "cavallo-tre-cinque",
+    "id": "cavallo-libeccio",
     "manufacturerId": "cavallo",
-    "name": "Cavallo Tre-Cinque",
+    "name": "Cavallo Libeccio",
     "tier": "premium",
     "kerbKg": 1350,
     "maxTyreMm": 310,
@@ -30,9 +30,9 @@
     "priceNew": 218500
   },
   {
-    "id": "cavallo-otto",
+    "id": "cavallo-burrasca",
     "manufacturerId": "cavallo",
-    "name": "Cavallo Otto",
+    "name": "Cavallo Burrasca",
     "tier": "elite",
     "kerbKg": 1380,
     "maxTyreMm": 316,
@@ -45,9 +45,9 @@
     "priceNew": 611100
   },
   {
-    "id": "tauro-cuneo",
+    "id": "tauro-macigno",
     "manufacturerId": "tauro",
-    "name": "Tauro Cuneo",
+    "name": "Tauro Macigno",
     "tier": "elite",
     "kerbKg": 1500,
     "maxTyreMm": 340,
@@ -60,9 +60,9 @@
     "priceNew": 498400
   },
   {
-    "id": "tauro-piccolo",
+    "id": "tauro-scheggia",
     "manufacturerId": "tauro",
-    "name": "Tauro Piccolo",
+    "name": "Tauro Scheggia",
     "tier": "premium",
     "kerbKg": 1400,
     "maxTyreMm": 320,
@@ -75,9 +75,9 @@
     "priceNew": 289100
   },
   {
-    "id": "tauro-bravo",
+    "id": "tauro-valanga",
     "manufacturerId": "tauro",
-    "name": "Tauro Bravo",
+    "name": "Tauro Valanga",
     "tier": "elite",
     "kerbKg": 1800,
     "maxTyreMm": 400,
@@ -90,9 +90,9 @@
     "priceNew": 738500
   },
   {
-    "id": "vento-z",
+    "id": "vento-refolo",
     "manufacturerId": "vento",
-    "name": "Vento Z",
+    "name": "Vento Refolo",
     "tier": "elite",
     "kerbKg": 1230,
     "maxTyreMm": 286,
@@ -105,9 +105,9 @@
     "priceNew": 689500
   },
   {
-    "id": "vento-h",
+    "id": "vento-raffica",
     "manufacturerId": "vento",
-    "name": "Vento H",
+    "name": "Vento Raffica",
     "tier": "hyper",
     "kerbKg": 1350,
     "maxTyreMm": 310,
@@ -120,9 +120,9 @@
     "priceNew": 1755200
   },
   {
-    "id": "vento-utopia",
+    "id": "vento-vortice",
     "manufacturerId": "vento",
-    "name": "Vento Utopia",
+    "name": "Vento Vortice",
     "tier": "hyper",
     "kerbKg": 1280,
     "maxTyreMm": 296,
@@ -135,9 +135,9 @@
     "priceNew": 2055400
   },
   {
-    "id": "halberd-f1",
+    "id": "halberd-pike",
     "manufacturerId": "halberd",
-    "name": "Halberd F1",
+    "name": "Halberd Pike",
     "tier": "hyper",
     "kerbKg": 1140,
     "maxTyreMm": 268,
@@ -150,9 +150,9 @@
     "priceNew": 1524500
   },
   {
-    "id": "halberd-570",
+    "id": "halberd-glaive",
     "manufacturerId": "halberd",
-    "name": "Halberd 570",
+    "name": "Halberd Glaive",
     "tier": "premium",
     "kerbKg": 1440,
     "maxTyreMm": 328,
@@ -165,9 +165,9 @@
     "priceNew": 314300
   },
   {
-    "id": "halberd-765",
+    "id": "halberd-partisan",
     "manufacturerId": "halberd",
-    "name": "Halberd 765",
+    "name": "Halberd Partisan",
     "tier": "elite",
     "kerbKg": 1330,
     "maxTyreMm": 306,
@@ -180,9 +180,9 @@
     "priceNew": 802200
   },
   {
-    "id": "ashford-vantage",
+    "id": "ashford-peverel",
     "manufacturerId": "ashford",
-    "name": "Ashford Vantage",
+    "name": "Ashford Peverel",
     "tier": "premium",
     "kerbKg": 1530,
     "maxTyreMm": 346,
@@ -195,9 +195,9 @@
     "priceNew": 284000
   },
   {
-    "id": "ashford-db",
+    "id": "ashford-harcourt",
     "manufacturerId": "ashford",
-    "name": "Ashford DB",
+    "name": "Ashford Harcourt",
     "tier": "premium",
     "kerbKg": 1770,
     "maxTyreMm": 394,
@@ -255,9 +255,9 @@
     "priceNew": 652300
   },
   {
-    "id": "kessler-boxer",
+    "id": "kessler-falz",
     "manufacturerId": "kessler",
-    "name": "Kessler Boxer",
+    "name": "Kessler Falz",
     "tier": "mid",
     "kerbKg": 1340,
     "maxTyreMm": 308,
@@ -270,9 +270,9 @@
     "priceNew": 122800
   },
   {
-    "id": "stern-gt-black",
+    "id": "stern-donner",
     "manufacturerId": "stern",
-    "name": "Stern GT Black",
+    "name": "Stern Donner",
     "tier": "elite",
     "kerbKg": 1540,
     "maxTyreMm": 348,
@@ -285,9 +285,9 @@
     "priceNew": 767900
   },
   {
-    "id": "stern-slr",
+    "id": "stern-orkan",
     "manufacturerId": "stern",
-    "name": "Stern SLR",
+    "name": "Stern Orkan",
     "tier": "elite",
     "kerbKg": 1768,
     "maxTyreMm": 394,
@@ -300,9 +300,9 @@
     "priceNew": 666000
   },
   {
-    "id": "stern-63",
+    "id": "stern-hagel",
     "manufacturerId": "stern",
-    "name": "Stern 63",
+    "name": "Stern Hagel",
     "tier": "premium",
     "kerbKg": 1700,
     "maxTyreMm": 380,
@@ -315,9 +315,9 @@
     "priceNew": 284000
   },
   {
-    "id": "rhein-r8",
+    "id": "rhein-strom",
     "manufacturerId": "rhein",
-    "name": "Rhein R8",
+    "name": "Rhein Strom",
     "tier": "premium",
     "kerbKg": 1620,
     "maxTyreMm": 364,
@@ -330,9 +330,9 @@
     "priceNew": 291600
   },
   {
-    "id": "rhein-sport-quattro",
+    "id": "rhein-vierkant",
     "manufacturerId": "rhein",
-    "name": "Rhein Sport Quattro",
+    "name": "Rhein Vierkant",
     "tier": "elite",
     "kerbKg": 1200,
     "maxTyreMm": 280,
@@ -345,9 +345,9 @@
     "priceNew": 352400
   },
   {
-    "id": "rhein-tt-rs",
+    "id": "rhein-kiesel",
     "manufacturerId": "rhein",
-    "name": "Rhein TT RS",
+    "name": "Rhein Kiesel",
     "tier": "mid",
     "kerbKg": 1450,
     "maxTyreMm": 330,
@@ -360,9 +360,9 @@
     "priceNew": 127000
   },
   {
-    "id": "montclair-eb",
+    "id": "montclair-aube",
     "manufacturerId": "montclair",
-    "name": "Montclair EB",
+    "name": "Montclair Aube",
     "tier": "elite",
     "kerbKg": 1620,
     "maxTyreMm": 364,
@@ -375,9 +375,9 @@
     "priceNew": 652300
   },
   {
-    "id": "montclair-veyron",
+    "id": "montclair-tonnerre",
     "manufacturerId": "montclair",
-    "name": "Montclair Veyron",
+    "name": "Montclair Tonnerre",
     "tier": "hyper",
     "kerbKg": 1950,
     "maxTyreMm": 430,
@@ -390,9 +390,9 @@
     "priceNew": 2362200
   },
   {
-    "id": "montclair-chiron",
+    "id": "montclair-apogee",
     "manufacturerId": "montclair",
-    "name": "Montclair Chiron",
+    "name": "Montclair Apogee",
     "tier": "hyper",
     "kerbKg": 1995,
     "maxTyreMm": 439,
@@ -405,9 +405,9 @@
     "priceNew": 3480000
   },
   {
-    "id": "vesper-ccr",
+    "id": "vesper-skymning",
     "manufacturerId": "vesper",
-    "name": "Vesper CCR",
+    "name": "Vesper Skymning",
     "tier": "elite",
     "kerbKg": 1180,
     "maxTyreMm": 276,
@@ -420,9 +420,9 @@
     "priceNew": 842400
   },
   {
-    "id": "vesper-agera",
+    "id": "vesper-blixt",
     "manufacturerId": "vesper",
-    "name": "Vesper Agera",
+    "name": "Vesper Blixt",
     "tier": "hyper",
     "kerbKg": 1330,
     "maxTyreMm": 306,
@@ -435,9 +435,9 @@
     "priceNew": 2673600
   },
   {
-    "id": "vesper-jesko",
+    "id": "vesper-isvind",
     "manufacturerId": "vesper",
-    "name": "Vesper Jesko",
+    "name": "Vesper Isvind",
     "tier": "hyper",
     "kerbKg": 1420,
     "maxTyreMm": 324,
@@ -450,9 +450,9 @@
     "priceNew": 2987200
   },
   {
-    "id": "dunmore-gt",
+    "id": "dunmore-thunderhead",
     "manufacturerId": "dunmore",
-    "name": "Dunmore GT",
+    "name": "Dunmore Thunderhead",
     "tier": "elite",
     "kerbKg": 1520,
     "maxTyreMm": 344,
@@ -465,9 +465,9 @@
     "priceNew": 591500
   },
   {
-    "id": "dunmore-gt-x",
+    "id": "dunmore-thunderclap",
     "manufacturerId": "dunmore",
-    "name": "Dunmore GT-X",
+    "name": "Dunmore Thunderclap",
     "tier": "elite",
     "kerbKg": 1385,
     "maxTyreMm": 317,
@@ -480,9 +480,9 @@
     "priceNew": 695400
   },
   {
-    "id": "dunmore-stallion-v8",
+    "id": "dunmore-aurochs-v8",
     "manufacturerId": "dunmore",
-    "name": "Dunmore Stallion V8",
+    "name": "Dunmore Aurochs V8",
     "tier": "premium",
     "kerbKg": 1650,
     "maxTyreMm": 370,
@@ -510,9 +510,9 @@
     "priceNew": 348600
   },
   {
-    "id": "marlowe-z",
+    "id": "marlowe-riptide",
     "manufacturerId": "marlowe",
-    "name": "Marlowe Z",
+    "name": "Marlowe Riptide",
     "tier": "premium",
     "kerbKg": 1600,
     "maxTyreMm": 360,
@@ -525,9 +525,9 @@
     "priceNew": 354600
   },
   {
-    "id": "marlowe-sprint",
+    "id": "marlowe-lowtide",
     "manufacturerId": "marlowe",
-    "name": "Marlowe Sprint",
+    "name": "Marlowe Lowtide",
     "tier": "mid",
     "kerbKg": 1700,
     "maxTyreMm": 380,
@@ -540,9 +540,9 @@
     "priceNew": 142400
   },
   {
-    "id": "homura-corsa-1-8",
+    "id": "homura-hibana-1-8",
     "manufacturerId": "homura",
-    "name": "Homura Corsa 1.8",
+    "name": "Homura Hibana 1.8",
     "tier": "starter",
     "kerbKg": 1020,
     "maxTyreMm": 244,
@@ -555,9 +555,9 @@
     "priceNew": 50100
   },
   {
-    "id": "homura-spirit-r-7",
+    "id": "homura-shinku-r-7",
     "manufacturerId": "homura",
-    "name": "Homura Spirit R-7",
+    "name": "Homura Shinku R-7",
     "tier": "unique",
     "kerbKg": 1150,
     "maxTyreMm": 270,
@@ -570,9 +570,9 @@
     "priceNew": 0
   },
   {
-    "id": "homura-eclipse-r-8",
+    "id": "homura-kagaribi",
     "manufacturerId": "homura",
-    "name": "Homura Eclipse R-8",
+    "name": "Homura Kagaribi",
     "tier": "mid",
     "kerbKg": 1310,
     "maxTyreMm": 302,
@@ -585,9 +585,9 @@
     "priceNew": 79400
   },
   {
-    "id": "tsurugi-s2",
+    "id": "tsurugi-hagane",
     "manufacturerId": "tsurugi",
-    "name": "Tsurugi S2",
+    "name": "Tsurugi Hagane",
     "tier": "mid",
     "kerbKg": 1180,
     "maxTyreMm": 276,
@@ -600,9 +600,9 @@
     "priceNew": 76600
   },
   {
-    "id": "tsurugi-22",
+    "id": "tsurugi-kissaki",
     "manufacturerId": "tsurugi",
-    "name": "Tsurugi 22",
+    "name": "Tsurugi Kissaki",
     "tier": "premium",
     "kerbKg": 1270,
     "maxTyreMm": 294,
@@ -615,9 +615,9 @@
     "priceNew": 168100
   },
   {
-    "id": "tsurugi-rex",
+    "id": "tsurugi-kodachi",
     "manufacturerId": "tsurugi",
-    "name": "Tsurugi Rex",
+    "name": "Tsurugi Kodachi",
     "tier": "mid",
     "kerbKg": 1250,
     "maxTyreMm": 290,
@@ -630,9 +630,9 @@
     "priceNew": 71000
   },
   {
-    "id": "raijin-200s",
+    "id": "raijin-narukami",
     "manufacturerId": "raijin",
-    "name": "Raijin 200S",
+    "name": "Raijin Narukami",
     "tier": "mid",
     "kerbKg": 1240,
     "maxTyreMm": 288,
@@ -645,9 +645,9 @@
     "priceNew": 85000
   },
   {
-    "id": "raijin-gt-line",
+    "id": "raijin-hekireki",
     "manufacturerId": "raijin",
-    "name": "Raijin GT-Line",
+    "name": "Raijin Hekireki",
     "tier": "premium",
     "kerbKg": 1560,
     "maxTyreMm": 352,
@@ -660,9 +660,9 @@
     "priceNew": 193300
   },
   {
-    "id": "raijin-r",
+    "id": "raijin-raiun",
     "manufacturerId": "raijin",
-    "name": "Raijin R",
+    "name": "Raijin Raiun",
     "tier": "premium",
     "kerbKg": 1740,
     "maxTyreMm": 388,
@@ -675,9 +675,9 @@
     "priceNew": 314300
   },
   {
-    "id": "mitaka-sprinter",
+    "id": "mitaka-tsubute",
     "manufacturerId": "mitaka",
-    "name": "Mitaka Sprinter",
+    "name": "Mitaka Tsubute",
     "tier": "starter",
     "kerbKg": 940,
     "maxTyreMm": 228,
@@ -690,9 +690,9 @@
     "priceNew": 41100
   },
   {
-    "id": "mitaka-arrow",
+    "id": "mitaka-tobiuo",
     "manufacturerId": "mitaka",
-    "name": "Mitaka Arrow",
+    "name": "Mitaka Tobiuo",
     "tier": "mid",
     "kerbKg": 1500,
     "maxTyreMm": 340,
@@ -720,9 +720,9 @@
     "priceNew": 601300
   },
   {
-    "id": "hanabi-type-r-ek",
+    "id": "hanabi-senrin",
     "manufacturerId": "hanabi",
-    "name": "Hanabi Type-R EK",
+    "name": "Hanabi Senrin",
     "tier": "starter",
     "kerbKg": 1050,
     "maxTyreMm": 250,
@@ -735,9 +735,9 @@
     "priceNew": 53400
   },
   {
-    "id": "hanabi-roadster-s",
+    "id": "hanabi-botan",
     "manufacturerId": "hanabi",
-    "name": "Hanabi Roadster S",
+    "name": "Hanabi Botan",
     "tier": "mid",
     "kerbKg": 1260,
     "maxTyreMm": 292,
@@ -750,9 +750,9 @@
     "priceNew": 82200
   },
   {
-    "id": "hanabi-mid-tech",
+    "id": "hanabi-yanagi",
     "manufacturerId": "hanabi",
-    "name": "Hanabi Mid-Tech",
+    "name": "Hanabi Yanagi",
     "tier": "premium",
     "kerbKg": 1350,
     "maxTyreMm": 310,
@@ -765,9 +765,9 @@
     "priceNew": 168100
   },
   {
-    "id": "kestrel-swift-1-6",
+    "id": "kestrel-fledgling-1-6",
     "manufacturerId": "kestrel",
-    "name": "Kestrel Swift 1.6",
+    "name": "Kestrel Fledgling 1.6",
     "tier": "starter",
     "kerbKg": 940,
     "maxTyreMm": 228,
@@ -795,9 +795,9 @@
     "priceNew": 82200
   },
   {
-    "id": "kestrel-harrier",
+    "id": "kestrel-windhover",
     "manufacturerId": "kestrel",
-    "name": "Kestrel Harrier",
+    "name": "Kestrel Windhover",
     "tier": "mid",
     "kerbKg": 1400,
     "maxTyreMm": 320,
@@ -810,9 +810,9 @@
     "priceNew": 93400
   },
   {
-    "id": "corvina-4c",
+    "id": "corvina-lisca",
     "manufacturerId": "corvina",
-    "name": "Corvina 4C",
+    "name": "Corvina Lisca",
     "tier": "mid",
     "kerbKg": 895,
     "maxTyreMm": 219,
@@ -825,9 +825,9 @@
     "priceNew": 82200
   },
   {
-    "id": "corvina-8c",
+    "id": "corvina-ricciola",
     "manufacturerId": "corvina",
-    "name": "Corvina 8C",
+    "name": "Corvina Ricciola",
     "tier": "premium",
     "kerbKg": 1585,
     "maxTyreMm": 357,
@@ -840,9 +840,9 @@
     "priceNew": 253800
   },
   {
-    "id": "corvina-giulia-qv",
+    "id": "corvina-spigola",
     "manufacturerId": "corvina",
-    "name": "Corvina Giulia QV",
+    "name": "Corvina Spigola",
     "tier": "mid",
     "kerbKg": 1700,
     "maxTyreMm": 380,
@@ -855,9 +855,9 @@
     "priceNew": 157800
   },
   {
-    "id": "brandt-m1",
+    "id": "brandt-funke",
     "manufacturerId": "brandt",
-    "name": "Brandt M1",
+    "name": "Brandt Funke",
     "tier": "premium",
     "kerbKg": 1300,
     "maxTyreMm": 300,
@@ -870,9 +870,9 @@
     "priceNew": 166600
   },
   {
-    "id": "brandt-m3-gts",
+    "id": "brandt-glut",
     "manufacturerId": "brandt",
-    "name": "Brandt M3 GTS",
+    "name": "Brandt Glut",
     "tier": "premium",
     "kerbKg": 1530,
     "maxTyreMm": 346,
@@ -885,9 +885,9 @@
     "priceNew": 253800
   },
   {
-    "id": "brandt-330",
+    "id": "brandt-amboss",
     "manufacturerId": "brandt",
-    "name": "Brandt 330",
+    "name": "Brandt Amboss",
     "tier": "mid",
     "kerbKg": 1540,
     "maxTyreMm": 348,
@@ -900,9 +900,9 @@
     "priceNew": 110200
   },
   {
-    "id": "cavallo-fondatore",
+    "id": "cavallo-capostipite",
     "manufacturerId": "cavallo",
-    "name": "Cavallo Fondatore",
+    "name": "Cavallo Capostipite",
     "tier": "hyper",
     "kerbKg": 1365,
     "maxTyreMm": 313,
@@ -915,9 +915,9 @@
     "priceNew": 1598400
   },
   {
-    "id": "pennine-mk-i",
+    "id": "pennine-tyke",
     "manufacturerId": "pennine",
-    "name": "Pennine Mk I",
+    "name": "Pennine Tyke",
     "tier": "starter",
     "kerbKg": 680,
     "maxTyreMm": 176,
@@ -930,9 +930,9 @@
     "priceNew": 29000
   },
   {
-    "id": "pennine-cooper-s",
+    "id": "pennine-nipper",
     "manufacturerId": "pennine",
-    "name": "Pennine Cooper S",
+    "name": "Pennine Nipper",
     "tier": "starter",
     "kerbKg": 1150,
     "maxTyreMm": 270,
@@ -945,9 +945,9 @@
     "priceNew": 48500
   },
   {
-    "id": "pennine-gp",
+    "id": "pennine-scallywag",
     "manufacturerId": "pennine",
-    "name": "Pennine GP",
+    "name": "Pennine Scallywag",
     "tier": "mid",
     "kerbKg": 1200,
     "maxTyreMm": 280,
@@ -960,9 +960,9 @@
     "priceNew": 76000
   },
   {
-    "id": "aurelian-uno-t",
+    "id": "aurelian-pulce",
     "manufacturerId": "aurelian",
-    "name": "Aurelian Uno T",
+    "name": "Aurelian Pulce",
     "tier": "starter",
     "kerbKg": 850,
     "maxTyreMm": 210,
@@ -975,9 +975,9 @@
     "priceNew": 35500
   },
   {
-    "id": "aurelian-lupa-1-4t",
+    "id": "aurelian-calabrone-1-4t",
     "manufacturerId": "aurelian",
-    "name": "Aurelian Lupa 1.4T",
+    "name": "Aurelian Calabrone 1.4T",
     "tier": "starter",
     "kerbKg": 1050,
     "maxTyreMm": 250,
@@ -990,9 +990,9 @@
     "priceNew": 54600
   },
   {
-    "id": "aurelian-spider-124",
+    "id": "aurelian-cicala",
     "manufacturerId": "aurelian",
-    "name": "Aurelian Spider 124",
+    "name": "Aurelian Cicala",
     "tier": "mid",
     "kerbKg": 1060,
     "maxTyreMm": 252,
@@ -1005,9 +1005,9 @@
     "priceNew": 62600
   },
   {
-    "id": "ardent-5-turbo",
+    "id": "ardent-braise-turbo",
     "manufacturerId": "ardent",
-    "name": "Ardent 5 Turbo",
+    "name": "Ardent Braise Turbo",
     "tier": "mid",
     "kerbKg": 980,
     "maxTyreMm": 236,
@@ -1020,9 +1020,9 @@
     "priceNew": 59800
   },
   {
-    "id": "ardent-petite-rs",
+    "id": "ardent-luciole",
     "manufacturerId": "ardent",
-    "name": "Ardent Petite RS",
+    "name": "Ardent Luciole",
     "tier": "mid",
     "kerbKg": 1200,
     "maxTyreMm": 280,
@@ -1035,9 +1035,9 @@
     "priceNew": 71000
   },
   {
-    "id": "ardent-trophy",
+    "id": "ardent-etincelle",
     "manufacturerId": "ardent",
-    "name": "Ardent Trophy",
+    "name": "Ardent Etincelle",
     "tier": "mid",
     "kerbKg": 1400,
     "maxTyreMm": 320,
@@ -1050,9 +1050,9 @@
     "priceNew": 92000
   },
   {
-    "id": "mizuho-evo-ix",
+    "id": "mizuho-toge",
     "manufacturerId": "mizuho",
-    "name": "Mizuho Evo IX",
+    "name": "Mizuho Toge",
     "tier": "mid",
     "kerbKg": 1400,
     "maxTyreMm": 320,
@@ -1065,9 +1065,9 @@
     "priceNew": 93400
   },
   {
-    "id": "mizuho-orion",
+    "id": "mizuho-inaho",
     "manufacturerId": "mizuho",
-    "name": "Mizuho Orion",
+    "name": "Mizuho Inaho",
     "tier": "mid",
     "kerbKg": 1300,
     "maxTyreMm": 300,
@@ -1080,9 +1080,9 @@
     "priceNew": 71000
   },
   {
-    "id": "mizuho-gto",
+    "id": "mizuho-daichi",
     "manufacturerId": "mizuho",
-    "name": "Mizuho GTO",
+    "name": "Mizuho Daichi",
     "tier": "mid",
     "kerbKg": 1700,
     "maxTyreMm": 380,
@@ -1095,9 +1095,9 @@
     "priceNew": 93400
   },
   {
-    "id": "suzuri-cappu",
+    "id": "suzuri-mame",
     "manufacturerId": "suzuri",
-    "name": "Suzuri Cappu",
+    "name": "Suzuri Mame",
     "tier": "starter",
     "kerbKg": 700,
     "maxTyreMm": 180,
@@ -1110,9 +1110,9 @@
     "priceNew": 26300
   },
   {
-    "id": "suzuri-swift-sport",
+    "id": "suzuri-kobachi",
     "manufacturerId": "suzuri",
-    "name": "Suzuri Swift Sport",
+    "name": "Suzuri Kobachi",
     "tier": "starter",
     "kerbKg": 1000,
     "maxTyreMm": 240,
@@ -1125,9 +1125,9 @@
     "priceNew": 42500
   },
   {
-    "id": "suzuri-works",
+    "id": "suzuri-tsubu",
     "manufacturerId": "suzuri",
-    "name": "Suzuri Works",
+    "name": "Suzuri Tsubu",
     "tier": "starter",
     "kerbKg": 680,
     "maxTyreMm": 176,
@@ -1140,9 +1140,9 @@
     "priceNew": 26300
   },
   {
-    "id": "redback-torana",
+    "id": "redback-jarrah",
     "manufacturerId": "redback",
-    "name": "Redback Torana",
+    "name": "Redback Jarrah",
     "tier": "mid",
     "kerbKg": 1100,
     "maxTyreMm": 260,
@@ -1155,9 +1155,9 @@
     "priceNew": 71000
   },
   {
-    "id": "redback-sedan-ss",
+    "id": "redback-ironbark-sedan",
     "manufacturerId": "redback",
-    "name": "Redback Sedan SS",
+    "name": "Redback Ironbark Sedan",
     "tier": "mid",
     "kerbKg": 1700,
     "maxTyreMm": 380,
@@ -1170,9 +1170,9 @@
     "priceNew": 117800
   },
   {
-    "id": "redback-ute-ss",
+    "id": "redback-ironbark-ute",
     "manufacturerId": "redback",
-    "name": "Redback Ute SS",
+    "name": "Redback Ironbark Ute",
     "tier": "mid",
     "kerbKg": 1780,
     "maxTyreMm": 396,
@@ -1185,9 +1185,9 @@
     "priceNew": 117800
   },
   {
-    "id": "redback-gts-r",
+    "id": "redback-funnelweb",
     "manufacturerId": "redback",
-    "name": "Redback GTS-R",
+    "name": "Redback Funnelweb",
     "tier": "premium",
     "kerbKg": 1900,
     "maxTyreMm": 420,
@@ -1200,9 +1200,9 @@
     "priceNew": 347500
   },
   {
-    "id": "wattle-gt-ho",
+    "id": "wattle-waratah",
     "manufacturerId": "wattle",
-    "name": "Wattle GT-HO",
+    "name": "Wattle Waratah",
     "tier": "elite",
     "kerbKg": 1430,
     "maxTyreMm": 326,
@@ -1215,9 +1215,9 @@
     "priceNew": 346500
   },
   {
-    "id": "wattle-xr6-turbo",
+    "id": "wattle-grevillea-turbo",
     "manufacturerId": "wattle",
-    "name": "Wattle XR6 Turbo",
+    "name": "Wattle Grevillea Turbo",
     "tier": "mid",
     "kerbKg": 1700,
     "maxTyreMm": 380,
@@ -1230,9 +1230,9 @@
     "priceNew": 106000
   },
   {
-    "id": "wattle-xr8-ute",
+    "id": "wattle-mulga-ute",
     "manufacturerId": "wattle",
-    "name": "Wattle XR8 Ute",
+    "name": "Wattle Mulga Ute",
     "tier": "mid",
     "kerbKg": 1800,
     "maxTyreMm": 400,
@@ -1245,9 +1245,9 @@
     "priceNew": 125600
   },
   {
-    "id": "wattle-gt-f",
+    "id": "wattle-boronia",
     "manufacturerId": "wattle",
-    "name": "Wattle GT-F",
+    "name": "Wattle Boronia",
     "tier": "premium",
     "kerbKg": 1800,
     "maxTyreMm": 400,
@@ -1260,9 +1260,9 @@
     "priceNew": 256300
   },
   {
-    "id": "bunyip-charger-e49",
+    "id": "bunyip-currawong",
     "manufacturerId": "bunyip",
-    "name": "Bunyip Charger E49",
+    "name": "Bunyip Currawong",
     "tier": "premium",
     "kerbKg": 1300,
     "maxTyreMm": 300,
@@ -1275,9 +1275,9 @@
     "priceNew": 178200
   },
   {
-    "id": "bunyip-charger-e55",
+    "id": "bunyip-yowie",
     "manufacturerId": "bunyip",
-    "name": "Bunyip Charger E55",
+    "name": "Bunyip Yowie",
     "tier": "mid",
     "kerbKg": 1350,
     "maxTyreMm": 310,
@@ -1290,9 +1290,9 @@
     "priceNew": 85000
   },
   {
-    "id": "bunyip-pacer",
+    "id": "bunyip-bellbird",
     "manufacturerId": "bunyip",
-    "name": "Bunyip Pacer",
+    "name": "Bunyip Bellbird",
     "tier": "mid",
     "kerbKg": 1350,
     "maxTyreMm": 310,
@@ -1305,9 +1305,9 @@
     "priceNew": 83600
   },
   {
-    "id": "banksia-clubman",
+    "id": "banksia-skink",
     "manufacturerId": "banksia",
-    "name": "Banksia Clubman",
+    "name": "Banksia Skink",
     "tier": "starter",
     "kerbKg": 640,
     "maxTyreMm": 168,
@@ -1320,9 +1320,9 @@
     "priceNew": 45600
   },
   {
-    "id": "banksia-nagari",
+    "id": "banksia-quoll",
     "manufacturerId": "banksia",
-    "name": "Banksia Nagari",
+    "name": "Banksia Quoll",
     "tier": "mid",
     "kerbKg": 900,
     "maxTyreMm": 220,
@@ -1335,9 +1335,9 @@
     "priceNew": 59800
   },
   {
-    "id": "banksia-ms8",
+    "id": "banksia-gecko",
     "manufacturerId": "banksia",
-    "name": "Banksia MS8",
+    "name": "Banksia Gecko",
     "tier": "premium",
     "kerbKg": 780,
     "maxTyreMm": 196,
@@ -1350,9 +1350,9 @@
     "priceNew": 243700
   },
   {
-    "id": "haeju-veloce",
+    "id": "haeju-baram",
     "manufacturerId": "haeju",
-    "name": "Haeju Veloce",
+    "name": "Haeju Baram",
     "tier": "mid",
     "kerbKg": 1400,
     "maxTyreMm": 320,
@@ -1365,9 +1365,9 @@
     "priceNew": 92000
   },
   {
-    "id": "haeju-i-sprint",
+    "id": "haeju-pado",
     "manufacturerId": "haeju",
-    "name": "Haeju i-Sprint",
+    "name": "Haeju Pado",
     "tier": "mid",
     "kerbKg": 1450,
     "maxTyreMm": 330,
@@ -1380,9 +1380,9 @@
     "priceNew": 93400
   },
   {
-    "id": "haeju-coupe-3-8",
+    "id": "haeju-beongae-3-8",
     "manufacturerId": "haeju",
-    "name": "Haeju Coupe 3.8",
+    "name": "Haeju Beongae 3.8",
     "tier": "mid",
     "kerbKg": 1500,
     "maxTyreMm": 340,
@@ -1395,9 +1395,9 @@
     "priceNew": 99000
   },
   {
-    "id": "skald-sonett",
+    "id": "skald-kvad",
     "manufacturerId": "skald",
-    "name": "Skald Sonett",
+    "name": "Skald Kvad",
     "tier": "starter",
     "kerbKg": 840,
     "maxTyreMm": 208,
@@ -1410,9 +1410,9 @@
     "priceNew": 26600
   },
   {
-    "id": "skald-900-turbo",
+    "id": "skald-drapa-turbo",
     "manufacturerId": "skald",
-    "name": "Skald 900 Turbo",
+    "name": "Skald Drapa Turbo",
     "tier": "mid",
     "kerbKg": 1200,
     "maxTyreMm": 280,
@@ -1425,9 +1425,9 @@
     "priceNew": 64000
   },
   {
-    "id": "skald-viggen",
+    "id": "skald-kenning",
     "manufacturerId": "skald",
-    "name": "Skald Viggen",
+    "name": "Skald Kenning",
     "tier": "mid",
     "kerbKg": 1400,
     "maxTyreMm": 320,
