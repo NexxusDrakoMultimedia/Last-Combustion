@@ -7,7 +7,8 @@
 // dashboard, so there is no `routes` entry here.
 //
 // The Worker's build settings in the Cloudflare dashboard are:
-//   - build command:  pnpm run build   (Cloudflare finds pnpm and installs the dependencies itself)
+//   - build command:  pnpm run build   (Cloudflare installs the dependencies itself, running the
+//     pnpm version in `packageManager` through the Corepack that comes with the Node in .nvmrc)
 //   - deploy command: npx wrangler deploy for `main` (production), npx wrangler preview for other branches
 // `wrangler preview` needs the (empty) `previews` block below. The telemetry keys
 // (VITE_GTAG_ID, VITE_GA_GAME_KEY, VITE_GA_SECRET_KEY) go on the Worker only when the release site moves
