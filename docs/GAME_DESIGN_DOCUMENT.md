@@ -481,19 +481,24 @@ Not built yet, planned for M8 (slice 6 of [the M8 plan](M8_PLAN.md)). **Where th
   | 2030 | 2,500,000 |
   | 2031 | 3,100,000 |
 
-- **Nations' starting fans.** A nation's base in 2026 is the square root of its population, times how well the series is known there: Australia 8, the rest of the Asia-Pacific 1, Europe and North America 0.4, everywhere else 0.1. No named flag has fewer than 5. This gives small nations far more than a straight share of their population. Every nation needs a population in `data/flags.json` for it. National bases grow along the series curve (about 3.1 times by 2031). Examples for 2026:
+- **Nations' fans.** A nation's base is the square root of its population, times how well the series is known there, times how far the series has grown since 2026. No named flag has fewer than 5. The square root gives small nations far more than a straight share of their population. Every nation needs a population in `data/flags.json` for it. How well the series is known changes as it ages, moving smoothly between these years: Australia starts far ahead and ends with a slight lead per head, then the rest of the Asia-Pacific, then Europe and North America, then everyone else.
 
-  | Nation | Base | Nation | Base |
-  | --- | --- | --- | --- |
-  | Australia | 40,800 | United Kingdom | 3,300 |
-  | India | 37,800 | Singapore | 2,500 |
-  | China | 37,600 | New Zealand | 2,300 |
-  | Indonesia | 16,600 | Brazil | 1,500 |
-  | Japan | 11,100 | Fiji | 960 |
-  | United States | 7,300 | Ireland | 920 |
-  | South Korea | 7,200 | Samoa | 470 |
-  | Malaysia | 5,800 | Iceland | 250 |
-  | Germany | 3,700 | Tuvalu | 100 |
+  | Region | 2026 | 2031 | 2036 | 2046 onwards |
+  | --- | --- | --- | --- | --- |
+  | Australia | 8 | 5 | 3.5 | 2 |
+  | Rest of the Asia-Pacific | 1 | 1.1 | 1.2 | 1.25 |
+  | Europe and North America | 0.4 | 0.6 | 0.8 | 1 |
+  | Africa, South America and the rest of the world | 0.1 | 0.2 | 0.4 | 0.8 |
+
+  Examples, with about 5 million series fans in 2036 and 11 million in 2046. A big country passes Australia in total fans in time, though not for its size.
+
+  | Nation | 2026 | 2031 | 2036 | 2046 |
+  | --- | --- | --- | --- | --- |
+  | Australia | 40,800 | 79,000 | 89,000 | 110,000 |
+  | Japan | 11,100 | 38,000 | 67,000 | 150,000 |
+  | United States | 7,300 | 34,000 | 73,000 | 198,000 |
+  | Brazil | 1,500 | 9,100 | 29,000 | 127,000 |
+  | Nigeria | 1,500 | 9,200 | 30,000 | 128,000 |
 
 - **Drivers and garages.** In 2026 a new driver starts with 50 to 2,000 fans (typically 250), a garage with 250 plus 40% of its drivers' fans, and a car with 30% of its driver's. The history then raises them. A new garage founded by the player in 2031 starts with 50.
 - **Results only.** The history simulates entries, results and who moved where, not daily life or money, so creating a career stays quick.
