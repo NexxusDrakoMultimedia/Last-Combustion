@@ -36,6 +36,6 @@ describe('Junior power cap', () => {
       expect(isJuniorLegal(model.ps), model.name).toBe(true);
     }
     expect(carModels.some((m) => !isJuniorLegal(m.ps))).toBe(true);
-    expect(isJuniorLegal(carModels.find((m) => m.id === 'montclair-chiron')!.ps)).toBe(false);
+    expect(isJuniorLegal(carModels.find((m) => m.id === 'montclair-apogee')!.ps)).toBe(false);
   });
 });

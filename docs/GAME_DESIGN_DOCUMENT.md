@@ -438,7 +438,7 @@ Every upgrade changes some mix of power, weight, handling, cost and road legalit
 ## Founders, Special Vehicles, and Ghost Record
 
 - **Pyra Drake:** Founder and chairwoman of Last Combustion. **She, her car and her garage are not in the game yet.** A new career starts with none of them (the starting field has an ordinary 96th garage where Drake Motorsports used to sit, and the 313 entries are unchanged), and they come back only when the Founder's career is on, and as *Legends* in the Hall of Fame once that is built. Saves made before this change keep the garage they have. Born in **1996**, she celebrates her **35th birthday** in Season 1 (2031) and her **40th birthday** in Season 6 (2036). The opening ceremony and Round 1 practice always take place on her birthday, **March 31st**. She is a self-insert character and one of the best drivers in history, but does not actively race in LC main events. Her role is setting the first-ever course records, and her number **#313** is permanently retired. Her hometown is Healesville, Victoria, and she lives in Brisbane, Queensland.
-- **Drake Motorsports:** Pyra Drake's personal team, based in **Brisbane**, Queensland, where she is founder and owner, with her unique vehicle being the fictional **Homura Spirit R-7**, a rotary-powered lightweight sports car.
+- **Drake Motorsports:** Pyra Drake's personal team, based in **Brisbane**, Queensland, where she is founder and owner, with her unique vehicle being the fictional **Homura Shinku R-7**, a rotary-powered lightweight sports car.
 - **Series management (Declan Marsh and Ingrid Halloran):** two administrators who are not related to Pyra or to each other run the day-to-day operations of Last Combustion from the Healesville headquarters, where they both live. Pyra remains chairwoman.
   - **Declan Marsh**, technical administrator, runs the technical side: the regulations and the Equalizer, scrutineering, telemetry, the drone fleet and the attention-flag AI. In the game he issues technical bulletins, scrutineering rulings and rule-change announcements.
   - **Ingrid Halloran**, interpersonal administrator, runs the interpersonal side: relations with garages, drivers, sponsors, suppliers and the media. In the game she handles number clashes, penalty appeals, entry disputes, ceremonies and the headlines about the series.
@@ -446,7 +446,7 @@ Every upgrade changes some mix of power, weight, handling, cost and road legalit
   - **Ageing.** They age like everyone else, and a successor takes over when they retire or die: one of their children or an unrelated person in a similar role (see "Commentary team", "Ageing and succession").
   - **Fictional characters.** "Declan Marsh" and "Ingrid Halloran" are fictional people, unrelated to any real person, and their names are placeholders that Nexxus may change.
 - **Healesville HQ & Motoring Festival:** Healesville, Victoria is Pyra Drake's hometown and the global headquarters of Last Combustion. Every year on **November 11th**, Healesville hosts the Last Combustion Closing Ceremony and Awards Gala, kicking off the week-long **Drake Motorsports International Motoring Festival**.
-- **Ghost Record:** Before every prelim session, a giant version of the series drones hovers over the course to project a ghost car. Each driver picks their ghost from six cars at the start of their own run: one of the top 5 drivers from last year's main series, or Pyra Drake's #313 Homura Spirit R-7 from the course's demo runs. In Season 1 there is no last year, so the ghost is Pyra Drake's #313 demo run only.
+- **Ghost Record:** Before every prelim session, a giant version of the series drones hovers over the course to project a ghost car. Each driver picks their ghost from six cars at the start of their own run: one of the top 5 drivers from last year's main series, or Pyra Drake's #313 Homura Shinku R-7 from the course's demo runs. In Season 1 there is no last year, so the ghost is Pyra Drake's #313 demo run only.
   - **Easy.** The ghost runs at the driver's own pace, always staying 2 seconds ahead, giving hints and assistance.
   - **Hard.** The ghost faithfully recreates the original driver's qualifying run.
   - **Built so far (M7).** The prelims are simulated in one batch, so the ghost is a pick made before a round's prelims and settled after them, not a car on a live view. From the second season the Entries panel offers, for each of the garage's entries, no ghost, the Easy ghost, or a Hard ghost from last season's top five drivers by points who set a time on the same course (the six cars of the design are five drivers and Pyra Drake's #313 demo run, which is not in the game yet, so the first season has no ghost at all). With the Easy ghost picked, the screen also shows a lap to aim for (`expectedLapMs`: what that driver and car should manage on the course in still, mistake-free conditions, less the two seconds the ghost runs ahead), a guide only. The live ghost stays a picture, and the ghost never changes a lap. A Hard ghost's time is that driver's prelim time on the course last season; a run that is faster beats it, and an equal or slower one, or one that ended without a time, does not. The Easy ghost's time is the entry's own run less 2 seconds (`ghost` in `data/balance.json`), so it is always ahead and is neither beaten nor lost to; its hints and assistance wait for the live view of slice 3. The picks are for the next round whose prelims have not been run, and the list under them shows how the last round's ghosts went. A ghost changes nothing else: not pace, fans, reputation or rivalries.
@@ -1584,7 +1584,7 @@ Driver mode is not available for the unlock: the Driver manager's driver always 
 
 - **No hints.** The setup screen treats every field normally. Number 313 and an age of 35 are rejected as usual when the rest does not match, with the standard messages. The Founder's career starts only when the player confirms and every field for the chosen mode matches. Name and garage match ignoring case and surrounding spaces.
 - **Overrides.** The #313 reservation is lifted for this career only. In Owner-driver mode the 18–30 age rule is lifted too, since she is 35 in 2031. In Garage owner mode her age already fits the 18–50 range, and the rule needs no override. In this world #313 belongs to the player and the NPC founder is replaced, so there is never a second Pyra Drake.
-- **Starting package (proposed, tunable).** Her Homura Spirit R-7 is the garage's one car. She has about 60,000 fans (fame about 47, the biggest name in a small series), Drake Motorsports about 24,000 and the R-7 about 16,000. Her hometown is Healesville and her residence is Brisbane, set automatically (they are not part of the unlock). Drake Motorsports is based in Brisbane. They are unrelated to Pyra. Cash, staff and sponsors are the normal start for the mode, so the rise from nothing is still earned.
+- **Starting package (proposed, tunable).** Her Homura Shinku R-7 is the garage's one car. She has about 60,000 fans (fame about 47, the biggest name in a small series), Drake Motorsports about 24,000 and the R-7 about 16,000. Her hometown is Healesville and her residence is Brisbane, set automatically (they are not part of the unlock). Drake Motorsports is based in Brisbane. They are unrelated to Pyra. Cash, staff and sponsors are the normal start for the mode, so the rise from nothing is still earned.
   - **Owner-driver.** She is the driver, with elite preset stats (Pace 90, Consistency 85, Racecraft 85, Tyre management 85, Composure 85, Wet skill 80, all road affinities 80), and races as #313.
   - **Garage owner.** She is the owner and does not race, matching her role as chairwoman. The garage's first entry carries #313 and a driver chosen from the 5 offered.
 - **Timeline.** She is 35 in 2031, 40 in 2036 and ages and retires like any driver.
@@ -1744,7 +1744,7 @@ t_s = t_{ref,s} \times \bigl(1 - k_c\,(Fit_s - 0.5)\bigr) \times \bigl(1 - k_d\,
 
 **Weather.** Each day for a round is rolled from a course climate profile: `dry_clear`, `overcast`, `wet`. Only `dry_clear` allows prelim runs. Rounds are guaranteed to finish: the weather settles if the prelims are held up. After 14 blocked days it can be no worse than overcast (the rain stops), and after 28 blocked days it is always dry and clear, so the prelims run.
 
-**Licence plates (built).** Every car is identified by its Australian licence plate (the chassis number stays in the records as the car's build number). Plates follow the standard issue formats of the eight states and territories, current and historical, from the Wikipedia article "Vehicle registration plates of Australia": ACT `YRU·00A`, New South Wales `DT·00·HW`, Northern Territory `CG·77·AA`, Queensland `000·RV2`, South Australia `S000·DOI`, Tasmania `N·00·QD`, Victoria `2GJ·1AA` and Western Australia `1JEB·000`. The formats, each state's colours and slogan are in `data/plates.json`. **Any letter, any digit.** Wherever a format has a letter, any letter from A to Z can appear, and wherever it has a number, any digit from 0 to 9, so a plate is not locked into a series (the old series prefixes, the 1 to 9 and 2 to 9 digit rules and the I and O exclusion are gone). Only what a state's own rules fix stays fixed: the Y of the ACT, the C of the Northern Territory and the S of South Australia, and New South Wales plates may not start with C, because that letter is the Northern Territory's. The formats were checked pair by pair: no string fits the format of two states, with or without the separators, so a plate always says which state issued it (`tests/sim/plates.test.ts` keeps it that way). Tasmanian plates use the same dots between groups as the other states. **The plate says where the car is registered.** The plate badge is drawn in the state's colours with the state's short name (ACT, NSW, NT, QLD, SA, TAS, VIC or WA) on it, and the state's full name and slogan on hover, in the Cars, Market, Upgrades and starter choices. A car is registered in the state of the garage that owns it when it is made (a garage abroad, or the used market, draws a state by how many cars each state has), and keeps its plate when it is sold. **Unique within a state.** No two cars registered in the same state share a plate (the database enforces it on state and plate together), but the same personalised plate can be held in two different states. None spells a word on a short deny list. **How many there are.** Counting the free letters and digits (and taking out the deny list), the states can issue about 1.76 million (ACT), 43.8 million (New South Wales), 1.75 million (Northern Territory), 6.76 million (Queensland), 17.5 million (South Australia), 1.76 million (Tasmania), 45.6 million (Victoria) and 175.6 million (Western Australia) plates, about 294.5 million in all. The game makes about 6 cars a year with no player buying and perhaps 150 a year in heavy play, so the plates would last tens of millions of in-game years, and a state would only start to fail (the generator gives up after 1,000 tries) at about 99% full. Plates are drawn from the career seed and the car's id (`plate:<id>`), so a career always gives the same plates, and cars in older saves are registered when the save is opened. **Personalised plates.** Famous cars can have a personalised plate (`custom` in `data/plates.json`, keyed by car model), written as it is and registered in a state of its own, which need not be the owner's state. Pyra Drake's Homura Spirit R-7 wears the Victorian personalised plate `NEXXUS`.
+**Licence plates (built).** Every car is identified by its Australian licence plate (the chassis number stays in the records as the car's build number). Plates follow the standard issue formats of the eight states and territories, current and historical, from the Wikipedia article "Vehicle registration plates of Australia": ACT `YRU·00A`, New South Wales `DT·00·HW`, Northern Territory `CG·77·AA`, Queensland `000·RV2`, South Australia `S000·DOI`, Tasmania `N·00·QD`, Victoria `2GJ·1AA` and Western Australia `1JEB·000`. The formats, each state's colours and slogan are in `data/plates.json`. **Any letter, any digit.** Wherever a format has a letter, any letter from A to Z can appear, and wherever it has a number, any digit from 0 to 9, so a plate is not locked into a series (the old series prefixes, the 1 to 9 and 2 to 9 digit rules and the I and O exclusion are gone). Only what a state's own rules fix stays fixed: the Y of the ACT, the C of the Northern Territory and the S of South Australia, and New South Wales plates may not start with C, because that letter is the Northern Territory's. The formats were checked pair by pair: no string fits the format of two states, with or without the separators, so a plate always says which state issued it (`tests/sim/plates.test.ts` keeps it that way). Tasmanian plates use the same dots between groups as the other states. **The plate says where the car is registered.** The plate badge is drawn in the state's colours with the state's short name (ACT, NSW, NT, QLD, SA, TAS, VIC or WA) on it, and the state's full name and slogan on hover, in the Cars, Market, Upgrades and starter choices. A car is registered in the state of the garage that owns it when it is made (a garage abroad, or the used market, draws a state by how many cars each state has), and keeps its plate when it is sold. **Unique within a state.** No two cars registered in the same state share a plate (the database enforces it on state and plate together), but the same personalised plate can be held in two different states. None spells a word on a short deny list. **How many there are.** Counting the free letters and digits (and taking out the deny list), the states can issue about 1.76 million (ACT), 43.8 million (New South Wales), 1.75 million (Northern Territory), 6.76 million (Queensland), 17.5 million (South Australia), 1.76 million (Tasmania), 45.6 million (Victoria) and 175.6 million (Western Australia) plates, about 294.5 million in all. The game makes about 6 cars a year with no player buying and perhaps 150 a year in heavy play, so the plates would last tens of millions of in-game years, and a state would only start to fail (the generator gives up after 1,000 tries) at about 99% full. Plates are drawn from the career seed and the car's id (`plate:<id>`), so a career always gives the same plates, and cars in older saves are registered when the save is opened. **Personalised plates.** Famous cars can have a personalised plate (`custom` in `data/plates.json`, keyed by car model), written as it is and registered in a state of its own, which need not be the owner's state. Pyra Drake's Homura Shinku R-7 wears the Victorian personalised plate `NEXXUS`.
 
 **Wear and reliability.** Every chassis and every part has `wear` from 0 (new) to 100 (worn out). Wear is added per kilometre, and the kind of kilometre matters:
 
@@ -1827,104 +1827,104 @@ The game's manufacturers, models and people are entirely fictional, so no licenc
 
 | Fictional model | Tier | Kerb kg | Max tyre | PS |
 | --- | --- | --- | --- | --- |
-| Cavallo Quaranta | Elite | 1,100 | 260 mm | 478 |
-| Cavallo Tre-Cinque | Premium | 1,350 | 310 mm | 380 |
-| Cavallo Otto | Elite | 1,380 | 316 mm | 570 |
-| Tauro Cuneo | Elite | 1,500 | 340 mm | 455 |
-| Tauro Piccolo | Premium | 1,400 | 320 mm | 520 |
-| Tauro Bravo | Elite | 1,800 | 400 mm | 700 |
-| Vento Z | Elite | 1,230 | 286 mm | 650 |
-| Vento H | Hyper | 1,350 | 310 mm | 730 |
-| Vento Utopia | Hyper | 1,280 | 296 mm | 864 |
-| Halberd F1 | Hyper | 1,140 | 268 mm | 627 |
-| Halberd 570 | Premium | 1,440 | 328 mm | 570 |
-| Halberd 765 | Elite | 1,330 | 306 mm | 765 |
-| Ashford Vantage | Premium | 1,530 | 346 mm | 510 |
-| Ashford DB | Premium | 1,770 | 394 mm | 608 |
+| Cavallo Saetta | Elite | 1,100 | 260 mm | 478 |
+| Cavallo Libeccio | Premium | 1,350 | 310 mm | 380 |
+| Cavallo Burrasca | Elite | 1,380 | 316 mm | 570 |
+| Tauro Macigno | Elite | 1,500 | 340 mm | 455 |
+| Tauro Scheggia | Premium | 1,400 | 320 mm | 520 |
+| Tauro Valanga | Elite | 1,800 | 400 mm | 700 |
+| Vento Refolo | Elite | 1,230 | 286 mm | 650 |
+| Vento Raffica | Hyper | 1,350 | 310 mm | 730 |
+| Vento Vortice | Hyper | 1,280 | 296 mm | 864 |
+| Halberd Pike | Hyper | 1,140 | 268 mm | 627 |
+| Halberd Glaive | Premium | 1,440 | 328 mm | 570 |
+| Halberd Partisan | Elite | 1,330 | 306 mm | 765 |
+| Ashford Peverel | Premium | 1,530 | 346 mm | 510 |
+| Ashford Harcourt | Premium | 1,770 | 394 mm | 608 |
 | Ashford Lance | Hyper | 1,030 | 246 mm | 1,160 |
 | Kessler Heck | Premium | 1,360 | 312 mm | 450 |
 | Kessler Rennen | Elite | 1,380 | 316 mm | 612 |
-| Kessler Boxer | Mid | 1,340 | 308 mm | 385 |
-| Stern GT Black | Elite | 1,540 | 348 mm | 730 |
-| Stern SLR | Elite | 1,768 | 394 mm | 626 |
-| Stern 63 | Premium | 1,700 | 380 mm | 510 |
-| Rhein R8 | Premium | 1,620 | 364 mm | 525 |
-| Rhein Sport Quattro | Elite | 1,200 | 280 mm | 306 |
-| Rhein TT RS | Mid | 1,450 | 330 mm | 400 |
-| Montclair EB | Elite | 1,620 | 364 mm | 612 |
-| Montclair Veyron | Hyper | 1,950 | 430 mm | 1,001 |
-| Montclair Chiron | Hyper | 1,995 | 439 mm | 1,500 |
-| Vesper CCR | Elite | 1,180 | 276 mm | 806 |
-| Vesper Agera | Hyper | 1,330 | 306 mm | 1,140 |
-| Vesper Jesko | Hyper | 1,420 | 324 mm | 1,280 |
-| Dunmore GT | Elite | 1,520 | 344 mm | 550 |
-| Dunmore GT-X | Elite | 1,385 | 317 mm | 656 |
-| Dunmore Stallion V8 | Premium | 1,650 | 370 mm | 450 |
+| Kessler Falz | Mid | 1,340 | 308 mm | 385 |
+| Stern Donner | Elite | 1,540 | 348 mm | 730 |
+| Stern Orkan | Elite | 1,768 | 394 mm | 626 |
+| Stern Hagel | Premium | 1,700 | 380 mm | 510 |
+| Rhein Strom | Premium | 1,620 | 364 mm | 525 |
+| Rhein Vierkant | Elite | 1,200 | 280 mm | 306 |
+| Rhein Kiesel | Mid | 1,450 | 330 mm | 400 |
+| Montclair Aube | Elite | 1,620 | 364 mm | 612 |
+| Montclair Tonnerre | Hyper | 1,950 | 430 mm | 1,001 |
+| Montclair Apogee | Hyper | 1,995 | 439 mm | 1,500 |
+| Vesper Norrsken | Elite | 1,180 | 276 mm | 806 |
+| Vesper Blixt | Hyper | 1,330 | 306 mm | 1,140 |
+| Vesper Isvind | Hyper | 1,420 | 324 mm | 1,280 |
+| Dunmore Thunderhead | Elite | 1,520 | 344 mm | 550 |
+| Dunmore Thunderclap | Elite | 1,385 | 317 mm | 656 |
+| Dunmore Bison V8 | Premium | 1,650 | 370 mm | 450 |
 | Marlowe Vettura | Premium | 1,530 | 346 mm | 638 |
-| Marlowe Z | Premium | 1,600 | 360 mm | 650 |
-| Marlowe Sprint | Mid | 1,700 | 380 mm | 455 |
-| Homura Corsa 1.8 | Starter | 1,020 | 244 mm | 170 |
-| Homura Spirit R-7 | (not for sale) | 1,150 | 270 mm | 280 |
-| Homura Eclipse R-8 | Mid | 1,310 | 302 mm | 230 |
-| Tsurugi S2 | Mid | 1,180 | 276 mm | 220 |
-| Tsurugi 22 | Premium | 1,270 | 294 mm | 280 |
-| Tsurugi Rex | Mid | 1,250 | 290 mm | 200 |
-| Raijin 200S | Mid | 1,240 | 288 mm | 250 |
-| Raijin GT-Line | Premium | 1,560 | 352 mm | 330 |
-| Raijin R | Premium | 1,740 | 388 mm | 570 |
-| Mitaka Sprinter | Starter | 940 | 228 mm | 130 |
-| Mitaka Arrow | Mid | 1,500 | 340 mm | 330 |
+| Marlowe Riptide | Premium | 1,600 | 360 mm | 650 |
+| Marlowe Lowtide | Mid | 1,700 | 380 mm | 455 |
+| Homura Hibana 1.8 | Starter | 1,020 | 244 mm | 170 |
+| Homura Shinku R-7 | (not for sale) | 1,150 | 270 mm | 280 |
+| Homura Kagaribi | Mid | 1,310 | 302 mm | 230 |
+| Tsurugi Hagane | Mid | 1,180 | 276 mm | 220 |
+| Tsurugi Kissaki | Premium | 1,270 | 294 mm | 280 |
+| Tsurugi Kodachi | Mid | 1,250 | 290 mm | 200 |
+| Raijin Narukami | Mid | 1,240 | 288 mm | 250 |
+| Raijin Hekireki | Premium | 1,560 | 352 mm | 330 |
+| Raijin Raiun | Premium | 1,740 | 388 mm | 570 |
+| Mitaka Tsubute | Starter | 940 | 228 mm | 130 |
+| Mitaka Tobiuo | Mid | 1,500 | 340 mm | 330 |
 | Mitaka Halo | Elite | 1,480 | 336 mm | 560 |
-| Hanabi Type-R EK | Starter | 1,050 | 250 mm | 185 |
-| Hanabi Roadster S | Mid | 1,260 | 292 mm | 240 |
-| Hanabi Mid-Tech | Premium | 1,350 | 310 mm | 280 |
-| Kestrel Swift 1.6 | Starter | 940 | 228 mm | 140 |
+| Hanabi Senrin | Starter | 1,050 | 250 mm | 185 |
+| Hanabi Botan | Mid | 1,260 | 292 mm | 240 |
+| Hanabi Yanagi | Premium | 1,350 | 310 mm | 280 |
+| Kestrel Fledgling 1.6 | Starter | 940 | 228 mm | 140 |
 | Kestrel Merlin | Mid | 980 | 236 mm | 240 |
-| Kestrel Harrier | Mid | 1,400 | 320 mm | 280 |
-| Corvina 4C | Mid | 895 | 219 mm | 240 |
-| Corvina 8C | Premium | 1,585 | 357 mm | 450 |
-| Corvina Giulia QV | Mid | 1,700 | 380 mm | 510 |
-| Brandt M1 | Premium | 1,300 | 300 mm | 277 |
-| Brandt M3 GTS | Premium | 1,530 | 346 mm | 450 |
-| Brandt 330 | Mid | 1,540 | 348 mm | 340 |
-| Cavallo Fondatore | Hyper | 1,365 | 313 mm | 660 |
-| Pennine Mk I | Starter | 680 | 176 mm | 76 |
-| Pennine Cooper S | Starter | 1,150 | 270 mm | 163 |
-| Pennine GP | Mid | 1,200 | 280 mm | 218 |
-| Aurelian Uno T | Starter | 850 | 210 mm | 105 |
-| Aurelian Lupa 1.4T | Starter | 1,050 | 250 mm | 190 |
-| Aurelian Spider 124 | Mid | 1,060 | 252 mm | 170 |
-| Ardent 5 Turbo | Mid | 980 | 236 mm | 160 |
-| Ardent Petite RS | Mid | 1,200 | 280 mm | 200 |
-| Ardent Trophy | Mid | 1,400 | 320 mm | 275 |
-| Mizuho Evo IX | Mid | 1,400 | 320 mm | 280 |
-| Mizuho Orion | Mid | 1,300 | 300 mm | 200 |
-| Mizuho GTO | Mid | 1,700 | 380 mm | 280 |
-| Suzuri Cappu | Starter | 700 | 180 mm | 64 |
-| Suzuri Swift Sport | Starter | 1,000 | 240 mm | 136 |
-| Suzuri Works | Starter | 680 | 176 mm | 64 |
-| Redback Torana | Mid | 1,100 | 260 mm | 200 |
-| Redback Sedan SS | Mid | 1,700 | 380 mm | 367 |
-| Redback Ute SS | Mid | 1,780 | 396 mm | 367 |
-| Redback GTS-R | Premium | 1,900 | 420 mm | 636 |
-| Wattle GT-HO | Elite | 1,430 | 326 mm | 300 |
-| Wattle XR6 Turbo | Mid | 1,700 | 380 mm | 325 |
-| Wattle XR8 Ute | Mid | 1,800 | 400 mm | 395 |
-| Wattle GT-F | Premium | 1,800 | 400 mm | 455 |
-| Bunyip Charger E49 | Premium | 1,300 | 300 mm | 300 |
-| Bunyip Charger E55 | Mid | 1,350 | 310 mm | 250 |
-| Bunyip Pacer | Mid | 1,350 | 310 mm | 245 |
-| Banksia Clubman | Starter | 640 | 168 mm | 150 |
-| Banksia Nagari | Mid | 900 | 220 mm | 160 |
-| Banksia MS8 | Premium | 780 | 196 mm | 430 |
-| Haeju Veloce | Mid | 1,400 | 320 mm | 275 |
-| Haeju i-Sprint | Mid | 1,450 | 330 mm | 280 |
-| Haeju Coupe 3.8 | Mid | 1,500 | 340 mm | 300 |
-| Skald Sonett | Starter | 840 | 208 mm | 65 |
-| Skald 900 Turbo | Mid | 1,200 | 280 mm | 175 |
-| Skald Viggen | Mid | 1,400 | 320 mm | 225 |
+| Kestrel Hobby | Mid | 1,400 | 320 mm | 280 |
+| Corvina Lisca | Mid | 895 | 219 mm | 240 |
+| Corvina Ricciola | Premium | 1,585 | 357 mm | 450 |
+| Corvina Spigola | Mid | 1,700 | 380 mm | 510 |
+| Brandt Funke | Premium | 1,300 | 300 mm | 277 |
+| Brandt Glut | Premium | 1,530 | 346 mm | 450 |
+| Brandt Amboss | Mid | 1,540 | 348 mm | 340 |
+| Cavallo Capostipite | Hyper | 1,365 | 313 mm | 660 |
+| Pennine Tyke | Starter | 680 | 176 mm | 76 |
+| Pennine Nipper | Starter | 1,150 | 270 mm | 163 |
+| Pennine Scallywag | Mid | 1,200 | 280 mm | 218 |
+| Aurelian Pulce | Starter | 850 | 210 mm | 105 |
+| Aurelian Calabrone 1.4T | Starter | 1,050 | 250 mm | 190 |
+| Aurelian Lucciola | Mid | 1,060 | 252 mm | 170 |
+| Ardent Braise Turbo | Mid | 980 | 236 mm | 160 |
+| Ardent Luciole | Mid | 1,200 | 280 mm | 200 |
+| Ardent Etincelle | Mid | 1,400 | 320 mm | 275 |
+| Mizuho Toge | Mid | 1,400 | 320 mm | 280 |
+| Mizuho Inaho | Mid | 1,300 | 300 mm | 200 |
+| Mizuho Daichi | Mid | 1,700 | 380 mm | 280 |
+| Suzuri Mame | Starter | 700 | 180 mm | 64 |
+| Suzuri Kobachi | Starter | 1,000 | 240 mm | 136 |
+| Suzuri Tsubu | Starter | 680 | 176 mm | 64 |
+| Redback Jarrah | Mid | 1,100 | 260 mm | 200 |
+| Redback Ironbark Sedan | Mid | 1,700 | 380 mm | 367 |
+| Redback Ironbark Ute | Mid | 1,780 | 396 mm | 367 |
+| Redback Funnelweb | Premium | 1,900 | 420 mm | 636 |
+| Wattle Waratah | Elite | 1,430 | 326 mm | 300 |
+| Wattle Grevillea Turbo | Mid | 1,700 | 380 mm | 325 |
+| Wattle Mulga Ute | Mid | 1,800 | 400 mm | 395 |
+| Wattle Boronia | Premium | 1,800 | 400 mm | 455 |
+| Bunyip Taipan | Premium | 1,300 | 300 mm | 300 |
+| Bunyip Yowie | Mid | 1,350 | 310 mm | 250 |
+| Bunyip Billabong | Mid | 1,350 | 310 mm | 245 |
+| Banksia Skink | Starter | 640 | 168 mm | 150 |
+| Banksia Quoll | Mid | 900 | 220 mm | 160 |
+| Banksia Gecko | Premium | 780 | 196 mm | 430 |
+| Haeju Baram | Mid | 1,400 | 320 mm | 275 |
+| Haeju Pado | Mid | 1,450 | 330 mm | 280 |
+| Haeju Beongae 3.8 | Mid | 1,500 | 340 mm | 300 |
+| Skald Kvad | Starter | 840 | 208 mm | 65 |
+| Skald Drapa Turbo | Mid | 1,200 | 280 mm | 175 |
+| Skald Kenning | Mid | 1,400 | 320 mm | 225 |
 
-The Homura Spirit R-7 is Pyra Drake's #313 benchmark and is not for sale. The starter cars a new garage can pick from are the Kestrel Swift 1.6, Homura Corsa 1.8 and Mitaka Sprinter. The starting field's 313 cars are drawn from these 96 models using the field mix above; supercars appear mostly in the hands of established, high-prestige garages.
+The Homura Shinku R-7 is Pyra Drake's #313 benchmark and is not for sale. The starter cars a new garage can pick from are the Kestrel Fledgling 1.6, Homura Hibana 1.8 and Mitaka Tsubute. The starting field's 313 cars are drawn from these 96 models using the field mix above; supercars appear mostly in the hands of established, high-prestige garages.
 
 **Manufacturer lineups**
 
@@ -1932,7 +1932,7 @@ Manufacturers do not stand still. Each one refreshes its lineup about every five
 
 - **What changes.** At a refresh a manufacturer replaces one or two of its models with next-generation successors (about 5–12% more power, 0–4% lighter, a higher price and a generation number in the name), and it may add a new sport derivative of an existing model.
 - **Limits.** A manufacturer always has between 2 and 5 models on sale. If a refresh would take it above 5, its oldest model is retired. A retired model only means it can no longer be bought new. Every chassis already built keeps racing and keeps its history, and it can still be traded on the used market and at auction.
-- **Unique cars.** One-off cars such as the Homura Spirit R-7 are never refreshed.
+- **Unique cars.** One-off cars such as the Homura Shinku R-7 are never refreshed.
 - **Timing.** The refresh runs in the yearly rollover (see "World generation and AI"), and the headlines report new models.
 - **Mods.** A mod may supply its own successors, which then replace the generated ones.
 

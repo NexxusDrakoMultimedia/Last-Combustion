@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Car models have new names.** Many names in earlier versions were real, or close to real. Every affected model now has a fictional one, and your saves are renamed to match when you open them, including the ledger lines for cars you bought. Numbers, plates and records are unchanged. A save opened in this version can no longer be opened in an earlier one.
+
 ## [0.3.1] - 2026-12-01
 
 ### Fixed
