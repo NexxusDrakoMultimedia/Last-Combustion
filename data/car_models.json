@@ -405,9 +405,9 @@
     "priceNew": 3480000
   },
   {
-    "id": "vesper-norrsken",
+    "id": "vesper-skymning",
     "manufacturerId": "vesper",
-    "name": "Vesper Norrsken",
+    "name": "Vesper Skymning",
     "tier": "elite",
     "kerbKg": 1180,
     "maxTyreMm": 276,
@@ -480,9 +480,9 @@
     "priceNew": 695400
   },
   {
-    "id": "dunmore-bison-v8",
+    "id": "dunmore-aurochs-v8",
     "manufacturerId": "dunmore",
-    "name": "Dunmore Bison V8",
+    "name": "Dunmore Aurochs V8",
     "tier": "premium",
     "kerbKg": 1650,
     "maxTyreMm": 370,
@@ -795,9 +795,9 @@
     "priceNew": 82200
   },
   {
-    "id": "kestrel-hobby",
+    "id": "kestrel-windhover",
     "manufacturerId": "kestrel",
-    "name": "Kestrel Hobby",
+    "name": "Kestrel Windhover",
     "tier": "mid",
     "kerbKg": 1400,
     "maxTyreMm": 320,
@@ -990,9 +990,9 @@
     "priceNew": 54600
   },
   {
-    "id": "aurelian-lucciola",
+    "id": "aurelian-cicala",
     "manufacturerId": "aurelian",
-    "name": "Aurelian Lucciola",
+    "name": "Aurelian Cicala",
     "tier": "mid",
     "kerbKg": 1060,
     "maxTyreMm": 252,
@@ -1260,9 +1260,9 @@
     "priceNew": 256300
   },
   {
-    "id": "bunyip-taipan",
+    "id": "bunyip-currawong",
     "manufacturerId": "bunyip",
-    "name": "Bunyip Taipan",
+    "name": "Bunyip Currawong",
     "tier": "premium",
     "kerbKg": 1300,
     "maxTyreMm": 300,
@@ -1290,9 +1290,9 @@
     "priceNew": 85000
   },
   {
-    "id": "bunyip-billabong",
+    "id": "bunyip-bellbird",
     "manufacturerId": "bunyip",
-    "name": "Bunyip Billabong",
+    "name": "Bunyip Bellbird",
     "tier": "mid",
     "kerbKg": 1350,
     "maxTyreMm": 310,

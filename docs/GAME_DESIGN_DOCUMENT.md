@@ -1855,12 +1855,12 @@ The game's manufacturers, models and people are entirely fictional, so no licenc
 | Montclair Aube | Elite | 1,620 | 364 mm | 612 |
 | Montclair Tonnerre | Hyper | 1,950 | 430 mm | 1,001 |
 | Montclair Apogee | Hyper | 1,995 | 439 mm | 1,500 |
-| Vesper Norrsken | Elite | 1,180 | 276 mm | 806 |
+| Vesper Skymning | Elite | 1,180 | 276 mm | 806 |
 | Vesper Blixt | Hyper | 1,330 | 306 mm | 1,140 |
 | Vesper Isvind | Hyper | 1,420 | 324 mm | 1,280 |
 | Dunmore Thunderhead | Elite | 1,520 | 344 mm | 550 |
 | Dunmore Thunderclap | Elite | 1,385 | 317 mm | 656 |
-| Dunmore Bison V8 | Premium | 1,650 | 370 mm | 450 |
+| Dunmore Aurochs V8 | Premium | 1,650 | 370 mm | 450 |
 | Marlowe Vettura | Premium | 1,530 | 346 mm | 638 |
 | Marlowe Riptide | Premium | 1,600 | 360 mm | 650 |
 | Marlowe Lowtide | Mid | 1,700 | 380 mm | 455 |
@@ -1881,7 +1881,7 @@ The game's manufacturers, models and people are entirely fictional, so no licenc
 | Hanabi Yanagi | Premium | 1,350 | 310 mm | 280 |
 | Kestrel Fledgling 1.6 | Starter | 940 | 228 mm | 140 |
 | Kestrel Merlin | Mid | 980 | 236 mm | 240 |
-| Kestrel Hobby | Mid | 1,400 | 320 mm | 280 |
+| Kestrel Windhover | Mid | 1,400 | 320 mm | 280 |
 | Corvina Lisca | Mid | 895 | 219 mm | 240 |
 | Corvina Ricciola | Premium | 1,585 | 357 mm | 450 |
 | Corvina Spigola | Mid | 1,700 | 380 mm | 510 |
@@ -1894,7 +1894,7 @@ The game's manufacturers, models and people are entirely fictional, so no licenc
 | Pennine Scallywag | Mid | 1,200 | 280 mm | 218 |
 | Aurelian Pulce | Starter | 850 | 210 mm | 105 |
 | Aurelian Calabrone 1.4T | Starter | 1,050 | 250 mm | 190 |
-| Aurelian Lucciola | Mid | 1,060 | 252 mm | 170 |
+| Aurelian Cicala | Mid | 1,060 | 252 mm | 170 |
 | Ardent Braise Turbo | Mid | 980 | 236 mm | 160 |
 | Ardent Luciole | Mid | 1,200 | 280 mm | 200 |
 | Ardent Etincelle | Mid | 1,400 | 320 mm | 275 |
@@ -1912,9 +1912,9 @@ The game's manufacturers, models and people are entirely fictional, so no licenc
 | Wattle Grevillea Turbo | Mid | 1,700 | 380 mm | 325 |
 | Wattle Mulga Ute | Mid | 1,800 | 400 mm | 395 |
 | Wattle Boronia | Premium | 1,800 | 400 mm | 455 |
-| Bunyip Taipan | Premium | 1,300 | 300 mm | 300 |
+| Bunyip Currawong | Premium | 1,300 | 300 mm | 300 |
 | Bunyip Yowie | Mid | 1,350 | 310 mm | 250 |
-| Bunyip Billabong | Mid | 1,350 | 310 mm | 245 |
+| Bunyip Bellbird | Mid | 1,350 | 310 mm | 245 |
 | Banksia Skink | Starter | 640 | 168 mm | 150 |
 | Banksia Quoll | Mid | 900 | 220 mm | 160 |
 | Banksia Gecko | Premium | 780 | 196 mm | 430 |
