@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ### Changed
 
+- Building the game from source now uses pnpm 12 and Node.js 22.23.4 (see `.nvmrc`).
 - The libraries and fonts the game is built with are updated. The fonts now come only as WOFF2, which every current browser supports; a very old browser falls back to its own fonts.
 - **Choose your cookies on the first visit.** The Cookie settings popup now lets you tick Google Analytics, GameAnalytics and Better Stack one by one the first time you see it, and Save My Choices keeps exactly what you ticked. Accept All and Reject Non-Essential are now equally prominent. If you have already chosen, your choice stands and you are not asked again.
 

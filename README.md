@@ -60,7 +60,7 @@ Made by Nexxus Drako Multimedia. The same links are on the game's About screen.
 
 ## Run it yourself
 
-You need Node.js 22 and pnpm 10 (`corepack enable` sets pnpm up from `package.json`).
+You need Node.js 22 and pnpm 12 (`corepack enable` sets pnpm up from `package.json`). Use the Node.js version in `.nvmrc`: older 22 releases ship a Corepack that cannot run pnpm 12. If pnpm 10 is already installed, it switches to pnpm 12 by itself inside this project.
 
 ```bash
 pnpm install

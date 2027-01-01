@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: Nexxus Drako Multimedia
+
+# pnpm settings. This is a single package, not a workspace: pnpm 11 and later read their settings
+# here and no longer from package.json.
+
+# Patched or newer versions of packages that our dependencies pull in.
+overrides:
+  're2js': '>=2.9.1'
+  'glob@>=9.0.0 <14.0.2': '^14.0.3'
+  'minimatch@>=7.0.0 <11.0.1': '^11.0.5'
+  'katex@<0.18.2': '^0.19.1'

@@ -11,7 +11,7 @@ Guidance for AI coding agents (and a quick reference for people) working on **La
 
 ## Setup and commands
 
-Node 22 and pnpm 10 (`corepack enable`).
+Node 22 (the version in `.nvmrc`) and pnpm 12 (`corepack enable`).
 
 ```bash
 pnpm install --frozen-lockfile   # install exactly what the lockfile says
