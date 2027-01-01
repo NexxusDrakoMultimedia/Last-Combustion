@@ -3,7 +3,8 @@
 import type { Database } from 'sql.js';
 import { applyGear, gearItem, type GearItem } from '../sim/gear';
 import type { CarSpec } from '../sim/prelim/ratings';
-import { part, partEffects, type PartData } from '../sim/upgrades';
+import { partEffects, type PartData } from '../sim/upgrades';
+import { PART_COLUMNS, partFromRow } from './parts';
 import type { Driver, Identity, Layout, RoadType, Tier } from '../sim/worldgen/types';
 
 export type Row = Record<string, string | number | null>;
@@ -81,10 +82,10 @@ export function loadEntries(db: Database, seasonId: number): LoadedEntry[] {
   const partWear = new Map<number, number>();
   for (const f of all(
     db,
-    'SELECT cp.car_id, cp.wear, p.stable_id FROM car_part cp JOIN part p ON p.id = cp.part_id ORDER BY cp.id',
+    `SELECT cp.car_id, cp.wear, ${PART_COLUMNS} FROM car_part cp JOIN part p ON p.id = cp.part_id JOIN part_supplier ps ON ps.id = p.supplier_id ORDER BY cp.id`,
   )) {
     const list = fitted.get(f.car_id as number) ?? [];
-    list.push(part(f.stable_id as string));
+    list.push(partFromRow(f));
     fitted.set(f.car_id as number, list);
     wearsOf.set(f.car_id as number, [...(wearsOf.get(f.car_id as number) ?? []), f.wear as number]);
     partWear.set(

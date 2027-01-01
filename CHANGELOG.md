@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - You can now hire executives from the job market: people let go or out of contract, listed beside the newcomers for each role.
 - Many more part makers and parts. Each year your garage is offered three makers in each category, including premium makers once your prestige is high enough, and makers can leave the series for a while.
 - Every new career has its own car makers and model names, and car makers can leave the series for a while.
+- Every new career has its own part figures: a gain is paid for by a drawback or a higher price.
 
 ### Fixed
 

@@ -113,7 +113,7 @@ export function UpgradesPanel() {
                     <br />
                     <span className="lc-num text-xs text-lc-dim">
                       {t('upgrades.effects', {
-                        power: Math.round(o.part.psPct * 100),
+                        power: Math.round(o.part.psPct * 1000) / 10,
                         kg: o.part.deltaKg,
                         grip: o.part.deltaGrip,
                         handling: o.part.deltaHandling,

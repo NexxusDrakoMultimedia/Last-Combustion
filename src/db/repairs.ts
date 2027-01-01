@@ -12,7 +12,8 @@ import {
   wearAdded,
   wearFromKm,
 } from '../sim/wear';
-import { part, partPrice } from '../sim/upgrades';
+import { partPrice } from '../sim/upgrades';
+import { careerParts } from './parts';
 import { repairBalance } from '../sim/worldgen/data';
 import type { Tier } from '../sim/worldgen/types';
 import { readCareer } from './career';
@@ -101,13 +102,14 @@ export function partServiceCost(db: Database, garageId: number, carId: number): 
     'SELECT cp.id, cp.wear, p.stable_id, p.supplier_id FROM car_part cp JOIN part p ON p.id = cp.part_id WHERE cp.car_id = ?',
     [carId],
   );
+  const catalogue = careerParts(db);
   let cost = 0;
   for (const f of fitted) {
     const price = partPriceFor(
       db,
       garageId,
       f.supplier_id as number,
-      partPrice(part(f.stable_id as string), car.tier as Tier),
+      partPrice(catalogue.get(f.stable_id as string)!, car.tier as Tier),
     );
     cost += Math.round(repairBalance.servicingShare * price * ((f.wear as number) / 100));
   }

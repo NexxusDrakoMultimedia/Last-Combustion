@@ -6,7 +6,8 @@ import { carModels, commentators, courses, manufacturers, places } from '../sim/
 import { buildAllSectors } from '../sim/courses/sectors';
 import { gearItems, gearSuppliers } from '../sim/gear';
 import { sponsors } from '../sim/sponsors';
-import { partSuppliers, parts } from '../sim/upgrades';
+import { drawParts } from '../sim/partDraw';
+import { partSuppliers } from '../sim/upgrades';
 import { ROAD_TYPES, type World } from '../sim/worldgen/types';
 
 /** Writes a generated world into an empty, migrated database. */
@@ -258,7 +259,7 @@ export function persistWorld(db: Database, world: World): void {
     );
     run(
       'INSERT INTO part (id, stable_id, supplier_id, category, grade, name, price, ps_pct, delta_kg, delta_grip, delta_handling, delta_traction, tyre_mm, legality_cost) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      parts.map((p, i) => [
+      drawParts(world.seed).map((p, i) => [
         i + 1,
         p.id,
         id(partSupplierId, p.supplierId),
