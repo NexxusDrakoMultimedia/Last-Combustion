@@ -122,8 +122,8 @@ describe('the driver championship', () => {
     expect(asked).toBe(0);
   });
 
-  it('always gives each driver one distinct rank from 1', () => {
-    fc.assert(
+  it('always gives each driver one distinct rank from 1', async () => {
+    await fc.assert(
       fc.property(
         fc.array(
           fc.record({

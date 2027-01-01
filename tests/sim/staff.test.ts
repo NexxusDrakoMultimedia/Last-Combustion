@@ -51,8 +51,8 @@ describe('crew cover', () => {
     expect(crewStrength([80], 0)).toBe(0);
   });
 
-  it('never leaves 0 to 1, and a better or bigger crew never covers less', () => {
-    fc.assert(
+  it('never leaves 0 to 1, and a better or bigger crew never covers less', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.integer({ min: 0, max: 100 }), { maxLength: 12 }),
         fc.integer({ min: 1, max: 8 }),

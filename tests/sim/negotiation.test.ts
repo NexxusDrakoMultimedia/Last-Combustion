@@ -96,8 +96,8 @@ describe('responding to an offer', () => {
     expect(respond(0, 100_000, 'wants_more', 3, 0)).toEqual({ kind: 'walk' });
   });
 
-  it('never accepts below the walk-away value and always makes progress', () => {
-    fc.assert(
+  it('never accepts below the walk-away value and always makes progress', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1000, max: 500_000 }),
         fc.integer({ min: 1000, max: 500_000 }),
@@ -118,11 +118,11 @@ describe('responding to an offer', () => {
 });
 
 describe('contract terms', () => {
-  it('values a longer contract 5% more per extra year, and converts back', () => {
+  it('values a longer contract 5% more per extra year, and converts back', async () => {
     expect(contractValue(100_000, 1)).toBe(100_000);
     expect(contractValue(100_000, 3)).toBeCloseTo(110_000);
     expect(salaryForValue(110_000, 3)).toBe(100_000);
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1000, max: 400_000 }),
         fc.integer({ min: 1, max: 5 }),

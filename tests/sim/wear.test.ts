@@ -24,8 +24,8 @@ describe('wear', () => {
     expect(wearFromKm(50_000, 0, 'mid')).toBeGreaterThan(wearFromKm(50_000, 0, 'starter'));
   });
 
-  it('adds up the same however the kilometres are split', () => {
-    fc.assert(
+  it('adds up the same however the kilometres are split', async () => {
+    await fc.assert(
       fc.property(fc.nat(100000), fc.nat(5000), fc.constantFrom(...tiers), (road, race, tier) => {
         const parts = wearAdded(road, 'road', tier) + wearAdded(race, 'race', tier);
         const whole = wearFromKm(road, race, tier);

@@ -97,8 +97,8 @@ describe('companies coming and going', () => {
     expect(left / 4000).toBeLessThan(companyBalance.breakChance * 2);
   });
 
-  it('are the same for the same stream', () => {
-    fc.assert(
+  it('are the same for the same stream', async () => {
+    await fc.assert(
       fc.property(fc.string({ minLength: 1 }), (name) => {
         expect(rollBreak(createRng('s').stream(name))).toBe(rollBreak(createRng('s').stream(name)));
       }),

@@ -88,10 +88,10 @@ describe('what the player reads of road affinity', () => {
       });
   });
 
-  it('never leaves the range for a driver whatever the affinity', () => {
+  it('never leaves the range for a driver whatever the affinity', async () => {
     const { db, garageId } = fresh('fog-affinity-prop');
     const ctx = knowledgeContext(db, garageId);
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1_000_000, max: 2_000_000 }),
         fc.integer({ min: 0, max: 100 }),

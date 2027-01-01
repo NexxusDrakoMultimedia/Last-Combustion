@@ -91,8 +91,8 @@ describe('skipping time', () => {
       expect(skipTarget(events, '2031-04-07', mode)).toBe('2031-04-07');
   });
 
-  it('never goes back, never passes an unfinished blocking event, and is the same in steps as at once', () => {
-    fc.assert(
+  it('never goes back, never passes an unfinished blocking event, and is the same in steps as at once', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 300 }),
         fc.constantFrom('day', 'week', 'event', 'due') as fc.Arbitrary<

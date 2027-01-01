@@ -117,10 +117,10 @@ describe('the experience part of what the player knows of a garage', () => {
     expect(knowledgeContext(db, garageId).garageWorked.get(rival)).toBe(year);
   });
 
-  it('follows the gap in years, whatever it is', () => {
+  it('follows the gap in years, whatever it is', async () => {
     const { db, garageId, rival, car, year } = fresh('fog-experience-prop');
     const base = knowledgeOfRival(db, rival);
-    fc.assert(
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 9 }), (gap) => {
         db.run("DELETE FROM car_ownership WHERE route = 'private'");
         const sold = `${year - gap}-06-01`;

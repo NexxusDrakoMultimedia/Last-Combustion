@@ -37,8 +37,8 @@ describe('a point at a distance along the lap', () => {
     expect(Number.isFinite(p.x) && Number.isFinite(p.y)).toBe(true);
   });
 
-  it('always lies inside the box of the points', () => {
-    fc.assert(
+  it('always lies inside the box of the points', async () => {
+    await fc.assert(
       fc.property(fc.double({ min: -5, max: 30, noNaN: true }), (km) => {
         const p = pointAtKm(line, km);
         expect(p.x).toBeGreaterThanOrEqual(0);
@@ -82,8 +82,8 @@ describe('spreading marks over a lap', () => {
     expect(new Set(kept).size).toBe(10);
   });
 
-  it('never gives more than the limit, never repeats and stays in order', () => {
-    fc.assert(
+  it('never gives more than the limit, never repeats and stays in order', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 400 }), fc.integer({ min: 2, max: 80 }), (n, max) => {
         const kept = spread(
           Array.from({ length: n }, (_, i) => i),

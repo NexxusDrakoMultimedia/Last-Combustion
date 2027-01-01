@@ -39,8 +39,8 @@ describe('the penalty scale', () => {
     expect(isPalpablyUnfair('egregious')).toBe(false);
   });
 
-  it('costs a prelim run its share of the leader’s lap, 5% to 25%', () => {
-    fc.assert(
+  it('costs a prelim run its share of the leader’s lap, 5% to 25%', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 60_000, max: 3_000_000 }), (leaderMs) => {
         penaltyScale.forEach((step) => {
           const ms = prelimPenaltyMs(step.id, leaderMs);
@@ -69,14 +69,14 @@ describe('a technical penalty from scrutineering', () => {
     expect(technicalPenalty(0, 80)).toBe(PALPABLY_UNFAIR);
   });
 
-  it('never gets lighter as the car gets more illegal', () => {
+  it('never gets lighter as the car gets more illegal', async () => {
     const rank = (level: string | null) =>
       level === null
         ? -1
         : level === PALPABLY_UNFAIR
           ? 99
           : penaltyScale.findIndex((s) => s.id === level);
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 80 }),
         fc.integer({ min: 0, max: 120 }),

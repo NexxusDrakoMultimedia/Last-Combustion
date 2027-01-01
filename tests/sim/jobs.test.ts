@@ -38,8 +38,8 @@ describe('the job market', () => {
 const pool = Array.from({ length: 10 }, (_, i) => ({ id: i + 1, name: `P${i}` }));
 
 describe('drawing from the job market', () => {
-  it('draws at most the number asked, without repeats, by name, the same for the same seed', () => {
-    fc.assert(
+  it('draws at most the number asked, without repeats, by name, the same for the same seed', async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.integer({ min: 0, max: 10 }), (seed, n) => {
         const some = pool.slice(0, n);
         const got = drawFromMarket(seed, 'k', some, () => 0, 3);

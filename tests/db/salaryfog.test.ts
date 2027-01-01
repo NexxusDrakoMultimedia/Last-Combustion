@@ -54,8 +54,8 @@ describe('what the player reads of a driver’s salary', () => {
     expect(profile.contracts[0]).toMatchObject({ estimate: true, salary: hint });
   });
 
-  it('never moves with what a rival is really paid', () => {
-    fc.assert(
+  it('never moves with what a rival is really paid', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: rivals.length - 1 }),
         fc.integer({ min: 0, max: 2_000_000 }),

@@ -53,8 +53,8 @@ describe('awards', () => {
     expect(pickWinner([{ id: 1, value: 0, points: 50 }], 1)).toBeUndefined();
   });
 
-  it('do not depend on the order of the candidates', () => {
-    fc.assert(
+  it('do not depend on the order of the candidates', async () => {
+    await fc.assert(
       fc.property(
         fc.uniqueArray(
           fc.record({

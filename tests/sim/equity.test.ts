@@ -51,8 +51,8 @@ describe('a garage’s valuation', () => {
     expect(v.total).toBe(1_920_000);
   });
 
-  it('is never below its cash and cars when those are not negative', () => {
-    fc.assert(
+  it('is never below its cash and cars when those are not negative', async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           cash: fc.integer({ min: 0, max: 1e8 }),
@@ -85,8 +85,8 @@ const ctx: DrawContext = {
 };
 
 describe('the starting owners of a computer garage', () => {
-  it('always add up to the founding capital, with the founder holding the rest', () => {
-    fc.assert(
+  it('always add up to the founding capital, with the founder holding the rest', async () => {
+    await fc.assert(
       fc.property(fc.string({ minLength: 1 }), (seed) => {
         const table = drawCapTable(createRng(seed).stream('cap'), ctx);
         expect(table.reduce((sum, h) => sum + h.shares, 0)).toBe(FOUNDING_SHARES);
@@ -165,8 +165,8 @@ describe('funding rounds', () => {
     expect(roundTerms(500_000, 1_000_000, 200_000, 1).stake).toBeGreaterThan(base.stake);
   });
 
-  it('never give away the whole garage, whatever the amount, for a garage that is worth something', () => {
-    fc.assert(
+  it('never give away the whole garage, whatever the amount, for a garage that is worth something', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 1e8 }),
         fc.integer({ min: 1, max: 5e6 }),
@@ -220,8 +220,8 @@ describe('dividends and buy-backs', () => {
     expect(parts.has(3)).toBe(false);
   });
 
-  it('always add up to the dividend, in whole dollars', () => {
-    fc.assert(
+  it('always add up to the dividend, in whole dollars', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.integer({ min: 1, max: 1_000_000 }), { minLength: 1, maxLength: 8 }),
         fc.integer({ min: 1, max: 5e7 }),
@@ -426,8 +426,8 @@ describe('a takeover bid', () => {
     expect(q.boardSupports).toBe(false);
   });
 
-  it('never costs less than nothing, and costs more the higher the premium', () => {
-    fc.assert(
+  it('never costs less than nothing, and costs more the higher the premium', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: -1e6, max: 1e8 }),
         fc.double({ min: 0, max: 1, noNaN: true }),

@@ -22,8 +22,8 @@ describe('the Equalizer handicap', () => {
     expect(maxTyreWidthMm(1000, 'AWD')).toBe(230);
   });
 
-  it('never gives a handicapped car more tyre than the same car without the handicap', () => {
-    fc.assert(
+  it('never gives a handicapped car more tyre than the same car without the handicap', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 800, max: 2200 }), (kerb) => {
         expect(equalizerMm(kerb, 'AWD')).toBeLessThan(equalizerMm(kerb, 'FR'));
         expect(equalizerMm(kerb, 'MR')).toBeLessThan(equalizerMm(kerb, 'FF'));

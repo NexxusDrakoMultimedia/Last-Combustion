@@ -41,8 +41,8 @@ describe('Australian licence plates', () => {
     }
   });
 
-  it('never repeat a plate, whatever the state', () => {
-    fc.assert(
+  it('never repeat a plate, whatever the state', async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.integer({ min: 20, max: 120 }), (seed, count) => {
         const rng = createRng(seed).stream('p');
         const used = new Set<string>();

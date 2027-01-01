@@ -394,8 +394,8 @@ describe('generation', () => {
     expect(performance.now() - start).toBeLessThan(1000);
   });
 
-  it('holds its invariants for any seed', () => {
-    fc.assert(
+  it('holds its invariants for any seed', async () => {
+    await fc.assert(
       fc.property(fc.string({ minLength: 1, maxLength: 12 }), (seed) => {
         const w = generateWorld(seed);
         const numbers = w.entries.map((e) => e.raceNumber);

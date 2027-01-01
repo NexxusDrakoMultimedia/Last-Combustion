@@ -68,8 +68,8 @@ describe('prelims played a day at a time', () => {
     }
   });
 
-  it('are the same however many times they are saved and picked up again, from any day', () => {
-    fc.assert(
+  it('are the same however many times they are saved and picked up again, from any day', async () => {
+    await fc.assert(
       fc.property(fc.constantFrom(...SEEDS), fc.integer({ min: 0, max: DAYS }), (seed, stop) => {
         const input = inputs.get(seed)!;
         const first = new PrelimRoundRun(input);

@@ -31,8 +31,8 @@ describe('ranking numbers', () => {
     expect(rankingNumbers(field(5, [1, 2, 3, 4, 5])).size).toBe(0);
   });
 
-  it('gives every number once, only to racing drivers, all within 1 to 40', () => {
-    fc.assert(
+  it('gives every number once, only to racing drivers, all within 1 to 40', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 120 }),
         fc.array(fc.integer({ min: 1, max: 120 }), { maxLength: 60 }),

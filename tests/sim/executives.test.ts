@@ -120,8 +120,8 @@ describe('what executives add up to', () => {
     expect(weak.fans).toBeCloseTo(alone.fans * 1.05, 8);
   });
 
-  it('never goes negative or past the maximum, whatever the skill', () => {
-    fc.assert(
+  it('never goes negative or past the maximum, whatever the skill', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom(...BUILT_ROLES),
         fc.integer({ min: -50, max: 300 }),

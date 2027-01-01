@@ -75,8 +75,8 @@ describe('fitting parts', () => {
     expect(light.tyreWidthMm).toBeLessThan(280);
   });
 
-  it('never goes over the Equalizer, whatever is fitted', () => {
-    fc.assert(
+  it('never goes over the Equalizer, whatever is fitted', async () => {
+    await fc.assert(
       fc.property(
         fc.subarray(parts, { maxLength: 10 }),
         fc.integer({ min: 800, max: 2000 }),

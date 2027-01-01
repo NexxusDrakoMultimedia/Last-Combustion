@@ -328,12 +328,12 @@ describe('a bid before it is launched', () => {
 });
 
 describe('a cap table never gives the truth away (property)', () => {
-  it('always holds the truth, and each rise in knowledge reads inside the one before', () => {
+  it('always holds the truth, and each rise in knowledge reads inside the one before', async () => {
     const { db } = world('cap-property');
     const targets = investmentTargetsTruth(db).slice(0, 8);
     const read = (g: number, k: number): ReturnType<typeof readCapTableAt> =>
       readCapTableAt(db, g, k);
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: targets.length - 1 }),
         fc.integer({ min: 50, max: 100 }),

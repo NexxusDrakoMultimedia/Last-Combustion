@@ -29,8 +29,8 @@ describe('Rng', () => {
     expect(first[0]).toBe(reference.next());
   });
 
-  it('produces floats in [0, 1)', () => {
-    fc.assert(
+  it('produces floats in [0, 1)', async () => {
+    await fc.assert(
       fc.property(fc.string(), (seed) => {
         const s = createRng(seed).stream('x');
         return take(50, () => s.next()).every((v) => v >= 0 && v < 1);
@@ -38,8 +38,8 @@ describe('Rng', () => {
     );
   });
 
-  it('produces integers within the requested inclusive range', () => {
-    fc.assert(
+  it('produces integers within the requested inclusive range', async () => {
+    await fc.assert(
       fc.property(
         fc.string(),
         fc.integer({ min: -50, max: 50 }),
@@ -59,8 +59,8 @@ describe('Rng', () => {
     expect(() => s.int(0.5, 3)).toThrow(RangeError);
   });
 
-  it('shuffles without losing or duplicating items, and does not change the input', () => {
-    fc.assert(
+  it('shuffles without losing or duplicating items, and does not change the input', async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.array(fc.integer()), (seed, items) => {
         const copy = [...items];
         const shuffled = createRng(seed).stream('s').shuffle(items);

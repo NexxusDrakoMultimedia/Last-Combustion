@@ -118,10 +118,10 @@ describe('the skill of a mechanic on offer', () => {
 });
 
 describe('any candidate, any seed', () => {
-  it('always holds the truth in the skill reading and the pay range', () => {
+  it('always holds the truth in the skill reading and the pay range', async () => {
     const { db, garageId } = fresh('fog-candidates-prop');
     const ctx = knowledgeContext(db, garageId);
-    fc.assert(
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 100 }), fc.string(), (skill, key) => {
         const read = readCandidateSkill(ctx, key, skill);
         expect(holds(read.reading, skill)).toBe(true);

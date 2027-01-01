@@ -60,8 +60,8 @@ describe('what a full restoration costs', () => {
     ]);
   });
 
-  it('always rises with the number of restorations', () => {
-    fc.assert(
+  it('always rises with the number of restorations', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1000, max: 5_000_000 }),
         fc.integer({ min: 0, max: 30 }),
@@ -83,8 +83,8 @@ describe('the wear left by a restoration', () => {
     expect(restoredWear(3, 1, 'starter')).toBe(5);
   });
 
-  it('removes most of the wear, never goes below the floor, and leaves more with every restoration', () => {
-    fc.assert(
+  it('removes most of the wear, never goes below the floor, and leaves more with every restoration', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 20, max: 100 }), fc.integer({ min: 1, max: 10 }), (wear, n) => {
         const after = restoredWear(wear, n, 'mid');
         expect(after).toBeGreaterThanOrEqual(restorationFloor(n, 'mid'));

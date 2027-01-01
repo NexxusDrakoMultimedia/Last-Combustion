@@ -16,8 +16,8 @@ describe('the bar of a range', () => {
     expect(barPlacement(89, 99, { min: 0, max: 100 })).toEqual({ left: 89, width: 10 });
   });
 
-  it('never leaves the bar, for any range on any scale', () => {
-    fc.assert(
+  it('never leaves the bar, for any range on any scale', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: -500, max: 3000 }),
         fc.integer({ min: 0, max: 800 }),

@@ -31,8 +31,8 @@ describe('design ids', () => {
     expect(designId('!!!')).toBe('Unknown');
   });
 
-  it('always fit the rules, whatever goes in', () => {
-    fc.assert(
+  it('always fit the rules, whatever goes in', async () => {
+    await fc.assert(
       fc.property(fc.array(fc.string(), { maxLength: 9 }), (parts) => {
         const id = designId(...parts);
         const segments = id.split(':');
@@ -122,8 +122,8 @@ describe('money events', () => {
     expect(ledgerDeltas({ prize: 5 }, { prize: 5 })).toEqual([]);
   });
 
-  it('always report positive whole amounts', () => {
-    fc.assert(
+  it('always report positive whole amounts', async () => {
+    await fc.assert(
       fc.property(
         fc.dictionary(fc.constantFrom(...LEDGER_CATEGORIES), fc.integer({ min: -1e7, max: 1e7 })),
         fc.dictionary(fc.constantFrom(...LEDGER_CATEGORIES), fc.integer({ min: -1e7, max: 1e7 })),

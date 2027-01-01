@@ -76,8 +76,8 @@ describe('the market', () => {
     expect(average('race_fuel', 8)).toBeGreaterThan(average('electricity', 8));
   });
 
-  it('stays between 70% and 200% of the base price for any seed and year', () => {
-    fc.assert(
+  it('stays between 70% and 200% of the base price for any seed and year', async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.integer({ min: 0, max: 30 }), (seed, years) => {
         for (const category of SUPPLY_CATEGORIES) {
           const { rate } = market(seed, category, years);
