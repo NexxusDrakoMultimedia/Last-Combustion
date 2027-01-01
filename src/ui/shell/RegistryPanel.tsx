@@ -911,7 +911,7 @@ function PersonPage({ p }: { p: PersonProfile }) {
                 confirmed={!p.skill.owned}
               />,
             ],
-            [t('person.salary'), formatMoney(p.salary)],
+            [t('person.salary'), amountText(p.salary)],
             [
               t('person.status'),
               p.employed
@@ -953,7 +953,7 @@ function PersonPage({ p }: { p: PersonProfile }) {
                 confirmed={!p.skill.owned}
               />,
             ],
-            [t('person.wage'), formatMoney(p.wagePerWeek)],
+            [t('person.wage'), amountText(p.wagePerWeek)],
             [t('person.hiredOn'), formatDate(p.hiredOn)],
             [
               t('person.status'),
@@ -991,7 +991,7 @@ function PersonPage({ p }: { p: PersonProfile }) {
               />,
             ],
             [t('scouts.focus'), t(`scouts.focus.${p.focus}` as never)],
-            [t('person.wageYear'), formatMoney(p.wagePerYear)],
+            [t('person.wageYear'), amountText(p.wagePerYear)],
             [t('person.hiredOn'), formatDate(p.hiredOn)],
             [
               t('person.status'),
