@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
 import type { Database } from 'sql.js';
+import { nameCars } from '../sim/carNaming';
 import { carModels, commentators, courses, manufacturers, places } from '../sim/worldgen/data';
 import { buildAllSectors } from '../sim/courses/sectors';
 import { gearItems, gearSuppliers } from '../sim/gear';
@@ -12,6 +13,7 @@ import { ROAD_TYPES, type World } from '../sim/worldgen/types';
 export function persistWorld(db: Database, world: World): void {
   const placeId = new Map(places.map((p, i) => [p.id, i + 1]));
   const makerId = new Map(manufacturers.map((m, i) => [m.id, i + 1]));
+  const names = nameCars(world.seed);
   const modelId = new Map(carModels.map((m, i) => [m.id, i + 1]));
   const courseId = new Map(courses.map((c, i) => [c.id, i + 1]));
   const seasonId = 1;
@@ -76,7 +78,7 @@ export function persistWorld(db: Database, world: World): void {
       manufacturers.map((m, i) => [
         i + 1,
         m.id,
-        m.name,
+        names.makers.get(m.id)!,
         m.homeCountry,
         m.type,
         m.character,
@@ -89,7 +91,7 @@ export function persistWorld(db: Database, world: World): void {
         i + 1,
         m.id,
         id(makerId, m.manufacturerId),
-        m.name,
+        names.models.get(m.id)!,
         m.tier,
         m.kerbKg,
         m.maxTyreMm,
