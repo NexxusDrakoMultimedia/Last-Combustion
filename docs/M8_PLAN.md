@@ -26,7 +26,7 @@ M8 holds work that was spread thinly across the milestones before it. The car in
 
 Slices 1 and 2 are planned below. Slices 3 and 4 are planned in detail when M8 starts, from the Game Design Document's sections on the 2036 expansion and on mods.
 
-**Added by the owner.** Portugal's two island regions, Madeira and the Azores, can become nations (see "Portugal's islands" below). It is its own pull request, built alongside slice 3 because 2036 forces every split at once.
+**Added by the owner.** Portugal's two island regions, Madeira and the Azores, can become nations (see "Portugal's islands" below). It is its own pull request, built alongside slice 3.
 
 ## Slice 1 in detail: the car industry and the job market
 
@@ -77,7 +77,7 @@ Drivers, cars and garages from Madeira and the Azores race under the Portugal fl
 | Madeira | `pt-30` | "Republic of Madeira", "Madeira"   | `world:independence:madeira` | 40%                           |
 | Azores  | `pt-20` | "Republic of the Azores", "Azores" | `world:independence:azores`  | 40%                           |
 
-The first roll, from `world:independence:portugal`, gives a 25% chance that Portugal breaks up at all, so each region leaves in about 10% of careers. The chances and names are proposals, tunable in `data/flags.json`. The 2036 expansion forces both splits, as it does the others.
+The first roll, from `world:independence:portugal`, gives a 25% chance that Portugal breaks up at all, so each region leaves in about 10% of careers. The chances and names are proposals, tunable in `data/flags.json`. A normal career never forces them. The forced splits of 2036 belong to the hidden Founder's career only, and include both, as they do the others.
 
 What it takes:
 
