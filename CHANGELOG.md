@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ### Changed
 
-- Running the game from source now needs Node.js 26.
+- Running the game from source now needs Node.js 26, and it is type-checked and built with TypeScript 7.1.
 
 ### Added
 
