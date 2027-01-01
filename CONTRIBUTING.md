@@ -14,7 +14,7 @@ You do not have to write code.
 
 ## Get it running
 
-You need Node.js 22 and pnpm 10 (`corepack enable` sets pnpm up from `package.json`).
+You need Node.js 26 and pnpm 10. Node.js 26 no longer ships Corepack, so run `npm install -g corepack` and then `corepack enable`, which sets pnpm up from `package.json`.
 
 ```bash
 pnpm install --frozen-lockfile

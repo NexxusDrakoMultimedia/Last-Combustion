@@ -7,7 +7,7 @@
   "author": "Nexxus Drako Multimedia",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "scripts": {
     "dev": "vite",

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+### Changed
+
+- Running the game from source now needs Node.js 26.
+
 ### Added
 
 - You can now hire executives from the job market: people let go or out of contract, listed beside the newcomers for each role.

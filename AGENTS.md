@@ -11,7 +11,7 @@ Guidance for AI coding agents (and a quick reference for people) working on **La
 
 ## Setup and commands
 
-Node 22 and pnpm 10 (`corepack enable`).
+Node 26 and pnpm 10 (`npm install -g corepack`, then `corepack enable`: Node 26 no longer ships Corepack).
 
 ```bash
 pnpm install --frozen-lockfile   # install exactly what the lockfile says
