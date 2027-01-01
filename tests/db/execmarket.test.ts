@@ -10,6 +10,7 @@ import {
   openExecutiveMarketNegotiation,
   openExecutiveNegotiation,
 } from '../../src/db/executives';
+import { personProfile } from '../../src/db/people';
 import { foundPlayerGarage, type OwnerSetup } from '../../src/db/player';
 import { createNewDatabase } from '../../src/db/session';
 import { loadSql, type Database, type SqlJsStatic } from '../../src/db/sql';
@@ -184,5 +185,53 @@ describe('talks with an executive from the job market', () => {
     const id = onTheMarket(db, 'Ada');
     db.run('UPDATE garage SET prestige = 1 WHERE id = ?', [garageId]);
     expect(() => open(db, garageId, id)).toThrow(/needs prestige/);
+  });
+});
+
+describe('someone who has been through more than one garage', () => {
+  const rival = (db: Database) =>
+    Number(scalar(db, 'SELECT MIN(id) FROM garage WHERE is_player = 0'));
+  /** Talks with the first newcomer that end with them walking away; returns their id. */
+  const walkNewcomer = (db: Database, garageId: number): number => {
+    const talks = openExecutiveNegotiation(db, garageId, 'finance_director', 0);
+    let outcome = offerExecutiveContract(db, talks.id, { salary: 0, years: 1 });
+    while (outcome.kind === 'countered')
+      outcome = offerExecutiveContract(db, talks.id, { salary: 0, years: 1 });
+    return talks.executiveId;
+  };
+
+  it('shows a newcomer who walked away as a reading in the Registry', () => {
+    const { db, garageId } = fresh();
+    const id = walkNewcomer(db, garageId);
+    const profile = personProfile(db, 'executive', id);
+    expect(profile.kind === 'executive' && profile.skill.reading.kind).not.toBe('exact');
+  });
+
+  it('does not offer as a newcomer someone a rival has since hired', () => {
+    const { db, garageId } = fresh();
+    const id = walkNewcomer(db, garageId);
+    const name = String(scalar(db, `SELECT name FROM executive WHERE id = ${id}`));
+    db.run(
+      `UPDATE executive SET garage_id = ?, status = 'left', left_on = '2030-06-01',
+              left_reason = 'contract', hired_on = '2029-02-01', salary = 90000 WHERE id = ?`,
+      [rival(db), id],
+    );
+    expect(executiveCandidates(db, garageId, 'finance_director').map((c) => c.name)).not.toContain(
+      name,
+    );
+  });
+
+  it('still shows a former employee exactly after they have worked for a rival', () => {
+    const { db, garageId } = fresh();
+    const id = onTheMarket(db, 'Ada');
+    const talks = openExecutiveMarketNegotiation(db, garageId, 'finance_director', id);
+    offerExecutiveContract(db, talks.id, { salary: 10_000_000, years: 2 });
+    db.run(
+      `UPDATE executive SET garage_id = ?, status = 'left', left_on = '2030-06-01',
+              left_reason = 'contract' WHERE id = ?`,
+      [rival(db), id],
+    );
+    const [view] = executiveMarketViews(db, garageId, 'finance_director');
+    expect(view!.skill).toEqual({ kind: 'exact', value: 60 });
   });
 });

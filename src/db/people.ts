@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
-import { readStaffSkill } from './knowledge';
+import { knowledgeContext, readCandidateSkill, readStaffSkill } from './knowledge';
 import type { AmountRange, Reading } from '../sim/scouting';
 import { spanMidpoint, type Span } from '../sim/capfog';
 import { holdingSighter } from './captable';
@@ -496,6 +496,20 @@ function diedOn(db: Database, kind: 'executive' | 'mechanic', id: number): boole
   );
 }
 
+/**
+ * The skill the player reads on an executive's profile. Someone the player only talked to keeps the
+ * garage id of those talks but never worked there, so they are read as a candidate.
+ */
+function executiveSkill(db: Database, r: Record<string, unknown>, id: number) {
+  const garageId = r.garage_id as number;
+  const player = all(db, 'SELECT id FROM garage WHERE is_player = 1')[0];
+  if (r.hired_on !== null || player?.id !== garageId)
+    return readStaffSkill(db, garageId, 'executive', id, r.skill as number);
+  const key = `executive:${r.role as string}:${r.name as string}`;
+  const read = readCandidateSkill(knowledgeContext(db, garageId), key, r.skill as number);
+  return { ...read, owned: false };
+}
+
 export function personProfile(db: Database, kind: PersonKind, id: number): PersonProfile {
   ensureOrigins(db);
   if (COMPANY_KINDS.includes(kind as CompanyKind))
@@ -514,7 +528,7 @@ export function personProfile(db: Database, kind: PersonKind, id: number): Perso
       role: r.role as ExecutiveRole,
       garage: { id: r.garage_id as number, name: r.garage as string },
       age: yearOf(db) - (r.birth_year as number),
-      skill: readStaffSkill(db, r.garage_id as number, 'executive', id, r.skill as number),
+      skill: executiveSkill(db, r, id),
       salary: r.salary as number,
       employed: r.status === 'employed',
       hiredOn: (r.hired_on as string | null) ?? null,

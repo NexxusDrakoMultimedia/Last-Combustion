@@ -139,7 +139,14 @@ export function executiveCandidates(
     )[0]!.n,
   );
   const rng = createRng(career.masterSeed).stream(`exec:${garageId}:${role}:${hired}`);
-  return executiveOffers(rng, role);
+  // The count falls when someone moves on to another garage, which brings an old draw back, so
+  // anyone who is already a person in the role is left out rather than offered twice.
+  const known = new Set(
+    all(db, "SELECT name FROM executive WHERE role = ? AND status <> 'candidate'", [role]).map(
+      (r) => r.name as string,
+    ),
+  );
+  return executiveOffers(rng, role).filter((o) => !known.has(o.name));
 }
 
 /** An executive on offer as the player sees them: the skill and the asking salary are readings, never the truth. */
@@ -207,7 +214,15 @@ export function executiveMarketViews(
     const row = all(db, 'SELECT birth_year, garage_id, hired_on FROM executive WHERE id = ?', [
       p.id,
     ])[0]!;
-    const worked = row.garage_id === garageId && row.hired_on !== null;
+    // Their last employer, or any contract they ever accepted here.
+    const worked =
+      (row.garage_id === garageId && row.hired_on !== null) ||
+      all(
+        db,
+        `SELECT 1 AS n FROM negotiation WHERE kind = 'executive_contract' AND status = 'accepted'
+            AND party_a_id = ? AND party_b_id = ? LIMIT 1`,
+        [garageId, p.id],
+      ).length > 0;
     const read = readCandidateSkill(ctx, `executive:${role}:${p.name}`, p.skill, worked);
     return {
       id: p.id,
