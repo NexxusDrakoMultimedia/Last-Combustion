@@ -9,6 +9,7 @@ import { formatMoney, t } from '../../i18n';
 import { executiveBonuses, salaryPerRound, type ExecutiveRole } from '../../sim/executives';
 import { executiveData } from '../../sim/worldgen/data';
 import { useCareerStore } from '../../state/career.store';
+import type { ExecutiveOfferView } from '../../db/executives';
 import { RegistryLink } from '../RegistryLink';
 import { button, field, quiet } from '../styles';
 
@@ -67,6 +68,47 @@ export function describeExecutive(role: ExecutiveRole, skill: number): string {
   }
 }
 
+/** One person on offer for a role: a newcomer or someone from the job market. */
+function CandidateRow({
+  role,
+  offer,
+  disabled,
+  onNegotiate,
+}: {
+  role: ExecutiveRole;
+  offer: ExecutiveOfferView;
+  disabled: boolean;
+  onNegotiate: () => void;
+}) {
+  return (
+    <li className="flex flex-wrap items-center justify-between gap-2 border border-lc-line p-2">
+      <span>
+        <span className="font-medium">{offer.name}</span>{' '}
+        <span className="text-lc-dim">{t('executive.candidateAge', { age: offer.age })}</span>{' '}
+        <span className="text-lc-dim">
+          {t('executive.skillIs')} <FogValue reading={offer.skill} knowledge={offer.knowledge} />
+        </span>
+        <br />
+        <span className="text-xs text-lc-dim">
+          {offer.skill.kind === 'exact'
+            ? describeExecutive(role, offer.skill.value)
+            : t('executive.estimate', {
+                effect: describeExecutive(role, Math.round(readingMidpoint(offer.skill))),
+              })}
+        </span>
+      </span>
+      <span className="flex items-center gap-2">
+        <span className="lc-num text-lc-dim">
+          {t('executive.asks', { salary: amountText(offer.salary) })}
+        </span>
+        <button type="button" className={quiet} disabled={disabled} onClick={onNegotiate}>
+          {t('executive.negotiate')}
+        </button>
+      </span>
+    </li>
+  );
+}
+
 /** The executives: who the garage employs and what they bring, the free slots, and who could be hired. */
 export function ExecutivesSection() {
   const {
@@ -78,6 +120,7 @@ export function ExecutivesSection() {
     hub,
     status,
     negotiateExecutive,
+    negotiateMarketExecutive,
     offerExecutive,
     endExecutiveNegotiation,
     dismissExecutive,
@@ -238,49 +281,36 @@ export function ExecutivesSection() {
       <section className="space-y-3">
         <h3 className="lc-display text-sm text-lc-dim">{t('executive.onOffer')}</h3>
         {full && <p className="text-lc-dim">{t('executive.noSlot')}</p>}
-        {executiveOffers.map(({ role, offers }) => (
+        {executiveOffers.map(({ role, offers, market }) => (
           <div key={role} className="space-y-1">
             <h4 className="font-medium">{t(`executive.role.${role}` as never)}</h4>
             <ul className="space-y-1">
               {offers.map((o, i) => (
-                <li
+                <CandidateRow
                   key={`${o.name}-${i}`}
-                  className="flex flex-wrap items-center justify-between gap-2 border border-lc-line p-2"
-                >
-                  <span>
-                    <span className="font-medium">{o.name}</span>{' '}
-                    <span className="text-lc-dim">
-                      {t('executive.candidateAge', { age: o.age })}
-                    </span>{' '}
-                    <span className="text-lc-dim">
-                      {t('executive.skillIs')}{' '}
-                      <FogValue reading={o.skill} knowledge={o.knowledge} />
-                    </span>
-                    <br />
-                    <span className="text-xs text-lc-dim">
-                      {o.skill.kind === 'exact'
-                        ? describeExecutive(role, o.skill.value)
-                        : t('executive.estimate', {
-                            effect: describeExecutive(role, Math.round(readingMidpoint(o.skill))),
-                          })}
-                    </span>
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <span className="lc-num text-lc-dim">
-                      {t('executive.asks', { salary: amountText(o.salary) })}
-                    </span>
-                    <button
-                      type="button"
-                      className={quiet}
-                      disabled={busy || full}
-                      onClick={() => void negotiateExecutive(role, i)}
-                    >
-                      {t('executive.negotiate')}
-                    </button>
-                  </span>
-                </li>
+                  role={role}
+                  offer={o}
+                  disabled={busy || full}
+                  onNegotiate={() => void negotiateExecutive(role, i)}
+                />
               ))}
             </ul>
+            {market.length > 0 && (
+              <>
+                <h5 className="text-xs text-lc-dim">{t('executive.market')}</h5>
+                <ul className="space-y-1">
+                  {market.map((m) => (
+                    <CandidateRow
+                      key={m.id}
+                      role={role}
+                      offer={m}
+                      disabled={busy || full}
+                      onNegotiate={() => void negotiateMarketExecutive(role, m.id)}
+                    />
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         ))}
       </section>
