@@ -8,13 +8,16 @@ import {
   part,
   partPrice,
   parts,
+  partSuppliers,
   scrutineer,
   type PartCategory,
   type PartData,
   type ScrutineeringResult,
 } from '../sim/upgrades';
 import type { Layout, Tier } from '../sim/worldgen/types';
+import { byTierThenName } from '../sim/companies';
 import { readCareer } from './career';
+import { ensurePartMakers, onBreak, partMakerOffers } from './companies';
 import { partPriceFor } from './deals';
 import { all } from './entries';
 import { partServiceCost } from './repairs';
@@ -87,7 +90,17 @@ export function fitPart(db: Database, garageId: number, carId: number, partId: s
   if (car.garage_id !== garageId) throw new Error('The garage does not own this car.');
   if (car.kind !== 'racing') throw new Error('Parts cannot be fitted to a car that is for sale.');
   const garage = all(db, 'SELECT cash FROM garage WHERE id = ?', [garageId])[0]!;
+  ensurePartMakers(db);
   const supplier = all(db, 'SELECT supplier_id FROM part WHERE stable_id = ?', [wanted.id])[0];
+  // A maker on a break takes no new business; a car that already runs its part can still change grade.
+  if (
+    supplier &&
+    onBreak(db, 'part_maker', supplier.supplier_id as number, Number(date.slice(0, 4))) &&
+    !fittedParts(db, carId).some(
+      (p) => p.category === wanted.category && p.supplierId === wanted.supplierId,
+    )
+  )
+    throw new Error('This part maker is out of the series for now.');
   const price = supplier
     ? partPriceFor(
         db,
@@ -190,7 +203,20 @@ export interface UpgradeView {
   serviceCost: number;
 }
 
-/** A car's fitted state and every part it could have, priced for this garage. */
+/** The parts of the makers on offer to a garage, each category listed by maker tier then name. */
+function offeredParts(db: Database, garageId: number, rows: Map<string, number>): PartData[] {
+  const makers = new Map(partSuppliers.map((s) => [s.id, s]));
+  const offers = new Map<PartCategory, Set<number>>();
+  return parts
+    .filter((p) => {
+      let drawn = offers.get(p.category);
+      if (!drawn) offers.set(p.category, (drawn = partMakerOffers(db, garageId, p.category)));
+      return drawn.has(rows.get(p.id) ?? -1);
+    })
+    .sort((a, b) => byTierThenName(makers.get(a.supplierId)!, makers.get(b.supplierId)!));
+}
+
+/** A car's fitted state and the parts it could have from the makers on offer, priced for this garage. */
 export function upgradeView(db: Database, garageId: number, carId: number): UpgradeView {
   const car = carRow(db, carId);
   if (car.garage_id !== garageId) throw new Error('The garage does not own this car.');
@@ -202,6 +228,7 @@ export function upgradeView(db: Database, garageId: number, carId: number): Upgr
       [carId],
     ).map((r) => [r.stable_id as string, r.wear as number]),
   );
+  ensurePartMakers(db);
   const suppliers = new Map(
     all(db, 'SELECT id, name FROM part_supplier').map((s) => [s.id as number, s.name as string]),
   );
@@ -226,7 +253,7 @@ export function upgradeView(db: Database, garageId: number, carId: number): Upgr
     maxTyreMm: maxTyreWidthMm(car.kerb_kg_current as number, car.layout as Layout),
     legality: legalityOf(db, carId),
     scrutineering: scrutineerCar(db, carId),
-    offers: parts.map((p) => {
+    offers: offeredParts(db, garageId, rows).map((p) => {
       const supplierId = rows.get(p.id);
       const base = partPrice(p, car.tier as Tier);
       return {

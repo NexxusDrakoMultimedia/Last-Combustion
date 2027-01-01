@@ -185,7 +185,8 @@ describe('the upgrade view', () => {
     const db = newCareer('upgrade-view');
     const [carId, garageId] = entryOf(db);
     const before = upgradeView(db, garageId, carId);
-    expect(before.offers).toHaveLength(parts.length);
+    // Three makers on offer, three grades each, in ten categories.
+    expect(before.offers).toHaveLength(90);
     expect(before.offers.every((o) => !o.fitted && o.price > 0 && o.supplier !== '')).toBe(true);
     expect(before.legality).toBe(100);
     expect(before.scrutineering.legal).toBe(true);

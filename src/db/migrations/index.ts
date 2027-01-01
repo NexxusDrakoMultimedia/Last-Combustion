@@ -68,6 +68,7 @@ import { migration0064 } from './0064_driver_ban';
 import { migration0065 } from './0065_scout_age';
 import { migration0066 } from './0066_scout_origin';
 import { migration0067 } from './0067_car_names';
+import { migration0068 } from './0068_part_maker_breaks';
 
 /** Every migration, in order. Never edit a released migration: add a new one. */
 export const migrations: readonly Migration[] = [
@@ -138,4 +139,5 @@ export const migrations: readonly Migration[] = [
   migration0065,
   migration0066,
   migration0067,
+  migration0068,
 ];
