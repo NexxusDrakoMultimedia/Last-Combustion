@@ -13,9 +13,12 @@ import messages from '../locales/en.json' with { type: 'json' };
 const out = resolve(process.cwd(), 'assets/brand/screenshots');
 mkdirSync(out, { recursive: true });
 const port = 4199;
-const server = spawn('pnpm', ['exec', 'vite', 'preview', '--port', String(port), '--strictPort'], {
-  stdio: 'ignore',
-});
+// Vite is started with Node itself: on Windows, spawn cannot run the pnpm command file.
+const server = spawn(
+  process.execPath,
+  ['node_modules/vite/bin/vite.js', 'preview', '--port', String(port), '--strictPort'],
+  { stdio: 'ignore' },
+);
 const stop = () => server.kill();
 process.on('exit', stop);
 
@@ -38,6 +41,19 @@ const shot = async (name) => {
   console.log(`assets/brand/screenshots/${name}`);
 };
 
+// Races run by the day, so press Continue until the hub offers the session.
+const continueTo = async (label) => {
+  const primary = page.getByRole('button', {
+    name: new RegExp(`^(${messages['calendar.continue']}|${label})$`),
+  });
+  for (let i = 0; i < 12; i++) {
+    await primary.click({ trial: true });
+    if ((await primary.textContent())?.trim() === label) return;
+    await primary.click();
+  }
+  throw new Error(`Never reached "${label}".`);
+};
+
 await page.goto(`http://localhost:${port}/`);
 await shot('01-new-career.png');
 await page.getByLabel(messages['newCareer.ownerName']).fill('Alex Mercer');
@@ -48,8 +64,10 @@ await shot('02-starter-choice.png');
 await page.locator('input[name="starter-car"]').nth(1).check();
 await page.locator('input[name="starter-driver"]').nth(2).check();
 await page.getByRole('button', { name: messages['starter.confirm'] }).click();
+await continueTo(messages['hub.runPrelims']);
 await page.getByRole('button', { name: messages['hub.runPrelims'] }).click();
 await page.getByText(/Round 1 prelims/).waitFor({ timeout: 60000 });
+await continueTo(messages['hub.runFinal']);
 await page.getByRole('button', { name: messages['hub.runFinal'] }).click();
 await page.getByText(/Round 1 final/).waitFor({ timeout: 60000 });
 await shot('03-garage-floor.png');
@@ -66,7 +84,7 @@ await page
   .getByRole('button')
   .first()
   .click();
-await page.getByText(messages['registry.skills']).waitFor();
+await page.getByRole('heading', { name: messages['registry.skills'] }).waitFor();
 await shot('05-driver-profile.png');
 await page.getByRole('button', { name: messages['registry.index'] }).click();
 await page.getByRole('tab', { name: /^Drivers/ }).waitFor();

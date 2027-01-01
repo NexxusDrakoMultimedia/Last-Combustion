@@ -81,11 +81,11 @@ describe('refreshLineups', () => {
     expect(new Set(models.map((m) => m.name)).size).toBe(models.length);
   });
 
-  it('never refreshes the one-off Homura Spirit R-7', () => {
+  it('never refreshes the one-off Homura Shinku R-7', () => {
     const { models } = simulate(60);
-    const spirit = models.find((m) => m.id === 'homura-spirit-r-7')!;
+    const spirit = models.find((m) => m.id === 'homura-shinku-r-7')!;
     expect(spirit.retiredYear).toBeNull();
-    expect(models.filter((m) => m.id.startsWith('homura-spirit'))).toHaveLength(1);
+    expect(models.filter((m) => m.id.startsWith('homura-shinku'))).toHaveLength(1);
   });
 
   it('is deterministic and does not change its inputs', () => {

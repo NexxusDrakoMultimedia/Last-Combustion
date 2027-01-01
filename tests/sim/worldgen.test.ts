@@ -139,7 +139,7 @@ describe('cars', () => {
   });
 
   it('never include the founder’s car, which is not in the game until the founder is', () => {
-    expect(world.cars.some((c) => c.modelId === 'homura-spirit-r-7')).toBe(false);
+    expect(world.cars.some((c) => c.modelId === 'homura-shinku-r-7')).toBe(false);
     expect(world.cars).toHaveLength(313);
   });
 });

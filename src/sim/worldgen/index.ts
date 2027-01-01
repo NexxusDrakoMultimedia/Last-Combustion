@@ -58,7 +58,7 @@ export type * from './types';
 export const DRAKE_MOTORSPORTS = 'Drake Motorsports';
 export const RESERVED_NUMBER = 313;
 const SEASON_YEAR = 2031;
-const SPIRIT_R7 = 'homura-spirit-r-7';
+const FOUNDER_CAR = 'homura-shinku-r-7';
 
 const COLOUR_PAIRS: readonly (readonly [string, string])[] = [
   ['#1d3557', '#f1faee'],
@@ -450,7 +450,7 @@ export function generateWorld(seed: string | number): World {
     const garage = garages[garageOf[d.id - 1] as number] as Garage;
     const type = typeOfDriver.get(d.id) as CarType;
     const pool = carModels.filter(
-      (m) => makerById.get(m.manufacturerId)?.type === type && m.id !== SPIRIT_R7,
+      (m) => makerById.get(m.manufacturerId)?.type === type && m.id !== FOUNDER_CAR,
     );
     const model = cRng.weighted(
       pool,

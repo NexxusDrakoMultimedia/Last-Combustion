@@ -439,6 +439,7 @@ describe('a save from before rivalries', () => {
       'driver_ban',
       'scout_age',
       'scout_origin',
+      'car_names',
     ]);
     expect(rows(db, 'SELECT buzz FROM season')).toEqual([[0]]);
     expect(rows(db, 'SELECT COUNT(*) FROM rivalry')).toEqual([[0]]);

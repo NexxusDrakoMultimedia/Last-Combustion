@@ -166,7 +166,7 @@ describe('Australian licence plates', () => {
   });
 
   it('keep the personalised plates of famous cars as written, in the state they were registered in', () => {
-    const spirit = customPlates['homura-spirit-r-7'];
+    const spirit = customPlates['homura-shinku-r-7'];
     expect(spirit).toEqual({ plate: 'NEXXUS', state: 'VIC' });
     for (const c of Object.values(customPlates)) {
       expect(c.plate).toMatch(/^[A-Z0-9 ]{1,8}$/);
