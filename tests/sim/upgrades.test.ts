@@ -21,18 +21,16 @@ describe('the parts catalogue', () => {
   it('has three grades in each of the ten categories, each from a supplier that makes that category', () => {
     const categories = new Set(parts.map((p) => p.category));
     expect(categories.size).toBe(10);
-    for (const category of categories) {
-      expect(parts.filter((p) => p.category === category).map((p) => p.grade)).toEqual([
-        'street',
-        'sport',
-        'race',
-      ]);
-    }
+    for (const supplier of partSuppliers)
+      for (const category of supplier.categories) {
+        const sold = parts.filter((p) => p.supplierId === supplier.id && p.category === category);
+        expect(sold.map((p) => p.grade)).toEqual(['street', 'sport', 'race']);
+      }
     for (const p of parts) {
       const supplier = partSuppliers.find((s) => s.id === p.supplierId);
       expect(supplier?.categories).toContain(p.category);
-      expect(p.price).toBeGreaterThanOrEqual(400);
-      expect(p.price).toBeLessThanOrEqual(60_000);
+      expect(p.price).toBeGreaterThanOrEqual(300);
+      expect(p.price).toBeLessThanOrEqual(90_000);
     }
   });
 

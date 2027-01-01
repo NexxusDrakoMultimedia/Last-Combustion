@@ -12,6 +12,7 @@ import {
 import { dealBalance } from '../sim/worldgen/data';
 import { garageBonuses } from './bonuses';
 import { readCareer } from './career';
+import { onBreak } from './companies';
 import { all } from './entries';
 import { garageFacilityBonuses } from './facilities';
 import { adjustRelationship, relationshipScore, type Negotiation } from './negotiation';
@@ -88,6 +89,8 @@ export function openDealNegotiation(
   ])[0];
   if (!party) throw new Error(`Unknown ${kind} "${partyStableId}".`);
   const partyId = party.id as number;
+  if (kind === 'supplier' && onBreak(db, 'part_maker', partyId, year))
+    throw new Error('This part maker is out of the series for now.');
   if (activeDiscount(db, kind, garageId, partyId, year) > 0) {
     throw new Error(`The garage already has a ${kind} deal with this party this season.`);
   }

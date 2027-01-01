@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
 import partsJson from '../../data/parts.json';
+import type { CompanyTier } from './companies';
 import { upkeepFactor } from './economy';
 import { equalizerMm } from './equalizer';
 import type { Layout, Tier } from './worldgen/types';
@@ -43,6 +44,10 @@ export interface PartSupplier {
   name: string;
   homeCountry: string;
   categories: PartCategory[];
+  /** How far its reach goes, which weights how often it is offered. */
+  tier: CompanyTier;
+  /** The prestige a garage needs before it is offered. */
+  minPrestige: number;
 }
 
 export const parts = partsJson.parts as PartData[];
