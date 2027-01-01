@@ -470,16 +470,32 @@ Not built yet, planned for M8 (slice 6 of [the M8 plan](M8_PLAN.md)). **Where th
 - **Five seasons of history.** The series' first season is 2026, the year the game was launched. A career still starts in 2031, which is now the sixth season. The seasons of 2026 to 2030 are simulated from the career seed when the career is created, so every career has its own champions, records and rivalries.
 - **What the history leaves behind.** Season results and champions in the Almanac, course records, driver and garage reputation, fans, gold and silver borders, rivalries, cars with race kilometres and a results history, and last season's ranking.
 - **Rules that change for 2031.** Numbers 1 to 40 follow the 2030 ranking and the Round 1 order is seeded by it. Ghosts are offered from the first season of a career. Rookie of the Year is given in 2031. Chassis can start with race kilometres. A driver can start with a gold border.
-- **Fans.** The series has 200,000 fans in 2026 and about 3.1 million by 2031, so it grows about 73% a year through the history (the buzz, attention flags and festival bonuses are part of that figure, not added on top). From 2031 the growth after the first five seasons applies (8% a year plus the bonuses), and the Junior launch still adds its 10% in 2036. The fans of drivers, garages, cars and flags, and anything priced from fans, are retuned when this is built.
+- **Fans.** The series has 1,000,000 fans in 2026 and about 3.1 million by 2031: the 25% a year of its first five seasons, with the buzz, attention flags and festival bonuses counted inside that figure. From 2031 the later growth applies (8% a year plus the bonuses), and the Junior launch still adds its 10% in 2036.
 
   | Season | Series fans |
   | --- | --- |
-  | 2026 | 200,000 |
-  | 2027 | 350,000 |
-  | 2028 | 600,000 |
-  | 2029 | 1,000,000 |
-  | 2030 | 1,800,000 |
+  | 2026 | 1,000,000 |
+  | 2027 | 1,250,000 |
+  | 2028 | 1,600,000 |
+  | 2029 | 2,000,000 |
+  | 2030 | 2,500,000 |
   | 2031 | 3,100,000 |
+
+- **Nations' starting fans.** A nation's base in 2026 is the square root of its population, times how well the series is known there: Australia 8, the rest of the Asia-Pacific 1, Europe and North America 0.4, everywhere else 0.1. No named flag has fewer than 5. This gives small nations far more than a straight share of their population. Every nation needs a population in `data/flags.json` for it. National bases grow along the series curve (about 3.1 times by 2031). Examples for 2026:
+
+  | Nation | Base | Nation | Base |
+  | --- | --- | --- | --- |
+  | Australia | 40,800 | United Kingdom | 3,300 |
+  | India | 37,800 | Singapore | 2,500 |
+  | China | 37,600 | New Zealand | 2,300 |
+  | Indonesia | 16,600 | Brazil | 1,500 |
+  | Japan | 11,100 | Fiji | 960 |
+  | United States | 7,300 | Ireland | 920 |
+  | South Korea | 7,200 | Samoa | 470 |
+  | Malaysia | 5,800 | Iceland | 250 |
+  | Germany | 3,700 | Tuvalu | 100 |
+
+- **Drivers and garages.** In 2026 a new driver starts with 50 to 2,000 fans (typically 250), a garage with 250 plus 40% of its drivers' fans, and a car with 30% of its driver's. The history then raises them. A new garage founded by the player in 2031 starts with 50.
 - **Results only.** The history simulates entries, results and who moved where, not daily life or money, so creating a career stays quick.
 
 ### Pyra Drake and Drake Motorsports
