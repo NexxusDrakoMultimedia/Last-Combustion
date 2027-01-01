@@ -247,10 +247,10 @@ function DriverPage({ p }: { p: DriverProfile }) {
             <li key={`${c.garage.id}-${c.startYear}-${i}`}>
               <RegistryLink to={{ kind: 'garage', id: c.garage.id }}>{c.garage.name}</RegistryLink>{' '}
               <span className="lc-num text-lc-dim">
-                {t('registry.contractLine', {
+                {t(c.estimate ? 'registry.contractEstimate' : 'registry.contractLine', {
                   start: c.startYear,
                   end: c.endYear,
-                  salary: formatMoney(c.salary),
+                  salary: amountText(c.salary),
                 })}
               </span>
             </li>

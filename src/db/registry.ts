@@ -9,6 +9,7 @@ import {
   type GarageReading,
 } from './knowledge';
 import type { Database } from 'sql.js';
+import { salaryHint, type SalaryHint } from './freeagents';
 import { registryStatuses, type RegistryStatus } from './status';
 import { badgesFor, NO_BADGE, type NumberBadge } from './badges';
 export { badgesFor, NO_BADGE, type NumberBadge };
@@ -165,6 +166,44 @@ export interface DriverSeason extends SeasonLine {
   badge: NumberBadge;
 }
 
+/**
+ * A contract as the player sees it. The salary is the amount paid (`low` equals `high`) for the
+ * player's own garage, or once the driver's rating is exact. Otherwise `estimate` is true and the
+ * range is what the rating reading says the driver is worth, never worked from the amount paid.
+ */
+export interface ContractLine {
+  garage: Ref;
+  startYear: number;
+  endYear: number;
+  salary: SalaryHint;
+  estimate: boolean;
+}
+
+function contractLines(
+  db: Database,
+  driverId: number,
+  rating: DriverReading['rating'],
+  gold: boolean,
+): ContractLine[] {
+  const worth = salaryHint(rating, gold);
+  return all(
+    db,
+    `SELECT c.garage_id, g.name, g.is_player, c.start_year, c.end_year, c.salary FROM contract c
+       JOIN garage g ON g.id = c.garage_id WHERE c.driver_id = ? ORDER BY c.start_year, c.id`,
+    [driverId],
+  ).map((c) => {
+    const known = c.is_player === 1 || rating.kind === 'exact';
+    const paid = c.salary as number;
+    return {
+      garage: { id: c.garage_id as number, name: c.name as string },
+      startYear: c.start_year as number,
+      endYear: c.end_year as number,
+      salary: known ? { low: paid, high: paid } : worth,
+      estimate: !known,
+    };
+  });
+}
+
 export interface DriverProfile {
   id: number;
   name: string;
@@ -200,7 +239,7 @@ export interface DriverProfile {
   debutYear: number | null;
   garage: Ref | null;
   seasons: DriverSeason[];
-  contracts: { garage: Ref; startYear: number; endYear: number; salary: number }[];
+  contracts: ContractLine[];
   titles: { name: string; year: number }[];
   decals: Decal[];
   /** The attention flags the driver has raised. */
@@ -246,6 +285,8 @@ export function driverProfile(db: Database, driverId: number): DriverProfile {
       WHERE e.driver_id = ? GROUP BY s.year`,
     [driverId],
   );
+  const skills = readDriverById(db, driverId);
+  const gold = d.gold_border_year !== null;
   const byYear = new Map(results.map((r) => [r.year as number, r]));
   const seasons: DriverSeason[] = entries.map((e) => {
     const year = e.year as number;
@@ -291,7 +332,7 @@ export function driverProfile(db: Database, driverId: number): DriverProfile {
     badge: badgesFor(db, latestYear(db)).get(driverId) ?? NO_BADGE,
     goldBorderYear: (d.gold_border_year as number | null) ?? null,
     silverBorderYear: (d.silver_border_year as number | null) ?? null,
-    skills: readDriverById(db, driverId),
+    skills,
     fans: d.fans as number,
     fame: Math.round(Number(d.fame)),
     reputation: d.reputation as number,
@@ -309,17 +350,7 @@ export function driverProfile(db: Database, driverId: number): DriverProfile {
     debutYear: seasons[0]?.year ?? null,
     garage: last ? last.garage : null,
     seasons,
-    contracts: all(
-      db,
-      `SELECT c.garage_id, g.name, c.start_year, c.end_year, c.salary FROM contract c
-         JOIN garage g ON g.id = c.garage_id WHERE c.driver_id = ? ORDER BY c.start_year, c.id`,
-      [driverId],
-    ).map((c) => ({
-      garage: { id: c.garage_id as number, name: c.name as string },
-      startYear: c.start_year as number,
-      endYear: c.end_year as number,
-      salary: c.salary as number,
-    })),
+    contracts: contractLines(db, driverId, skills.rating, gold),
     titles: titlesOf(db, driverId).map((t) => ({ name: t.name, year: t.year })),
     decals: decalsOf(db, 'driver', driverId),
     attention: attentionOf(db, 'driver', driverId),
