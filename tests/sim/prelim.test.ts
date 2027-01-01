@@ -28,7 +28,7 @@ function entriesFor(seed: string): (PrelimEntry & { type: string })[] {
       raceNumber: e.raceNumber,
       driver: w.drivers[e.driverId - 1]!,
       car: {
-        ps: model.ps,
+        ps: car.ps,
         kerbKg: car.kerbKg,
         tyreWidthMm: car.tyreWidthMm,
         layout: model.layout,
@@ -412,7 +412,7 @@ describe('the lap a driver should aim for', () => {
     const car = w.cars[e.carId - 1]!;
     const m = carModels.find((x) => x.id === car.modelId)!;
     const spec = {
-      ps: m.ps,
+      ps: car.ps,
       kerbKg: car.kerbKg,
       tyreWidthMm: car.tyreWidthMm,
       layout: m.layout,

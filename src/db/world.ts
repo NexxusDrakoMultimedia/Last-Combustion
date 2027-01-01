@@ -89,7 +89,7 @@ export function persistWorld(db: Database, world: World): void {
     );
     run(
       'INSERT INTO car_model (id, stable_id, manufacturer_id, name, tier, base_kerb_kg, max_tyre_mm, base_ps, layout, price_new, generation, introduced_year, retired_year) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      carModels.map((m, i) => [
+      world.carModels.map((m, i) => [
         i + 1,
         m.id,
         id(makerId, m.manufacturerId),
@@ -157,7 +157,7 @@ export function persistWorld(db: Database, world: World): void {
       world.drivers.flatMap((d) => ROAD_TYPES.map((type) => [d.id, type, d.affinities[type]])),
     );
     run(
-      'INSERT INTO car (id, car_model_id, chassis_no, plate, plate_state, flag, fans, garage_id, model_year, road_km, race_km, wear, kerb_kg_current, tyre_width_mm) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO car (id, car_model_id, chassis_no, plate, plate_state, flag, fans, garage_id, model_year, road_km, race_km, wear, kerb_kg_current, tyre_width_mm, stock_ps, stock_kerb_kg) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       world.cars.map((c) => [
         c.id,
         id(modelId, c.modelId),
@@ -174,6 +174,8 @@ export function persistWorld(db: Database, world: World): void {
         c.wear,
         c.kerbKg,
         c.tyreWidthMm,
+        c.ps,
+        c.kerbKg,
       ]),
     );
     run(
@@ -288,6 +290,7 @@ export function persistWorld(db: Database, world: World): void {
         x.strength,
       ]),
     );
+    db.run('UPDATE career SET spec_draw = 1');
     db.exec('COMMIT');
   } catch (error) {
     db.exec('ROLLBACK');

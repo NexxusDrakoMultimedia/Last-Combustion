@@ -26,8 +26,8 @@ export function drawCarModels(
         priceNew: Math.round((m.priceNew * (1 - carDraw.leaning.price)) / 100) * 100,
       };
     const kerbKg = Math.round(m.kerbKg * (1 - carDraw.leaning.weight));
-    // A lighter car has a narrower legal tyre.
-    return { ...m, kerbKg, maxTyreMm: Math.min(m.maxTyreMm, equalizerMm(kerbKg, m.layout)) };
+    // A lighter car has a narrower legal tyre; the database holds the model to this formula.
+    return { ...m, kerbKg, maxTyreMm: equalizerMm(kerbKg) };
   });
 }
 

@@ -31,8 +31,7 @@ describe('drawing a career’s cars', () => {
           expect(changed).toHaveLength(1);
           expect(m.ps).toBeGreaterThanOrEqual(base.ps);
           expect(m.kerbKg).toBeLessThanOrEqual(base.kerbKg);
-          if (m.kerbKg < base.kerbKg)
-            expect(m.maxTyreMm).toBeLessThanOrEqual(equalizerMm(m.kerbKg, m.layout));
+          if (m.kerbKg < base.kerbKg) expect(m.maxTyreMm).toBe(equalizerMm(m.kerbKg));
           const seen = moved.get(m.manufacturerId) ?? new Set<string>();
           moved.set(m.manufacturerId, seen.add(changed[0]!));
         });
