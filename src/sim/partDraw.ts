@@ -25,10 +25,17 @@ export function partValue(p: PartData): number {
   return [...MORE, ...LESS].reduce((sum, k) => sum + rates[k] * p[k], 0);
 }
 
-/** Whether a part is at least as good as another of its kind in every figure, better in one, for no more. */
+const GRADE_RANK = { street: 0, sport: 1, race: 2 } as const;
+
+/**
+ * Whether a part makes another of its category pointless: at least as good in every figure for no
+ * more. Within a grade it must also be better in one figure; a lower grade only has to match.
+ */
 export function beats(a: PartData, b: PartData): boolean {
-  if (a.category !== b.category || a.grade !== b.grade || a.price > b.price) return false;
+  if (a.category !== b.category || a.price > b.price) return false;
+  if (GRADE_RANK[a.grade] > GRADE_RANK[b.grade]) return false;
   if (MORE.some((k) => a[k] < b[k]) || LESS.some((k) => a[k] > b[k])) return false;
+  if (a.grade !== b.grade) return true;
   return MORE.some((k) => a[k] > b[k]) || LESS.some((k) => a[k] < b[k]);
 }
 
@@ -83,12 +90,13 @@ export function makerLeanings(
 
 /**
  * A career's parts: the data's, each figure varied from the seed, each maker leaning one way, and
- * the price following what was drawn. No part is left beating another of its category and grade.
+ * the price following what was drawn. No part is left beating another of its
+ * category and grade, and no lower grade matches a higher one for the same money.
  */
 export function drawParts(seed: string | number, base: readonly PartData[] = parts): PartData[] {
   const favours = makerLeanings(seed, base);
   const drawn = base.map((p) => draw(seed, p, favours.get(p.supplierId)!));
-  // Prices only rise, and beating needs a strictly better figure, so this settles.
+  // Prices only rise, and nothing can beat its way back round to itself, so this settles.
   let changed = true;
   while (changed) {
     changed = false;
