@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
 import { beforeAll, describe, expect, it } from 'vitest';
+import { careerParts } from '../../src/db/parts';
 import { createCareer } from '../../src/db/career';
 import { garageFinance } from '../../src/db/finance';
 import { playPrelims } from '../../src/db/prelims';
@@ -56,16 +57,19 @@ describe('fitting a part', () => {
     const [carId, garageId] = entryOf(db);
     const cash = Number(scalar(db, `SELECT cash FROM garage WHERE id = ${garageId}`));
     const kerb = Number(scalar(db, `SELECT kerb_kg_current FROM car WHERE id = ${carId}`));
-    const fit = fitPart(db, garageId, carId, 'forced-induction-sport');
+    const turbo = careerParts(db).get('forced-induction-sport')!;
+    const fit = fitPart(db, garageId, carId, turbo.id);
     expect(fit.replaced).toBeNull();
-    expect(fit.legality).toBe(82);
+    expect(fit.legality).toBe(100 - turbo.legalityCost);
     expect(Number(scalar(db, `SELECT cash FROM garage WHERE id = ${garageId}`))).toBe(
       cash - fit.price,
     );
     expect(garageFinance(db, garageId).byCategory.parts).toBe(-fit.price);
-    expect(scalar(db, `SELECT kerb_kg_current FROM car WHERE id = ${carId}`)).toBe(kerb + 30);
+    expect(scalar(db, `SELECT kerb_kg_current FROM car WHERE id = ${carId}`)).toBe(
+      kerb + turbo.deltaKg,
+    );
     expect(fittedParts(db, carId).map((p) => p.id)).toEqual(['forced-induction-sport']);
-    expect(legalityOf(db, carId)).toBe(82);
+    expect(legalityOf(db, carId)).toBe(100 - turbo.legalityCost);
   });
 
   it('replaces a part in the same category and keeps one per category', () => {
@@ -190,7 +194,9 @@ describe('the upgrade view', () => {
     expect(before.offers.every((o) => !o.fitted && o.price > 0 && o.supplier !== '')).toBe(true);
     expect(before.legality).toBe(100);
     expect(before.scrutineering.legal).toBe(true);
-    const engine = parts.find((p) => p.category === 'engine' && p.grade === 'race')!;
+    const engine = [...careerParts(db).values()].find(
+      (p) => p.category === 'engine' && p.grade === 'race',
+    )!;
     fitPart(db, garageId, carId, engine.id);
     const after = upgradeView(db, garageId, carId);
     expect(after.offers.find((o) => o.part.id === engine.id)!.fitted).toBe(true);

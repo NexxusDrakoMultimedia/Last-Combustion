@@ -9,7 +9,8 @@ import { createNewDatabase, packDatabase, unpackDatabase } from '../../src/db/se
 import { loadSql, type Database, type SqlJsStatic } from '../../src/db/sql';
 import { fitPart } from '../../src/db/upgrades';
 import { persistWorld } from '../../src/db/world';
-import { partPrice, part } from '../../src/sim/upgrades';
+import { careerParts } from '../../src/db/parts';
+import { partPrice } from '../../src/sim/upgrades';
 import { generateWorld } from '../../src/sim/worldgen';
 
 let SQL: SqlJsStatic;
@@ -72,8 +73,10 @@ describe('negotiating a supplier discount', () => {
     // A suspension part (Stahlwerk Dynamik) is cheaper; an engine part (Outback Racing Parts) is not.
     const cheap = fitPart(db, garage, carId, 'suspension-sport');
     const normal = fitPart(db, garage, carId, 'engine-sport');
-    expect(cheap.price).toBe(Math.round(partPrice(part('suspension-sport'), tier as never) * 0.97));
-    expect(normal.price).toBe(partPrice(part('engine-sport'), tier as never));
+    expect(cheap.price).toBe(
+      Math.round(partPrice(careerParts(db).get('suspension-sport')!, tier as never) * 0.97),
+    );
+    expect(normal.price).toBe(partPrice(careerParts(db).get('engine-sport')!, tier as never));
     expect(
       relationshipScore(db, { type: 'garage', id: garage }, { type: 'supplier', id: supplierId }),
     ).toBe(5);

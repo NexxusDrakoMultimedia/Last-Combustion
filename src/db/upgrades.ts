@@ -5,9 +5,7 @@ import {
   fitParts,
   legalityScore,
   maxTyreWidthMm,
-  part,
   partPrice,
-  parts,
   partSuppliers,
   scrutineer,
   type PartCategory,
@@ -19,6 +17,7 @@ import { byTierThenName } from '../sim/companies';
 import { readCareer } from './career';
 import { ensurePartMakers, onBreak, partMakerOffers } from './companies';
 import { partPriceFor } from './deals';
+import { careerParts, PART_COLUMNS, partFromRow } from './parts';
 import { all } from './entries';
 import { partServiceCost } from './repairs';
 
@@ -26,9 +25,9 @@ import { partServiceCost } from './repairs';
 export function fittedParts(db: Database, carId: number): PartData[] {
   return all(
     db,
-    'SELECT p.stable_id FROM car_part cp JOIN part p ON p.id = cp.part_id WHERE cp.car_id = ? ORDER BY cp.id',
+    `SELECT ${PART_COLUMNS} FROM car_part cp JOIN part p ON p.id = cp.part_id JOIN part_supplier ps ON ps.id = p.supplier_id WHERE cp.car_id = ? ORDER BY cp.id`,
     [carId],
-  ).map((r) => part(r.stable_id as string));
+  ).map(partFromRow);
 }
 
 /** A car's road-legality score: 100 for a stock car, less what its parts use. Below zero is illegal. */
@@ -82,7 +81,9 @@ export interface Fitting {
  * go over its legality budget: it is then illegal, and fails scrutineering until fixed.
  */
 export function fitPart(db: Database, garageId: number, carId: number, partId: string): Fitting {
-  const wanted = part(partId);
+  ensurePartMakers(db);
+  const wanted = careerParts(db).get(partId);
+  if (!wanted) throw new Error(`Unknown part "${partId}"`);
   const career = readCareer(db);
   if (!career) throw new Error('There is no career in this database.');
   const date = career.gameDate;
@@ -217,7 +218,7 @@ function sellsTo(away: boolean, fitted: PartData[], wanted: PartData): boolean {
 function offeredParts(db: Database, garageId: number, rows: Map<string, number>): PartData[] {
   const makers = new Map(partSuppliers.map((s) => [s.id, s]));
   const offers = new Map<PartCategory, Set<number>>();
-  return parts
+  return [...careerParts(db).values()]
     .filter((p) => {
       let drawn = offers.get(p.category);
       if (!drawn) offers.set(p.category, (drawn = partMakerOffers(db, garageId, p.category)));
