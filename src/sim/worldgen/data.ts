@@ -101,6 +101,15 @@ export interface NameTheme {
 export const garageThemes = garageThemesJson.themes as Record<string, NameTheme>;
 export const carCategories = carCategoriesJson.categories as Record<string, NameTheme>;
 export const denyCarNames = new Set(carCategoriesJson.denyNames);
+export interface CarNameList {
+  patterns: string[];
+  words: Record<string, string[]>;
+}
+/** Word lists for car maker and model names, by the maker's home country. */
+export const carNameLists = carCategoriesJson.countries as unknown as Record<
+  string,
+  { maker: CarNameList; model: CarNameList }
+>;
 export const nicknameThemes = nicknameThemesJson.themes as Record<string, NameTheme>;
 export const nameLists = namesJson as NameLists;
 

@@ -557,6 +557,553 @@
     "Hobby",
     "Bison",
     "Lucciola",
-    "Billabong"
-  ]
+    "Billabong",
+    "Rafale",
+    "Tourbillon",
+    "Skylark",
+    "Rapier",
+    "Tempest",
+    "Wayfarer",
+    "Baleno",
+    "Maverick",
+    "Cyclone",
+    "Harrier",
+    "Longhorn",
+    "Blacktop",
+    "Falken",
+    "Colt",
+    "Ossa",
+    "Inazuma"
+  ],
+  "countries": {
+    "AU": {
+      "maker": {
+        "patterns": ["{head}{tail}"],
+        "words": {
+          "head": [
+            "Coora",
+            "Billa",
+            "Wirra",
+            "Yarran",
+            "Kalgo",
+            "Marlu",
+            "Tindi",
+            "Quanda",
+            "Brindle",
+            "Mirra",
+            "Goolan",
+            "Tarra"
+          ],
+          "tail": [
+            "mundi",
+            "bidgee",
+            "warra",
+            "loo",
+            "dene",
+            "gong",
+            "rina",
+            "vale",
+            "ndah",
+            "yup",
+            "bri",
+            "kine"
+          ]
+        }
+      },
+      "model": {
+        "patterns": ["{word}", "{word} {code}"],
+        "words": {
+          "word": [
+            "Dustrunner",
+            "Saltpan",
+            "Ironbark",
+            "Scrubfire",
+            "Longhaul",
+            "Heatwave",
+            "Gibber",
+            "Floodway",
+            "Nightbore",
+            "Redline",
+            "Boomgate",
+            "Drylake",
+            "Tailwind",
+            "Backtrack",
+            "Firebreak",
+            "Stockroute"
+          ],
+          "code": ["SX", "GT", "XR", "Ute", "Sport"]
+        }
+      }
+    },
+    "DE": {
+      "maker": {
+        "patterns": ["{head}{tail}"],
+        "words": {
+          "head": [
+            "Adel",
+            "Brock",
+            "Grim",
+            "Hal",
+            "Kron",
+            "Lind",
+            "Reiss",
+            "Nebel",
+            "Wolk",
+            "Eisen",
+            "Rab",
+            "Quell"
+          ],
+          "tail": [
+            "funke",
+            "wacht",
+            "strahl",
+            "pfeil",
+            "kraft",
+            "blitz",
+            "klang",
+            "flug",
+            "zahn",
+            "glut",
+            "kamm",
+            "sturm"
+          ]
+        }
+      },
+      "model": {
+        "patterns": ["{word}", "{word} {code}"],
+        "words": {
+          "word": [
+            "Wirbel",
+            "Kantig",
+            "Steilflug",
+            "Nordwand",
+            "Funkenflug",
+            "Sturzflug",
+            "Eisgrat",
+            "Donnerkeil",
+            "Fernweh",
+            "Klippe",
+            "Schubkraft",
+            "Hochgrat",
+            "Felsnase",
+            "Sausewind",
+            "Glutkern",
+            "Gewitterfront"
+          ],
+          "code": ["RS", "GTS", "Sport", "KS", "S"]
+        }
+      }
+    },
+    "FR": {
+      "maker": {
+        "patterns": ["{head}{tail}"],
+        "words": {
+          "head": [
+            "Auber",
+            "Belv",
+            "Cham",
+            "Dauph",
+            "Esc",
+            "Flor",
+            "Mirab",
+            "Ondel",
+            "Hautev",
+            "Lorm",
+            "Rav",
+            "Sabr"
+          ],
+          "tail": [
+            "ance",
+            "oyant",
+            "elune",
+            "issor",
+            "ivole",
+            "ussant",
+            "ombrage",
+            "ique",
+            "azur",
+            "aube",
+            "elis",
+            "ielle"
+          ]
+        }
+      },
+      "model": {
+        "patterns": ["{word}", "{word} {code}"],
+        "words": {
+          "word": [
+            "Mistralette",
+            "Embrun",
+            "Giboulee",
+            "Escarpe",
+            "Lueur",
+            "Fougue",
+            "Brisant",
+            "Envol",
+            "Crinière",
+            "Sillage",
+            "Zephyrine",
+            "Flamberge",
+            "Ricochet",
+            "Bourrasque",
+            "Etincelle",
+            "Cavalcade"
+          ],
+          "code": ["GT", "Rallye", "S", "Sport", "R"]
+        }
+      }
+    },
+    "GB": {
+      "maker": {
+        "patterns": ["{head}{tail}"],
+        "words": {
+          "head": [
+            "Ald",
+            "Brack",
+            "Coombe",
+            "Dray",
+            "Elm",
+            "Fern",
+            "Hart",
+            "Mallow",
+            "Thorn",
+            "Wyke",
+            "Vale",
+            "Sedge"
+          ],
+          "tail": [
+            "spur",
+            "reach",
+            "vane",
+            "crest",
+            "forge",
+            "gale",
+            "tor",
+            "rook",
+            "strand",
+            "lode",
+            "flint",
+            "shrike"
+          ]
+        }
+      },
+      "model": {
+        "patterns": ["{word}", "{word} {code}"],
+        "words": {
+          "word": [
+            "Bramble",
+            "Cairn",
+            "Tarn",
+            "Gorse",
+            "Quarrel",
+            "Drumlin",
+            "Howler",
+            "Foxfire",
+            "Sleet",
+            "Barrow",
+            "Curlew",
+            "Hedgerow",
+            "Moorfire",
+            "Millrace",
+            "Fellrunner",
+            "Bracken"
+          ],
+          "code": ["GT", "S", "Mk2", "Sport", "R"]
+        }
+      }
+    },
+    "IT": {
+      "maker": {
+        "patterns": ["{head}{tail}"],
+        "words": {
+          "head": [
+            "Bel",
+            "Cor",
+            "Dor",
+            "Fior",
+            "Mont",
+            "Ros",
+            "Vel",
+            "Ser",
+            "Tor",
+            "Lun",
+            "Alt",
+            "Calv"
+          ],
+          "tail": [
+            "vanta",
+            "ora",
+            "iva",
+            "ento",
+            "ixa",
+            "ulo",
+            "erra",
+            "une",
+            "avio",
+            "ylia",
+            "aro",
+            "urra"
+          ]
+        }
+      },
+      "model": {
+        "patterns": ["{word}", "{word} {code}"],
+        "words": {
+          "word": [
+            "Saetta",
+            "Vampata",
+            "Scroscio",
+            "Fiammata",
+            "Rovente",
+            "Guizzo",
+            "Turbine",
+            "Impeto",
+            "Sfrecciata",
+            "Arsura",
+            "Nembo",
+            "Ruggito",
+            "Scatto",
+            "Abbaglio",
+            "Risacca",
+            "Lapillo"
+          ],
+          "code": ["GT", "SS", "Corsa", "R"]
+        }
+      }
+    },
+    "JP": {
+      "maker": {
+        "patterns": ["{head}{tail}"],
+        "words": {
+          "head": [
+            "Aka",
+            "Hoshi",
+            "Kaze",
+            "Kuro",
+            "Midori",
+            "Nami",
+            "Shiro",
+            "Tsuki",
+            "Ginga",
+            "Yuki",
+            "Asa",
+            "Hibi"
+          ],
+          "tail": [
+            "jin",
+            "zen",
+            "rai",
+            "sora",
+            "ryu",
+            "kai",
+            "go",
+            "ren",
+            "haku",
+            "tetsu",
+            "shou",
+            "ha"
+          ]
+        }
+      },
+      "model": {
+        "patterns": ["{word}", "{word} {code}"],
+        "words": {
+          "word": [
+            "Hayate",
+            "Shippu",
+            "Raiden",
+            "Kagero",
+            "Mikazuki",
+            "Tatsumaki",
+            "Ryusei",
+            "Asagiri",
+            "Yukikaze",
+            "Shinonome",
+            "Kirameki",
+            "Nagare",
+            "Tsubasa",
+            "Akatsuki",
+            "Kazahana",
+            "Shiosai"
+          ],
+          "code": ["R", "RS", "Z", "GT", "Type-R"]
+        }
+      }
+    },
+    "KR": {
+      "maker": {
+        "patterns": ["{head}{tail}"],
+        "words": {
+          "head": [
+            "Bora",
+            "Haru",
+            "Sae",
+            "Neo",
+            "Dari",
+            "Mulu",
+            "Gureum",
+            "Cheon",
+            "Nuri",
+            "Areum",
+            "Bich",
+            "Olle"
+          ],
+          "tail": [
+            "bit",
+            "gyeol",
+            "neul",
+            "byeol",
+            "dal",
+            "maru",
+            "ul",
+            "ram",
+            "gaon",
+            "narae",
+            "yul",
+            "rin"
+          ]
+        }
+      },
+      "model": {
+        "patterns": ["{word}", "{word} {code}"],
+        "words": {
+          "word": [
+            "Baram",
+            "Byeol",
+            "Noeul",
+            "Pado",
+            "Haneul",
+            "Saebyeok",
+            "Yeoul",
+            "Bitgal",
+            "Sonagi",
+            "Dalbit",
+            "Hanbit",
+            "Maru",
+            "Narae",
+            "Garam",
+            "Ondal",
+            "Kkachi"
+          ],
+          "code": ["S", "GT", "Sport", "N2", "R"]
+        }
+      }
+    },
+    "SE": {
+      "maker": {
+        "patterns": ["{head}{tail}"],
+        "words": {
+          "head": [
+            "Alv",
+            "Berg",
+            "Dal",
+            "Frost",
+            "Gran",
+            "Holm",
+            "Lunn",
+            "Nord",
+            "Sjo",
+            "Vind",
+            "Ek",
+            "Sten"
+          ],
+          "tail": [
+            "pil",
+            "kraft",
+            "flamma",
+            "spjut",
+            "virvel",
+            "blixt",
+            "gnista",
+            "ljus",
+            "vinge",
+            "klo",
+            "kil",
+            "sken"
+          ]
+        }
+      },
+      "model": {
+        "patterns": ["{word}", "{word} {code}"],
+        "words": {
+          "word": [
+            "Frostnatt",
+            "Vargavinter",
+            "Isbrytare",
+            "Midsol",
+            "Skare",
+            "Kallbris",
+            "Drivsno",
+            "Rimfrost",
+            "Bergtroll",
+            "Stormsteg",
+            "Kvallsol",
+            "Tjale",
+            "Vinge",
+            "Myrsken",
+            "Senvinter"
+          ],
+          "code": ["R", "GT", "S", "Sport", "X"]
+        }
+      }
+    },
+    "US": {
+      "maker": {
+        "patterns": ["{head}{tail}"],
+        "words": {
+          "head": [
+            "Bar",
+            "Cal",
+            "Dex",
+            "Hol",
+            "Jett",
+            "Mar",
+            "Rook",
+            "Rush",
+            "Tal",
+            "Vex",
+            "Brant",
+            "Dunn"
+          ],
+          "tail": [
+            "line",
+            "ridge",
+            "trail",
+            "peak",
+            "run",
+            "forge",
+            "wind",
+            "rise",
+            "vault",
+            "flare",
+            "drift"
+          ]
+        }
+      },
+      "model": {
+        "patterns": ["{word}", "{word} {code}"],
+        "words": {
+          "word": [
+            "Rampart",
+            "Thunderhead",
+            "Outrider",
+            "Flashpoint",
+            "Dustdevil",
+            "Ironside",
+            "Sidewinder",
+            "Goldrush",
+            "Wildcard",
+            "Hellbender",
+            "Roadhouse",
+            "Flashflood",
+            "Switchback",
+            "Gulchfire",
+            "Whiteout",
+            "Hardscrabble"
+          ],
+          "code": ["SS", "GT", "RT", "Boss", "X"]
+        }
+      }
+    }
+  }
 }
