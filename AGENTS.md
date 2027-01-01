@@ -11,7 +11,7 @@ Guidance for AI coding agents (and a quick reference for people) working on **La
 
 ## Setup and commands
 
-Node 22 and pnpm 10 (`corepack enable`).
+Node 26 and pnpm 10 (`npm install -g corepack`, then `corepack enable`: Node 26 no longer ships Corepack).
 
 ```bash
 pnpm install --frozen-lockfile   # install exactly what the lockfile says
@@ -85,7 +85,7 @@ Before you commit, run at least `pnpm lint && pnpm typecheck && pnpm test`. CI r
 
 ## Known gotchas
 
-- TypeScript is pinned to 6.x because `typescript-eslint` does not support 7.0 yet (`docs/adr/0003-typescript-6-for-now.md`).
+- TypeScript 7.1 (`tsc`, installed as `@typescript/native`) type-checks and builds; the `typescript` package is TypeScript 6, only for ESLint. Temporary: finish the move when `typescript-eslint` fully supports 7 (`docs/adr/0004-typescript-7-beside-typescript-6.md`).
 - `eslint-plugin-jsx-a11y` declares support only up to ESLint 9 but works with ESLint 10; expect a peer-dependency warning.
 - The public mapping services (OpenStreetMap routing) may be blocked in sandboxed environments; `tools/routes` needs network access to them.
 - The course outlines in `data/courses/outlines.json` are derived from OpenStreetMap data (ODbL) and carry an attribution in `CREDITS.md`.

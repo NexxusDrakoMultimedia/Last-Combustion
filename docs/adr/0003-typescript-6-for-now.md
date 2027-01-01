@@ -1,6 +1,6 @@
 # 3. Stay on TypeScript 6 until typescript-eslint supports 7
 
-- Status: accepted
+- Status: superseded by [ADR 0004](0004-typescript-7-beside-typescript-6.md)
 - Date: 2026-11-02
 
 ## Context
