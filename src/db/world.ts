@@ -14,6 +14,7 @@ export function persistWorld(db: Database, world: World): void {
   const placeId = new Map(places.map((p, i) => [p.id, i + 1]));
   const makerId = new Map(manufacturers.map((m, i) => [m.id, i + 1]));
   const names = nameCars(world.seed);
+  const chassisPrefix = (model: string) => model.split(' ')[0]!.slice(0, 3).toUpperCase();
   const modelId = new Map(carModels.map((m, i) => [m.id, i + 1]));
   const courseId = new Map(courses.map((c, i) => [c.id, i + 1]));
   const seasonId = 1;
@@ -159,7 +160,8 @@ export function persistWorld(db: Database, world: World): void {
       world.cars.map((c) => [
         c.id,
         id(modelId, c.modelId),
-        c.chassisNo,
+        // World generation cannot know the career's names, so the maker's letters are set here.
+        c.chassisNo.replace(/^LC-[^-]+/, `LC-${chassisPrefix(names.models.get(c.modelId)!)}`),
         c.plate,
         c.plateState,
         c.flag,

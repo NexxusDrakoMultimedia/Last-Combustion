@@ -59,6 +59,19 @@ const sendAway = (db: Database, id: number) =>
     [id],
   );
 
+describe('chassis numbers in a new world', () => {
+  it("start with the maker's name as the career has it", () => {
+    const { db } = fresh('chassis');
+    const rows = db.exec(
+      'SELECT c.chassis_no, m.name FROM car c JOIN car_model m ON m.id = c.car_model_id',
+    )[0]!.values;
+    for (const [chassis, name] of rows)
+      expect(String(chassis).split('-')[1]).toBe(
+        String(name).split(' ')[0]!.slice(0, 3).toUpperCase(),
+      );
+  });
+});
+
 describe('car makers taking breaks', () => {
   it('come and go, never for good, always leaving a starter car to buy', () => {
     const { db } = fresh();

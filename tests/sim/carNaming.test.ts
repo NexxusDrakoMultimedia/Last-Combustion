@@ -69,4 +69,43 @@ describe('car names from the seed', () => {
       expect(combos(lists.model), country).toBeGreaterThanOrEqual(models.length * 4);
     }
   });
+
+  it('holds no word the review found to be a real car, brand or surname, or a rude name', () => {
+    const banned = [
+      'rafale',
+      'tourbillon',
+      'skylark',
+      'rapier',
+      'tempest',
+      'wayfarer',
+      'baleno',
+      'maverick',
+      'cyclone',
+      'harrier',
+      'longhorn',
+      'blacktop',
+      'skyjack',
+      'aubade',
+      'inazuma',
+      'hibiki',
+      'mirae',
+      'blitzer',
+      'falken',
+      'colt',
+      'ossa',
+    ];
+    const words = Object.values(carNameLists).flatMap((lists) =>
+      [lists.maker, lists.model].flatMap((l) => Object.values(l.words).flat()),
+    );
+    for (const word of words) expect(banned).not.toContain(word.toLowerCase());
+    const makers = Object.values(carNameLists).flatMap((l) =>
+      l.maker.words.head!.flatMap((head) =>
+        l.maker.words.tail!.map((t) => (head + t).toLowerCase()),
+      ),
+    );
+    for (const name of makers)
+      expect(name).not.toMatch(
+        /fart|saliva|belova|serova|fiorenza|holgate|margate|jettstar|talbolt|barcrest/,
+      );
+  });
 });

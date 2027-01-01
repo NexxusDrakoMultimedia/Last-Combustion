@@ -557,7 +557,23 @@
     "Hobby",
     "Bison",
     "Lucciola",
-    "Billabong"
+    "Billabong",
+    "Rafale",
+    "Tourbillon",
+    "Skylark",
+    "Rapier",
+    "Tempest",
+    "Wayfarer",
+    "Baleno",
+    "Maverick",
+    "Cyclone",
+    "Harrier",
+    "Longhorn",
+    "Blacktop",
+    "Falken",
+    "Colt",
+    "Ossa",
+    "Inazuma"
   ],
   "countries": {
     "AU": {
@@ -573,10 +589,10 @@
             "Marlu",
             "Tindi",
             "Quanda",
-            "Ossa",
             "Brindle",
             "Mirra",
-            "Goolan"
+            "Goolan",
+            "Tarra"
           ],
           "tail": [
             "mundi",
@@ -626,7 +642,6 @@
           "head": [
             "Adel",
             "Brock",
-            "Falken",
             "Grim",
             "Hal",
             "Kron",
@@ -635,7 +650,8 @@
             "Nebel",
             "Wolk",
             "Eisen",
-            "Rab"
+            "Rab",
+            "Quell"
           ],
           "tail": [
             "funke",
@@ -657,7 +673,6 @@
         "patterns": ["{word}", "{word} {code}"],
         "words": {
           "word": [
-            "Blitzer",
             "Wirbel",
             "Kantig",
             "Steilflug",
@@ -672,7 +687,8 @@
             "Hochgrat",
             "Felsnase",
             "Sausewind",
-            "Glutkern"
+            "Glutkern",
+            "Gewitterfront"
           ],
           "code": ["RS", "GTS", "Sport", "KS", "S"]
         }
@@ -691,10 +707,10 @@
             "Flor",
             "Mirab",
             "Ondel",
-            "Ravi",
-            "Sable",
             "Hautev",
-            "Lorm"
+            "Lorm",
+            "Rav",
+            "Sabr"
           ],
           "tail": [
             "ance",
@@ -717,21 +733,21 @@
         "words": {
           "word": [
             "Mistralette",
-            "Rafale",
             "Embrun",
             "Giboulee",
-            "Tourbillon",
             "Escarpe",
             "Lueur",
             "Fougue",
             "Brisant",
             "Envol",
             "Crinière",
-            "Aubade",
             "Sillage",
             "Zephyrine",
             "Flamberge",
-            "Ricochet"
+            "Ricochet",
+            "Bourrasque",
+            "Etincelle",
+            "Cavalcade"
           ],
           "code": ["GT", "Rallye", "S", "Sport", "R"]
         }
@@ -779,17 +795,18 @@
             "Cairn",
             "Tarn",
             "Gorse",
-            "Skylark",
             "Quarrel",
-            "Rapier",
-            "Tempest",
             "Drumlin",
             "Howler",
             "Foxfire",
             "Sleet",
             "Barrow",
             "Curlew",
-            "Wayfarer"
+            "Hedgerow",
+            "Moorfire",
+            "Millrace",
+            "Fellrunner",
+            "Bracken"
           ],
           "code": ["GT", "S", "Mk2", "Sport", "R"]
         }
@@ -800,18 +817,18 @@
         "patterns": ["{head}{tail}"],
         "words": {
           "head": [
-            "Alta",
             "Bel",
             "Cor",
             "Dor",
             "Fior",
-            "Lu",
             "Mont",
             "Ros",
-            "Sal",
             "Vel",
             "Ser",
-            "Tor"
+            "Tor",
+            "Lun",
+            "Alt",
+            "Calv"
           ],
           "tail": [
             "vanta",
@@ -819,13 +836,13 @@
             "iva",
             "ento",
             "ixa",
-            "enza",
             "ulo",
             "erra",
-            "ova",
             "une",
             "avio",
-            "ylia"
+            "ylia",
+            "aro",
+            "urra"
           ]
         }
       },
@@ -838,7 +855,6 @@
             "Scroscio",
             "Fiammata",
             "Rovente",
-            "Baleno",
             "Guizzo",
             "Turbine",
             "Impeto",
@@ -848,7 +864,8 @@
             "Ruggito",
             "Scatto",
             "Abbaglio",
-            "Risacca"
+            "Risacca",
+            "Lapillo"
           ],
           "code": ["GT", "SS", "Corsa", "R"]
         }
@@ -896,18 +913,18 @@
             "Shippu",
             "Raiden",
             "Kagero",
-            "Inazuma",
             "Mikazuki",
             "Tatsumaki",
             "Ryusei",
             "Asagiri",
             "Yukikaze",
-            "Hibiki",
             "Shinonome",
             "Kirameki",
             "Nagare",
             "Tsubasa",
-            "Akatsuki"
+            "Akatsuki",
+            "Kazahana",
+            "Shiosai"
           ],
           "code": ["R", "RS", "Z", "GT", "Type-R"]
         }
@@ -958,7 +975,6 @@
             "Haneul",
             "Saebyeok",
             "Yeoul",
-            "Mirae",
             "Bitgal",
             "Sonagi",
             "Dalbit",
@@ -966,7 +982,8 @@
             "Maru",
             "Narae",
             "Garam",
-            "Ondal"
+            "Ondal",
+            "Kkachi"
           ],
           "code": ["S", "GT", "Sport", "N2", "R"]
         }
@@ -1002,7 +1019,7 @@
             "vinge",
             "klo",
             "kil",
-            "fart"
+            "sken"
           ]
         }
       },
@@ -1046,7 +1063,7 @@
             "Tal",
             "Vex",
             "Brant",
-            "Colt"
+            "Dunn"
           ],
           "tail": [
             "line",
@@ -1054,13 +1071,12 @@
             "trail",
             "peak",
             "run",
-            "star",
-            "bolt",
-            "crest",
-            "gate",
             "forge",
             "wind",
-            "rise"
+            "rise",
+            "vault",
+            "flare",
+            "drift"
           ]
         }
       },
@@ -1074,16 +1090,16 @@
             "Flashpoint",
             "Dustdevil",
             "Ironside",
-            "Longhorn",
-            "Maverick",
             "Sidewinder",
-            "Blacktop",
             "Goldrush",
-            "Cyclone",
             "Wildcard",
             "Hellbender",
             "Roadhouse",
-            "Skyjack"
+            "Flashflood",
+            "Switchback",
+            "Gulchfire",
+            "Whiteout",
+            "Hardscrabble"
           ],
           "code": ["SS", "GT", "RT", "Boss", "X"]
         }
