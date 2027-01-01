@@ -77,7 +77,8 @@ function stripComments(source: string): string {
 
 /** Reads headings, paragraphs, bullet lists and tables from Markdown. Comments and anything else are skipped. */
 export function parseMarkdown(source: string): Block[] {
-  const lines = stripComments(source).split('\n');
+  // Split on both line endings: a stray `\r` stops `(.*)$` matching, which would stall a list.
+  const lines = stripComments(source).split(/\r?\n/);
   const blocks: Block[] = [];
   let i = 0;
   while (i < lines.length) {
