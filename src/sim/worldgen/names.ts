@@ -9,6 +9,7 @@ import {
   denyCarNames,
   excludedFlags,
   flagNames,
+  flagRegions,
   garageThemes,
   nameLists,
   nicknameThemes,
@@ -26,9 +27,14 @@ export function pickNationality(rng: RandomStream): string {
   );
 }
 
+/** Flags that come into use only when their region splits away, so no new garage can fly them. */
+const SPLIT_FLAGS = new Set(
+  Object.values(flagRegions).flatMap((r) => Object.values(r.places).map((p) => p.key)),
+);
+
 /** Every flag a garage may fly except the host country's, for the foreign wildcard. */
 const WILDCARD_FLAGS = Object.keys(flagNames)
-  .filter((code) => code !== HOST_COUNTRY && !excludedFlags.has(code))
+  .filter((code) => code !== HOST_COUNTRY && !excludedFlags.has(code) && !SPLIT_FLAGS.has(code))
   .sort();
 
 /** A nationality other than the host country, weighted the same way, for a garage that flies a foreign flag. */
