@@ -46,7 +46,7 @@ describe('the catalogue in a career', () => {
   it('is stored with the world', () => {
     const db = newCareer();
     expect(scalar(db, 'SELECT COUNT(*) FROM part')).toBe(parts.length);
-    expect(scalar(db, 'SELECT COUNT(*) FROM part_supplier')).toBe(6);
+    expect(scalar(db, 'SELECT COUNT(*) FROM part_supplier')).toBe(26);
   });
 });
 
