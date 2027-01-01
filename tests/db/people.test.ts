@@ -194,7 +194,7 @@ describe('a person’s profile', () => {
       role: 'finance_director',
       // The player's own people are exact.
       skill: { owned: true, knowledge: 100, reading: { kind: 'exact', value: 70 } },
-      salary: 100_000,
+      salary: { low: 100_000, high: 100_000 },
       employed: false,
       contractEnds: 2033,
       leftReason: 'poached',
@@ -215,7 +215,7 @@ describe('a person’s profile', () => {
       name: 'Crew Person',
       role: 'mechanic',
       skill: { owned: true, knowledge: 100, reading: { kind: 'exact', value: 55 } },
-      wagePerWeek: 800,
+      wagePerWeek: { low: 800, high: 800 },
       hiredOn: '2031-02-01',
       leftOn: null,
     });

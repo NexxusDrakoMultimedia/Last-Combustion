@@ -1,16 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
+import * as fc from 'fast-check';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { createCareer } from '../../src/db/career';
 import { readGarageById } from '../../src/db/knowledge';
-import { personProfile } from '../../src/db/people';
+import { personProfile, type PersonProfile } from '../../src/db/people';
 import { foundPlayerGarage, type OwnerSetup } from '../../src/db/player';
 import { garageProfile } from '../../src/db/registry';
 import { assignScout, hireScout } from '../../src/db/scouts';
 import { createNewDatabase } from '../../src/db/session';
 import { loadSql, type Database, type SqlJsStatic } from '../../src/db/sql';
 import { persistWorld } from '../../src/db/world';
-import type { Reading } from '../../src/sim/scouting';
+import { fairSalaryFor } from '../../src/sim/executives';
+import { bandRange, scoutWageFor, type Reading } from '../../src/sim/scouting';
+import { wageFor } from '../../src/sim/staff';
 import { fameFromFans, generateWorld } from '../../src/sim/worldgen';
 
 let SQL: SqlJsStatic;
@@ -135,5 +138,64 @@ describe('the skill of a garage’s people', () => {
     const q = personProfile(db, 'executive', mine);
     if (q.kind !== 'executive') throw new Error('expected an executive');
     expect(q.skill).toMatchObject({ owned: true, reading: { kind: 'exact', value: 61 } });
+  });
+});
+
+describe('what a garage’s people are paid', () => {
+  // Pay is a straight formula of skill, so an exact figure would give the skill away.
+  const paid = [
+    { kind: 'executive', table: 'executive', column: 'salary', pay: fairSalaryFor },
+    { kind: 'staff', table: 'staff', column: 'wage_per_week', pay: wageFor },
+    { kind: 'scout', table: 'scout', column: 'wage_per_year', pay: scoutWageFor },
+  ] as const;
+  const shown = (p: PersonProfile) => {
+    if (p.kind === 'executive') return { skill: p.skill, pay: p.salary };
+    if (p.kind === 'staff') return { skill: p.skill, pay: p.wagePerWeek };
+    if (p.kind === 'scout') return { skill: p.skill, pay: p.wagePerYear };
+    throw new Error(`a ${p.kind} is not paid`);
+  };
+  const firstAt = (db: Database, table: string, column: string, garageId: number) => {
+    const row = db.exec(
+      `SELECT id, ${column} FROM ${table} WHERE garage_id = ${garageId} ORDER BY id LIMIT 1`,
+    )[0]!.values[0]!;
+    return { id: Number(row[0]), truth: Number(row[1]) };
+  };
+
+  it('says no more about another garage’s people than their skill does', () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 0, max: 10_000 }), (n) => {
+        const { db, rival } = fresh(`fog-pay-${n}`);
+        garageProfile(db, rival); // gives a computer garage its business
+        for (const { kind, table, column, pay } of paid) {
+          const { id, truth } = firstAt(db, table, column, rival);
+          const p = shown(personProfile(db, kind, id));
+          const r = p.skill.reading;
+          if (r.kind === 'exact') continue;
+          const skill = r.kind === 'range' ? r : bandRange(r.band);
+          expect(p.pay).toEqual({ low: pay(skill.low), high: pay(skill.high) });
+          expect(p.pay.low).toBeLessThan(p.pay.high);
+          expect(truth).toBeGreaterThanOrEqual(p.pay.low);
+          expect(truth).toBeLessThanOrEqual(p.pay.high);
+        }
+      }),
+      { numRuns: 5, seed: 31 },
+    );
+  });
+
+  it('is exact for the player’s own people', () => {
+    const { db, garageId } = fresh('fog-pay-own');
+    db.run(
+      "INSERT INTO executive (garage_id, role, name, birth_year, skill, status, salary, start_year, end_year, hired_on) VALUES (?, 'finance_director', 'Mine', 1980, 61, 'employed', 100000, 2031, 2033, '2031-02-01')",
+      [garageId],
+    );
+    db.run(
+      "INSERT INTO staff (garage_id, role, name, skill, wage_per_week, hired_on) VALUES (?, 'mechanic', 'Mine', 61, 555, '2031-02-01')",
+      [garageId],
+    );
+    hireScout(db, garageId, 0, 'drivers');
+    for (const { kind, table, column } of paid) {
+      const { id, truth } = firstAt(db, table, column, garageId);
+      expect(shown(personProfile(db, kind, id)).pay).toEqual({ low: truth, high: truth });
+    }
   });
 });

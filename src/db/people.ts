@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
-import { knowledgeContext, readCandidateSkill, readStaffSkill } from './knowledge';
-import type { AmountRange, Reading } from '../sim/scouting';
+import { askFromSkill, knowledgeContext, readCandidateSkill, readStaffSkill } from './knowledge';
+import { fairSalaryFor } from '../sim/executives';
+import { scoutWageFor, type AmountRange, type Reading } from '../sim/scouting';
+import { wageFor } from '../sim/staff';
 import { spanMidpoint, type Span } from '../sim/capfog';
 import { holdingSighter } from './captable';
 import type { Database } from 'sql.js';
@@ -261,7 +263,8 @@ export interface ExecutiveProfile {
   age: number;
   /** What the player reads of their skill: exact at their own garage, otherwise behind the fog. */
   skill: SkillReading;
-  salary: number;
+  /** Their salary a year, worked from the skill reading: one amount once the skill is exact. */
+  salary: AmountRange;
   employed: boolean;
   hiredOn: string | null;
   contractEnds: number | null;
@@ -280,7 +283,8 @@ export interface StaffProfile {
   role: string;
   garage: GarageRef;
   skill: SkillReading;
-  wagePerWeek: number;
+  /** Their weekly wage, worked from the skill reading: one amount once the skill is exact. */
+  wagePerWeek: AmountRange;
   hiredOn: string;
   leftOn: string | null;
   /** Morale now, 0 to 100, or null once they have left. */
@@ -299,7 +303,8 @@ export interface ScoutProfile {
   /** What the player reads of their skill: exact for the player's own scouts. */
   skill: { reading: Reading; knowledge: number; owned: boolean };
   focus: string;
-  wagePerYear: number;
+  /** Their yearly wage, worked from the skill reading: one amount once the skill is exact. */
+  wagePerYear: AmountRange;
   hiredOn: string;
   leftOn: string | null;
   leftReason: string | null;
@@ -521,6 +526,7 @@ export function personProfile(db: Database, kind: PersonKind, id: number): Perso
       [id],
     )[0];
     if (!r) throw new Error(`There is no executive ${id}.`);
+    const skill = executiveSkill(db, r, id);
     return {
       kind,
       id,
@@ -528,8 +534,8 @@ export function personProfile(db: Database, kind: PersonKind, id: number): Perso
       role: r.role as ExecutiveRole,
       garage: { id: r.garage_id as number, name: r.garage as string },
       age: yearOf(db) - (r.birth_year as number),
-      skill: executiveSkill(db, r, id),
-      salary: r.salary as number,
+      skill,
+      salary: askFromSkill(skill.reading, r.salary as number, fairSalaryFor),
       employed: r.status === 'employed',
       hiredOn: (r.hired_on as string | null) ?? null,
       contractEnds: (r.end_year as number | null) ?? null,
@@ -546,14 +552,15 @@ export function personProfile(db: Database, kind: PersonKind, id: number): Perso
       [id],
     )[0];
     if (!r) throw new Error(`There is no staff member ${id}.`);
+    const skill = readStaffSkill(db, r.garage_id as number, 'staff', id, r.skill as number);
     return {
       kind,
       id,
       name: r.name as string,
       role: r.role as string,
       garage: { id: r.garage_id as number, name: r.garage as string },
-      skill: readStaffSkill(db, r.garage_id as number, 'staff', id, r.skill as number),
-      wagePerWeek: r.wage_per_week as number,
+      skill,
+      wagePerWeek: askFromSkill(skill.reading, r.wage_per_week as number, wageFor),
       hiredOn: r.hired_on as string,
       leftOn: (r.left_on as string | null) ?? null,
       morale: r.left_on === null ? (r.morale as number) : null,
@@ -569,15 +576,16 @@ export function personProfile(db: Database, kind: PersonKind, id: number): Perso
     if (!r) throw new Error(`There is no scout ${id}.`);
     const leftOn = (r.left_on as string | null) ?? null;
     const leftYear = leftOn ? Number(leftOn.slice(0, 4)) : yearOf(db);
+    const skill = readStaffSkill(db, r.garage_id as number, 'scout', id, r.skill as number);
     return {
       kind,
       id,
       name: r.name as string,
       garage: { id: r.garage_id as number, name: r.garage as string },
       age: leftYear - (r.birth_year as number),
-      skill: readStaffSkill(db, r.garage_id as number, 'scout', id, r.skill as number),
+      skill,
       focus: r.focus as string,
-      wagePerYear: r.wage_per_year as number,
+      wagePerYear: askFromSkill(skill.reading, r.wage_per_year as number, scoutWageFor),
       hiredOn: r.hired_on as string,
       leftOn,
       leftReason: (r.left_reason as string | null) ?? null,

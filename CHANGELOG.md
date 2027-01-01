@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 - You can now hire executives from the job market: people let go or out of contract, listed beside the newcomers for each role.
 
+### Fixed
+
+- The Registry no longer gives away the skill of another garage's executives, mechanics and scouts through their pay. Their salary or wage is now a range that narrows with what you know, as their skill does. Your own people stay exact.
+
 ## [0.3.2] - 2027-01-01
 
 **Saves from 0.3.0 and 0.3.1 load and carry on, with the car models renamed. Once saved in 0.3.2 they cannot be opened in an earlier version.**
