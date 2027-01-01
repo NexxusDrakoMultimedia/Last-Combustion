@@ -358,6 +358,10 @@
       "weekDays": 7
     }
   },
+  "carDraw": {
+    "leaning": { "power": 0.03, "weight": 0.02, "price": 0.03 },
+    "yearSpread": 0.02
+  },
   "upgrades": {
     "draw": {
       "spread": 0.15,
