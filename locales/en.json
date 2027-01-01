@@ -1099,6 +1099,7 @@
   "dealer.newTitle": "New cars",
   "dealer.newIntro": "Every model on sale this year, at the list price less any deal your garage has with the manufacturer. A car maker that is out of the series for a while is not listed.",
   "dealer.maker": "{maker}, {tier}",
+  "dealer.figures": "· {ps} PS, {kg} kg",
   "dealer.tier.starter": "starter",
   "dealer.tier.mid": "mid-range",
   "dealer.tier.premium": "premium",

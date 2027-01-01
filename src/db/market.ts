@@ -69,6 +69,9 @@ export interface DealerOffer {
   name: string;
   maker: string;
   tier: string;
+  /** Factory power and kerb weight of the car bought now. */
+  ps: number;
+  kerbKg: number;
   /** The list price. */
   listPrice: number;
   /** What this garage pays after any manufacturer deal. */
@@ -80,21 +83,35 @@ export function dealerOffers(db: Database, garageId: number): DealerOffer[] {
   const year = yearOf(db);
   return all(
     db,
-    `SELECT m.id, m.name, m.tier, m.price_new, m.manufacturer_id, m.introduced_year, m.retired_year, f.name AS maker
+    `SELECT m.id, m.stable_id, m.name, m.tier, m.price_new, m.base_ps, m.base_kerb_kg, m.manufacturer_id, m.introduced_year, m.retired_year, f.name AS maker
        FROM car_model m JOIN manufacturer f ON f.id = m.manufacturer_id ORDER BY m.price_new, m.id`,
   )
     .filter((m) => dealerSells(db, m, year))
-    .map((m) => ({
-      modelId: m.id as number,
-      name: m.name as string,
-      maker: m.maker as string,
-      tier: m.tier as string,
-      listPrice: m.price_new as number,
-      price: newCarPrice(
-        m.price_new as number,
-        activeDiscount(db, 'manufacturer', garageId, m.manufacturer_id as number, year),
-      ),
-    }));
+    .map((m) => {
+      const { ps, kerbKg } = stockFigures(
+        db,
+        {
+          stableId: m.stable_id as string,
+          tier: m.tier as string,
+          ps: m.base_ps as number,
+          kerbKg: m.base_kerb_kg as number,
+        },
+        year,
+      );
+      return {
+        modelId: m.id as number,
+        name: m.name as string,
+        maker: m.maker as string,
+        tier: m.tier as string,
+        ps,
+        kerbKg,
+        listPrice: m.price_new as number,
+        price: newCarPrice(
+          m.price_new as number,
+          activeDiscount(db, 'manufacturer', garageId, m.manufacturer_id as number, year),
+        ),
+      };
+    });
 }
 
 /** What a dealer would pay for a car now (a share of its value). */

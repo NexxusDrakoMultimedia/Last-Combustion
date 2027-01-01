@@ -27,6 +27,9 @@ export function DealerSection({ locked }: { locked: boolean }) {
                 <span className="font-medium">{d.name}</span>{' '}
                 <span className="text-lc-dim">
                   {t('dealer.maker', { maker: d.maker, tier: t(`dealer.tier.${d.tier}` as never) })}
+                </span>{' '}
+                <span className="lc-num text-lc-dim">
+                  {t('dealer.figures', { ps: d.ps, kg: d.kerbKg })}
                 </span>
               </span>
               <span className="flex items-center gap-2">
