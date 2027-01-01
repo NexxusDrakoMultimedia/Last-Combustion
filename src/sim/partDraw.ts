@@ -1,0 +1,91 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: Nexxus Drako Multimedia
+import { createRng } from './rng';
+import { parts, type PartData } from './upgrades';
+import { upgradeBalance } from './worldgen/data';
+
+const { spread, leaning, rates } = upgradeBalance.draw;
+
+const LEANINGS = ['power', 'weight', 'handling', 'legality', 'price'] as const;
+type Leaning = (typeof LEANINGS)[number];
+
+/** Figures where more is better, and where less is better. */
+const MORE = ['psPct', 'deltaGrip', 'deltaHandling', 'deltaTraction', 'tyreMm'] as const;
+const LESS = ['deltaKg', 'legalityCost'] as const;
+
+/** What a part's figures are worth together, at the exchange rates in the balance data. */
+export function partValue(p: PartData): number {
+  return [...MORE, ...LESS].reduce((sum, k) => sum + rates[k] * p[k], 0);
+}
+
+/** Whether a part is at least as good as another of its kind in every figure, better in one, for no more. */
+export function beats(a: PartData, b: PartData): boolean {
+  if (a.category !== b.category || a.grade !== b.grade || a.price > b.price) return false;
+  if (MORE.some((k) => a[k] < b[k]) || LESS.some((k) => a[k] > b[k])) return false;
+  return MORE.some((k) => a[k] > b[k]) || LESS.some((k) => a[k] < b[k]);
+}
+
+const to3 = (n: number) => Math.round(n * 1000) / 1000;
+const toTen = (n: number) => Math.max(10, Math.round(n / 10) * 10);
+
+function draw(seed: string | number, base: PartData, favours: Leaning): PartData {
+  const rng = createRng(seed).stream(`parts:draw:${base.id}`);
+  const steps = Math.round(spread * 1000);
+  const vary = (n: number) => n * (1 + rng.int(-steps, steps) / 1000);
+  // Every figure draws, zero or not, so adding a figure to one part does not move the others.
+  const p: PartData = {
+    ...base,
+    psPct: vary(base.psPct),
+    deltaKg: vary(base.deltaKg),
+    deltaGrip: vary(base.deltaGrip),
+    deltaHandling: vary(base.deltaHandling),
+    deltaTraction: vary(base.deltaTraction),
+    tyreMm: vary(base.tyreMm),
+    legalityCost: vary(base.legalityCost),
+  };
+  if (favours === 'power') p.psPct *= 1 + leaning;
+  if (favours === 'weight') p.deltaKg *= p.deltaKg < 0 ? 1 + leaning : 1 - leaning;
+  if (favours === 'handling') p.deltaHandling *= 1 + leaning;
+  if (favours === 'legality') p.legalityCost *= 1 - leaning;
+  p.psPct = to3(p.psPct);
+  p.deltaGrip = to3(p.deltaGrip);
+  p.deltaHandling = to3(p.deltaHandling);
+  p.deltaTraction = to3(p.deltaTraction);
+  p.deltaKg = Math.round(p.deltaKg) || 0;
+  p.tyreMm = Math.round(p.tyreMm);
+  p.legalityCost = Math.max(0, Math.round(p.legalityCost));
+  const discount = favours === 'price' ? 1 - leaning : 1;
+  p.price = toTen((base.price * discount * partValue(p)) / partValue(base));
+  return p;
+}
+
+/**
+ * A career's parts: the data's, each figure varied from the seed, each maker leaning one way, and
+ * the price following what was drawn. No part is left beating another of its category and grade.
+ */
+export function drawParts(seed: string | number, base: readonly PartData[] = parts): PartData[] {
+  const rng = createRng(seed);
+  const favours = new Map<string, Leaning>();
+  const drawn = base.map((p) => {
+    let lean = favours.get(p.supplierId);
+    if (!lean) {
+      lean = rng.stream(`parts:leaning:${p.supplierId}`).pick(LEANINGS);
+      favours.set(p.supplierId, lean);
+    }
+    return draw(seed, p, lean);
+  });
+  // Prices only rise, and beating needs a strictly better figure, so this settles.
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const a of drawn) {
+      for (const b of drawn) {
+        if (a !== b && beats(a, b)) {
+          a.price = b.price + 10;
+          changed = true;
+        }
+      }
+    }
+  }
+  return drawn;
+}

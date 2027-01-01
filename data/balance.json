@@ -359,6 +359,19 @@
     }
   },
   "upgrades": {
+    "draw": {
+      "spread": 0.15,
+      "leaning": 0.08,
+      "rates": {
+        "psPct": 100,
+        "deltaGrip": 100,
+        "deltaHandling": 100,
+        "deltaTraction": 100,
+        "deltaKg": -0.1,
+        "tyreMm": 0.1,
+        "legalityCost": -0.05
+      }
+    },
     "legalityBudget": 100,
     "categories": [
       "engine",
