@@ -114,6 +114,10 @@ async function importSdk(): Promise<GameAnalyticsSdk> {
   });
 }
 
+/** GameAnalytics asks for no more than this many error events in one launch, and blocks games that flood it. */
+const MAX_ERRORS = 10;
+
+let errorsSent = 0;
 let loaded: Promise<GameAnalyticsSdk> | undefined;
 let sink: TelemetrySink | undefined;
 /** Whether the visitor allows it now: they can change their mind while the SDK is being fetched. */
@@ -155,7 +159,9 @@ export function startGameAnalytics(
     send(event) {
       void loaded
         ?.then((sdk) => {
-          if (allowed) createGameAnalyticsSink(sdk).send(event);
+          if (!allowed) return;
+          if (event.kind === 'error' && ++errorsSent > MAX_ERRORS) return;
+          createGameAnalyticsSink(sdk).send(event);
         })
         .catch(() => undefined);
     },
@@ -179,4 +185,5 @@ export function resetGameAnalytics(): void {
   sink = undefined;
   allowed = false;
   initialised = false;
+  errorsSent = 0;
 }
