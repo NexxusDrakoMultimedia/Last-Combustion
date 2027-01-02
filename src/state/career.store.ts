@@ -92,6 +92,7 @@ import {
   sellToDealer,
   type DealerOffer,
   type Listing,
+  type Purchase,
 } from '../db/market';
 import {
   auctionCycle,
@@ -227,6 +228,8 @@ import type { ScoutFocus, ScoutOffer, Subject } from '../sim/scouting';
 import type { Call } from '../sim/final/engine';
 import type { RunPlan } from '../sim/prelim/lap';
 import { ledgerDeltas, safeMessage, track, trackDesign } from '../platform/telemetry';
+import { breakCounts } from '../db/companies';
+import { part as partData, partSuppliers } from '../sim/upgrades';
 import { loadSettings, saveSetting } from '../platform/settings';
 import { getServices } from './services';
 
@@ -251,6 +254,15 @@ function trackMoney(db: Database): void {
   if (ledgerSeen?.db === db)
     for (const event of ledgerDeltas(ledgerSeen.totals, totals)) track(event);
   ledgerSeen = { db, totals };
+}
+
+/** Reports a car the player's garage has bought, by where it came from and what sort of car it is. */
+function trackCarBought(db: Database, from: 'Dealer' | 'Used', bought: Purchase): void {
+  const tier = db.exec(
+    'SELECT m.tier FROM car c JOIN car_model m ON m.id = c.car_model_id WHERE c.id = ?',
+    [bought.carId],
+  )[0]?.values[0]?.[0];
+  trackDesign(bought.price, 'Car', 'Buy', from, String(tier ?? 'unknown'));
 }
 
 /** The player's garage id, or null before one exists. */
@@ -290,6 +302,8 @@ export interface SponsorsView {
 
 export interface ActiveExecutiveNegotiation {
   id: number;
+  /** Put forward by an agency, or taken from the job market. */
+  source: 'Agency' | 'Market';
   role: ExecutiveRole;
   name: string;
   /** What the player reads of their skill. */
@@ -846,7 +860,7 @@ export const useCareerStore = create<CareerState>()((set, get) => {
         if (!openDb) return undefined;
         const garageId = playerGarageId(openDb);
         if (garageId === null) return undefined;
-        buyUsedCar(openDb, garageId, listingId);
+        trackCarBought(openDb, 'Used', buyUsedCar(openDb, garageId, listingId));
         refresh(openDb);
         return undefined;
       }, 'BuyUsedCar'),
@@ -950,7 +964,10 @@ export const useCareerStore = create<CareerState>()((set, get) => {
         if (!openDb) return undefined;
         const garageId = playerGarageId(openDb);
         if (garageId === null) return undefined;
-        dbFitPart(openDb, garageId, carId, partId);
+        const fitting = dbFitPart(openDb, garageId, carId, partId);
+        const fitted = partData(partId);
+        const maker = partSuppliers.find((s) => s.id === fitted.supplierId);
+        trackDesign(fitting.price, 'Part', 'Fit', fitted.category, maker?.tier ?? 'unknown');
         refresh(openDb);
         return undefined;
       }, 'FitPart'),
@@ -1060,6 +1077,7 @@ export const useCareerStore = create<CareerState>()((set, get) => {
         set({
           executiveNegotiation: {
             id: n.id,
+            source: 'Agency',
             role,
             name: chosen.name,
             skill: chosen.skill,
@@ -1083,6 +1101,7 @@ export const useCareerStore = create<CareerState>()((set, get) => {
         set({
           executiveNegotiation: {
             id: n.id,
+            source: 'Market',
             role,
             name: chosen.name,
             skill: chosen.skill,
@@ -1100,6 +1119,8 @@ export const useCareerStore = create<CareerState>()((set, get) => {
         const outcome = offerExecutiveContract(openDb, current.id, { salary, years });
         refresh(openDb);
         trackDesign(Math.round(salary), 'Executive', 'Offer', current.role, outcome.kind);
+        if (outcome.kind === 'accepted')
+          trackDesign(Math.round(salary), 'Executive', 'Hired', current.source, current.role);
         set({
           executiveNegotiation: {
             ...current,
@@ -1336,20 +1357,19 @@ export const useCareerStore = create<CareerState>()((set, get) => {
         const garageId = playerGarageId(openDb);
         if (garageId === null) return undefined;
         dbConverse(openDb, garageId, target, manner);
+        // No target means someone new: the kind of contact only, never who.
+        trackDesign(undefined, 'Social', 'Converse', target?.type ?? 'new', manner);
         set({ social: socialView(openDb, garageId), contacts: contactsBook(openDb, garageId) });
         return undefined;
       }, 'Converse'),
 
     skipTime: (mode) =>
-      run(
-        async () => {
-          if (!openDb) return undefined;
-          skipTimeDb(openDb, mode);
-          refresh(openDb);
-          return undefined;
-        },
-        mode === 'event' ? 'SkipToEvent' : mode === 'week' ? 'SkipWeek' : 'SkipDay',
-      ),
+      run(async () => {
+        if (!openDb) return undefined;
+        skipTimeDb(openDb, mode);
+        refresh(openDb);
+        return undefined;
+      }, { day: 'SkipDay', week: 'SkipWeek', event: 'SkipToEvent', due: 'Continue' }[mode]),
 
     continueTime: async () => {
       if (!openDb) return;
@@ -1495,7 +1515,7 @@ export const useCareerStore = create<CareerState>()((set, get) => {
         if (!openDb) return undefined;
         const garageId = playerGarageId(openDb);
         if (garageId === null) return undefined;
-        buyNewCar(openDb, garageId, modelId);
+        trackCarBought(openDb, 'Dealer', buyNewCar(openDb, garageId, modelId));
         refresh(openDb);
         return undefined;
       }, 'BuyNewCar'),
@@ -1550,6 +1570,8 @@ export const useCareerStore = create<CareerState>()((set, get) => {
       run(async () => {
         if (!openDb) return undefined;
         const rollover = startNextSeason(openDb);
+        for (const { kind, count } of breakCounts(openDb, rollover.year))
+          trackDesign(count, 'World', 'Breaks', kind);
         ensureAuction(openDb);
         refresh(openDb);
         track({ kind: 'progression', status: 'Start', path: ['Season', `Y${rollover.year}`] });
@@ -1618,11 +1640,13 @@ export const useCareerStore = create<CareerState>()((set, get) => {
     stopEveryDay: loadSettings().stopEveryDay,
     setStopEveryDay: (value) => {
       saveSetting('stopEveryDay', value);
+      trackDesign(undefined, 'Setting', 'StopEveryDay', value ? 'On' : 'Off');
       set({ stopEveryDay: value });
     },
     watchRaces: loadSettings().watchRaces,
     setWatchRaces: (value) => {
       saveSetting('watchRaces', value);
+      trackDesign(undefined, 'Setting', 'WatchRaces', value ? 'On' : 'Off');
       set({ watchRaces: value });
     },
 

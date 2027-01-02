@@ -127,6 +127,18 @@ export function Shell() {
     trackDesign(undefined, 'Panel', 'Tab', 'almanac', tab);
     setAlmanac(tab);
   };
+  const setOperationsPanelTab = (tab: string) => {
+    trackDesign(undefined, 'Panel', 'Tab', 'operations', tab);
+    setOperationsTab(tab);
+  };
+  const setOwnershipPanelTab = (tab: string) => {
+    trackDesign(undefined, 'Panel', 'Tab', 'ownership', tab);
+    setOwnershipTab(tab);
+  };
+  const setGamePanelTab = (tab: string) => {
+    trackDesign(undefined, 'Panel', 'Tab', 'game', tab);
+    setGameTab(tab);
+  };
   const setMarketTab = (tab: string) => {
     trackDesign(undefined, 'Panel', 'Tab', 'market', tab);
     setMarket(tab);
@@ -508,7 +520,7 @@ export function Shell() {
             { id: 'chronicle', label: t('game.tab.chronicle') },
           ]}
           tab={gameTab}
-          onTab={setGameTab}
+          onTab={setGamePanelTab}
           onClose={() => setOpen(null)}
         >
           <GamePanel tab={gameTab} />
@@ -543,7 +555,7 @@ export function Shell() {
             { id: 'facilities', label: t('operations.facilitiesTab') },
           ]}
           tab={operationsTab}
-          onTab={setOperationsTab}
+          onTab={setOperationsPanelTab}
           onClose={() => setOpen(null)}
         >
           {operationsTab === 'suppliers' ? <SupplyPanel /> : <FacilitiesSection />}
@@ -567,7 +579,7 @@ export function Shell() {
             { id: 'investments', label: t('ownership.tab.investments') },
           ]}
           tab={ownershipTab}
-          onTab={setOwnershipTab}
+          onTab={setOwnershipPanelTab}
           onClose={() => setOpen(null)}
         >
           {ownershipTab === 'mine' ? <OwnershipPanel /> : <InvestmentsSection />}

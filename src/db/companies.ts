@@ -176,6 +176,15 @@ export function rollBreaks(db: Database, year: number): number {
   return out;
 }
 
+/** How many companies of each kind left the series in a year; kinds that lost none are left out. */
+export function breakCounts(db: Database, year: number): { kind: CompanyKind; count: number }[] {
+  return all(
+    db,
+    'SELECT kind, COUNT(*) AS n FROM company_break WHERE from_year = ? GROUP BY kind ORDER BY kind',
+    [year],
+  ).map((r) => ({ kind: r.kind as CompanyKind, count: r.n as number }));
+}
+
 /**
  * The sponsors offered to a garage this season: three of those its prestige reaches and that are in the
  * series, drawn at random and weighted by tier, by how near their minimum prestige is to the garage's
