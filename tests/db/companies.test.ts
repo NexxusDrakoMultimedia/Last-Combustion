@@ -2,7 +2,13 @@
 // SPDX-FileCopyrightText: Nexxus Drako Multimedia
 import { beforeAll, describe, expect, it } from 'vitest';
 import { createCareer } from '../../src/db/career';
-import { ensureSponsors, onBreak, rollBreaks, sponsorOffers } from '../../src/db/companies';
+import {
+  breakCounts,
+  ensureSponsors,
+  onBreak,
+  rollBreaks,
+  sponsorOffers,
+} from '../../src/db/companies';
 import { foundPlayerGarage, type OwnerSetup } from '../../src/db/player';
 import { createNewDatabase } from '../../src/db/session';
 import { loadSql, type Database, type SqlJsStatic } from '../../src/db/sql';
@@ -107,5 +113,24 @@ describe('companies coming and going', () => {
     const after = sponsorOffers(db, garageId, reach);
     expect(after).toHaveLength(3);
     for (const s of before) expect(after.some((x) => x.id === s.id)).toBe(false);
+  });
+});
+
+describe('the count of companies that have just left', () => {
+  it('is by kind for the year they left, and matches what the roll wrote', () => {
+    const { db } = fresh('break-counts');
+    let total = 0;
+    for (let year = 2031; year < 2041; year++) {
+      const out = rollBreaks(db, year);
+      total += out;
+      const counts = breakCounts(db, year);
+      expect(counts.reduce((sum, c) => sum + c.count, 0)).toBe(out);
+      for (const c of counts) {
+        expect(['sponsor', 'utility', 'part_maker', 'manufacturer']).toContain(c.kind);
+        expect(c.count).toBeGreaterThan(0);
+      }
+    }
+    expect(total).toBeGreaterThan(0);
+    db.close();
   });
 });

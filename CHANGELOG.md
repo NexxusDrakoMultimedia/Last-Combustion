@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 ### Changed
 
 - Running the game from source now needs Node.js 26, and it is type-checked and built with TypeScript 7.1.
+- If you have accepted telemetry on the web build, it now also counts which kinds of cars and parts you buy, executive hires, companies leaving the series, more panel tabs, conversations and race settings. Still categories, counts and amounts only.
 
 ### Added
 

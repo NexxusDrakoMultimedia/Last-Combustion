@@ -236,3 +236,15 @@ describe('starting GameAnalytics', () => {
     expect(() => stopGameAnalytics()).not.toThrow();
   });
 });
+
+describe('error events', () => {
+  it('stop after ten in one launch, while other events carry on', async () => {
+    const sdk = fakeSdk();
+    const sink = startGameAnalytics({ gameKey: KEY, secretKey: SECRET }, 'web', async () => sdk);
+    for (let i = 0; i < 15; i++) sink.send({ kind: 'error', severity: 'Error', message: `e${i}` });
+    sink.send({ kind: 'design', id: 'After' });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(sdk.calls.filter((c) => c[0] === 'addErrorEvent')).toHaveLength(10);
+    expect(sdk.calls.filter((c) => c[0] === 'addDesignEvent')).toHaveLength(1);
+  });
+});
